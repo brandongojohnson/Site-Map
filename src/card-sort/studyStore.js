@@ -66,6 +66,7 @@ export const subscribeStudySessions = (studyId, callback) => {
 
 export const buildStudyLink = (studyId) => {
   const url = new URL(window.location.href);
+  url.pathname = '/';
   url.search = `?cardsort=${studyId}`;
   url.hash = '';
   return url.toString();

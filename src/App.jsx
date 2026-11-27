@@ -19,19 +19,26 @@ const savedThemeIsDark = () => {
   try { return localStorage.getItem(THEME_KEY) === "dark"; } catch { return false; }
 };
 
-const APP_VIEWS = ["landing", "studio", "cardsort", "treetest"];
-const viewFromState = (state) => (state && APP_VIEWS.includes(state.view) ? state.view : "landing");
+// Each app lives at its own slug. Anything else (no slug, or an unknown one)
+// is the landing page.
+const VIEW_PATHS = { landing: "/", studio: "/sitemap", cardsort: "/card-sort", treetest: "/tree-test" };
+const viewFromPath = (pathname) => {
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  return Object.keys(VIEW_PATHS).find((v) => VIEW_PATHS[v] === clean) || "landing";
+};
 
 export default function App() {
   // Each view change is a real history entry, so the browser's Back/Forward
   // buttons move between the landing page and the app screens.
-  const [view, setView] = useState(() => viewFromState(window.history.state));
+  const [view, setView] = useState(() => viewFromPath(window.location.pathname));
 
   useEffect(() => {
-    // Tag the entry we loaded on so Back can restore it later.
-    const st = window.history.state;
-    if (!st || !st.view) window.history.replaceState({ ...(st || {}), view }, "");
-    const onPop = (e) => setView(viewFromState(e.state));
+    // An unknown slug is not an app: send it to the landing page ("/"), keeping any
+    // query string (study links, ?preview=).
+    const known = Object.values(VIEW_PATHS).includes(window.location.pathname.replace(/\/+$/, "") || "/");
+    if (!known) window.history.replaceState({ view: "landing" }, "", "/" + window.location.search);
+    else window.history.replaceState({ ...(window.history.state || {}), view }, "");
+    const onPop = () => setView(viewFromPath(window.location.pathname));
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -60,8 +67,10 @@ export default function App() {
     apply();
     const onStorage = (e) => { if (e.key === THEME_KEY) apply(); };
     window.addEventListener("storage", onStorage);
+    window.addEventListener("sortly-theme", apply);
     return () => {
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener("sortly-theme", apply);
       html.classList.remove("app-dark");
     };
   }, [view]);
@@ -98,12 +107,14 @@ export default function App() {
       : target === "landing" ? "landing"
       : "studio";
     if (next === view) return;
-    window.history.pushState({ view: next }, "");
+    window.history.pushState({ view: next }, "", VIEW_PATHS[next]);
     window.scrollTo(0, 0);
     setView(next);
   };
 
-  const withTool = (screen) => (<>{screen}<ColorReplacer /></>);
+  // The colour tool's floating button is hidden; open any page with ?colors to bring it back.
+  const showColorTool = params.has("colors");
+  const withTool = (screen) => (<>{screen}{showColorTool && <ColorReplacer />}</>);
 
   if (view === "landing") {
     return withTool(<LandingPage onGetStarted={navigate} />);

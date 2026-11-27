@@ -30,8 +30,8 @@ const SCRIPT = [
   { who: 'alex', op: 'add', id: 'docs' }, //                      3 -> 4
 ];
 const USERS = {
-  sarah: { name: 'Sarah', color: 'text-[#2997ff]', chip: 'bg-[#0071e3]' },
-  alex: { name: 'Alex', color: 'text-amber-500', chip: 'bg-amber-500' },
+  sarah: { name: 'Sarah', color: 'text-accent', chip: 'bg-accent', chipText: 'text-white' },
+  alex: { name: 'Alex', color: 'text-[#4fd09b]', chip: 'bg-[#4fd09b]', chipText: 'text-[#252323]' },
 };
 
 const initialNodes = () => BASE.map((n) => ({ ...n, phase: 'idle' }));
@@ -41,9 +41,9 @@ const NodeCell = ({ node, first, last, cellRef }) => {
   const editing = !!node.edit;
   const fresh = phase === 'enter';
   const doomed = phase === 'doomed';
-  const border = doomed ? 'border-white/30' : fresh || editing || node.active ? 'border-[#2997ff]' : 'border-white/10';
-  const tagCls = doomed ? 'text-zinc-400 font-bold' : fresh || editing || node.active ? 'text-[#2997ff] font-bold' : 'text-zinc-500';
-  const subCls = doomed ? 'text-zinc-500' : node.subBlue ? 'text-[#2997ff]' : node.active ? 'text-zinc-400' : 'text-zinc-500';
+  const border = doomed ? 'border-white/30' : fresh || editing || node.active ? 'border-accent' : 'border-white/10';
+  const tagCls = doomed ? 'text-zinc-400 font-bold' : fresh || editing || node.active ? 'text-accent font-bold' : 'text-zinc-500';
+  const subCls = doomed ? 'text-zinc-500' : node.subBlue ? 'text-accent' : node.active ? 'text-zinc-400' : 'text-zinc-500';
   const tag = doomed ? 'DELETING' : editing ? 'EDITING' : fresh ? 'L1 • NEW' : node.tag;
   const phaseCls = phase === 'enter' ? 'dn-in' : phase === 'leave' ? 'dn-out' : '';
 
@@ -61,7 +61,7 @@ const NodeCell = ({ node, first, last, cellRef }) => {
       >
         <span className={`font-mono text-[9px] ${tagCls}`}>{tag}</span>
         <div className={`text-[12px] truncate min-h-[18px] ${node.active ? 'font-bold text-white' : 'font-medium text-zinc-200'}`}>
-          {node.edit === 'select' ? <span className="bg-[#0071e3]/40 rounded-sm">{node.label}</span> : node.label}
+          {node.edit === 'select' ? <span className="bg-accent/40 rounded-sm">{node.label}</span> : node.label}
           {node.edit === 'type' && <span className="strata-caret" />}
         </div>
         <span className={`font-mono text-[10px] truncate ${subCls}`}>{node.sub}</span>
@@ -76,8 +76,8 @@ const Cursor = ({ user, state }) => (
     style={{ left: state.x, top: state.y }}
     aria-hidden="true"
   >
-    <span className="material-symbols-outlined text-[18px] -mt-0.5">near_me</span>
-    <span className={`${user.chip} text-white font-mono text-[10px] px-2.5 py-0.5 rounded-full mt-3 whitespace-nowrap`}>{state.label}</span>
+    <span className="material-symbols-outlined text-[18px] -mt-0.5" style={{ transform: 'scaleX(-1)' }}>near_me</span>
+    <span className={`${user.chip} ${user.chipText} font-mono text-[10px] px-2.5 py-0.5 rounded-full mt-3 whitespace-nowrap`}>{state.label}</span>
     {state.click > 0 && <span key={state.click} className="cursor-ring" />}
   </div>
 );
@@ -225,7 +225,7 @@ const HeroSitemapDemo = () => {
         </div>
         <div className="space-y-1 text-zinc-300 font-medium">
           <div className="flex items-center gap-1.5 text-white font-semibold py-1.5 px-2 rounded-lg bg-white/10 border border-white/10">
-            <span className="material-symbols-outlined text-[16px] text-[#2997ff]">folder_open</span>
+            <span className="material-symbols-outlined text-[16px] text-accent">folder_open</span>
             <span className="truncate">/ (Root: Acme Spatial)</span>
           </div>
           <div className="pl-4 space-y-0.5 border-l border-white/10 ml-2.5">
@@ -233,14 +233,14 @@ const HeroSitemapDemo = () => {
               if (n.id === 'products') {
                 return (
                   <React.Fragment key={n.id}>
-                    <div className="flex items-center justify-between py-1 px-2 rounded bg-[#0071e3]/20 text-[#2997ff] font-semibold border border-[#2997ff]/30">
+                    <div className="flex items-center justify-between py-1 px-2 rounded bg-accent/20 text-accent font-semibold border border-accent/30">
                       <span className="truncate">/products</span>
-                      <span className="font-mono text-[10px] text-[#2997ff]">48</span>
+                      <span className="font-mono text-[10px] text-accent">48</span>
                     </div>
-                    <div className="pl-4 space-y-0.5 border-l border-[#2997ff]/40 ml-2.5">
-                      <div className="flex items-center justify-between py-0.5 px-2 rounded text-[#2997ff]">
+                    <div className="pl-4 space-y-0.5 border-l border-accent/40 ml-2.5">
+                      <div className="flex items-center justify-between py-0.5 px-2 rounded text-accent">
                         <span className="truncate">/analytics</span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#2997ff]"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
                       </div>
                       <div className="flex items-center justify-between py-0.5 px-2 rounded text-zinc-400">
                         <span className="truncate">/spatial-mesh</span>
@@ -255,11 +255,11 @@ const HeroSitemapDemo = () => {
                 <div
                   key={n.id}
                   className={`flex items-center justify-between py-1 px-2 rounded transition-colors duration-300 ${
-                    doomed ? 'bg-white/5 text-zinc-500' : fresh ? 'bg-[#0071e3]/20 text-[#2997ff]' : 'hover:bg-white/5 text-zinc-300'
+                    doomed ? 'bg-white/5 text-zinc-500' : fresh ? 'bg-accent/20 text-accent' : 'hover:bg-white/5 text-zinc-300'
                   }`}
                 >
                   <span className={`truncate ${doomed ? 'line-through' : ''}`}>{n.label}</span>
-                  <span className={`font-mono text-[10px] ${doomed ? 'text-zinc-500' : fresh ? 'text-[#2997ff]' : 'text-zinc-500'}`}>
+                  <span className={`font-mono text-[10px] ${doomed ? 'text-zinc-500' : fresh ? 'text-accent' : 'text-zinc-500'}`}>
                     {SIDE_COUNT[n.id] ?? 0}
                   </span>
                 </div>
@@ -274,11 +274,11 @@ const HeroSitemapDemo = () => {
           </div>
           <div className="flex justify-between items-center text-[11px]">
             <span className="text-zinc-400">Orphaned Nodes</span>
-            <span className="font-mono text-[#2997ff] font-semibold">0 Detected</span>
+            <span className="font-mono text-accent font-semibold">0 Detected</span>
           </div>
           <div className="flex justify-between items-center text-[11px]">
             <span className="text-zinc-400">Sort Consensus</span>
-            <span className="font-mono text-[#2997ff] font-semibold">94.8%</span>
+            <span className="font-mono text-accent font-semibold">94.8%</span>
           </div>
         </div>
       </div>
@@ -292,13 +292,13 @@ const HeroSitemapDemo = () => {
         <Cursor user={USERS.alex} state={cur.alex} />
 
         {/* Root Node Card */}
-        <div className="relative z-10 w-64 glass-card rounded-2xl border border-white/20 p-3.5 flex flex-col gap-1.5 hover:border-[#2997ff] transition-all">
+        <div className="relative z-10 w-64 glass-card rounded-2xl border border-white/20 p-3.5 flex flex-col gap-1.5 hover:border-accent transition-all">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] text-zinc-400 font-semibold uppercase">L0 • Root Anchor</span>
-            <span className="font-mono text-[10px] text-[#2997ff] bg-[#0071e3]/20 px-2 py-0.5 rounded-full border border-[#2997ff]/30">LIVE 200</span>
+            <span className="font-mono text-[10px] text-accent bg-accent/20 px-2 py-0.5 rounded-full border border-accent/30">LIVE 200</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[17px] text-[#2997ff]">layers</span>
+            <span className="material-symbols-outlined text-[17px] text-accent">layers</span>
             <span className="text-[13px] text-white font-semibold">Acme Global Portal</span>
           </div>
           <div className="font-mono text-[11px] text-zinc-400 truncate">https://acme.co/</div>
@@ -326,13 +326,13 @@ const HeroSitemapDemo = () => {
         </div>
 
         {/* Subnode */}
-        <div className="self-start ml-12 sm:ml-20 mt-4 z-10 glass-card rounded-xl border border-[#2997ff]/60 p-2.5 flex items-center gap-2">
-          <span className="material-symbols-outlined text-[16px] text-[#2997ff]">insights</span>
+        <div className="self-start ml-12 sm:ml-20 mt-4 z-10 glass-card rounded-xl border border-accent/60 p-2.5 flex items-center gap-2">
+          <span className="material-symbols-outlined text-[16px] text-accent">insights</span>
           <div>
             <div className="text-[11px] font-semibold text-white">/products/analytics</div>
             <div className="font-mono text-[9px] text-zinc-400">Confidence: 96%</div>
           </div>
-          <span className="font-mono text-[9px] px-2 py-0.5 rounded-full bg-[#0071e3]/30 text-[#2997ff] border border-[#2997ff]/40">TESTED</span>
+          <span className="font-mono text-[9px] px-2 py-0.5 rounded-full bg-accent/30 text-accent border border-accent/40">TESTED</span>
         </div>
 
         {/* The control both collaborators use to create nodes */}
@@ -342,7 +342,7 @@ const HeroSitemapDemo = () => {
             pressed ? 'scale-90' : ''
           }`}
         >
-          <span className="material-symbols-outlined text-[15px] text-[#2997ff]">add_box</span>
+          <span className="material-symbols-outlined text-[15px] text-accent">add_box</span>
           Add node
         </div>
       </div>
@@ -351,7 +351,7 @@ const HeroSitemapDemo = () => {
       <div className="hidden lg:flex lg:col-span-3 flex-col bg-white/[0.02] border-l border-white/10 p-4 text-[12px]">
         <div className="flex items-center justify-between text-zinc-400 mb-4 font-mono uppercase text-[10px] tracking-wider font-semibold">
           <span>Inspector • Active Node</span>
-          <span className="w-2 h-2 rounded-full bg-[#2997ff]"></span>
+          <span className="w-2 h-2 rounded-full bg-accent"></span>
         </div>
         <div className="space-y-4">
           <div>
@@ -365,20 +365,20 @@ const HeroSitemapDemo = () => {
           <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
             <div className="flex items-center justify-between text-[11px]">
               <span className="text-zinc-400">Card Sort Validation</span>
-              <span className="font-mono text-[#2997ff] font-bold">96% Conf.</span>
+              <span className="font-mono text-accent font-bold">96% Conf.</span>
             </div>
             <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-[#2997ff] h-full w-[96%]"></div>
+              <div className="bg-accent h-full w-[96%]"></div>
             </div>
             <p className="text-[10px] text-zinc-500">48 of 50 users grouped under Core Products.</p>
           </div>
           <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
             <div className="flex items-center justify-between text-[11px]">
               <span className="text-zinc-400">Tree Test Directness</span>
-              <span className="font-mono text-[#2997ff] font-bold">88%</span>
+              <span className="font-mono text-accent font-bold">88%</span>
             </div>
             <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-[#2997ff] h-full w-[88%]"></div>
+              <div className="bg-accent h-full w-[88%]"></div>
             </div>
             <p className="text-[10px] text-zinc-500">Avg search time: 8.2s with zero backtracking.</p>
           </div>

@@ -46,21 +46,21 @@ const rgba = (r, g, b, a) => `rgba(${r}, ${g}, ${b}, ${+a.toFixed(3)})`;
 
 // palette (matches the landing page's dark mode)
 const D = {
-  bg: '#0a0a0b', surface: '#141416', inset: '#0f0f11', raised: '#1c1d20',
-  line: '#2a2b2e', line2: '#3a3b3f', ink: '#f5f5f7', ink2: '#b8b8c1', muted: '#8e8e96',
+  bg: '#0a0a0a', surface: '#121212', inset: '#0e0e0e', raised: '#171717',
+  line: '#242424', line2: '#333333', ink: '#fafafa', ink2: '#d4d4d4', muted: '#818181',
 };
 
 function tint(c) {
   // light colour tint (e.g. red/green/purple badge backgrounds) -> translucent version of the hue
-  if (c.r > c.g && c.r > c.b) return rgba(220, 38, 38, 0.16);
-  if (c.g > c.r && c.g > c.b) return rgba(34, 197, 94, 0.16);
-  return rgba(0, 113, 227, 0.2);
+  if (c.r > c.g && c.r > c.b) return rgba(255, 102, 99, 0.16);
+  if (c.g > c.r && c.g > c.b) return rgba(79, 208, 155, 0.16);
+  return rgba(24, 172, 254, 0.2);
 }
 
 function mapBg(c) {
   if (c.a < 1) {
     const L = lum(c);
-    if (L > 0.9) return rgba(20, 20, 22, c.a);                       // translucent white glass
+    if (L > 0.9) return rgba(18, 18, 18, c.a);                       // translucent white glass
     if (L < 0.15) return c.a <= 0.15 ? rgba(255, 255, 255, Math.min(0.12, c.a * 1.5)) : null; // hover tint vs scrim
     return null;
   }
@@ -77,8 +77,8 @@ function mapText(c) {
   if (c.a < 1) return lum(c) < 0.2 ? rgba(255, 255, 255, c.a) : null;
   const L = lum(c);
   const hex = `#${[c.r, c.g, c.b].map((x) => x.toString(16).padStart(2, '0')).join('')}`;
-  if (hex === '#dc2626') return '#f87171';
-  if (hex === '#15803d' || hex === '#166534') return '#4ade80';
+  if (hex === '#d4403d') return '#ff6663';
+  if (hex === '#0b5563' || hex === '#166534') return '#4fd09b';
   if (sat(c) > 0.2) return null;                                      // coloured text stays
   if (L <= 0.3) return D.ink;
   if (L <= 0.4) return D.ink2;
@@ -166,15 +166,16 @@ html.app-dark {
   --app-ink: ${D.ink};
   --app-node-fill: ${D.surface};
   --app-node-stroke: ${D.line};
+  --app-node-shadow: #000000;
   --app-node-stroke-hover: ${D.muted};
   --app-line-2: ${D.line2};
   --app-canvas-bg: ${D.bg};
-  --app-canvas-dot: #2a2b2e;
+  --app-canvas-dot: #242424;
   --app-matrix-empty: ${D.surface};
   --app-matrix-diag: ${D.line};
-  /* accent: fills stay #0071e3 (white text on #2997ff would be low-contrast) */
-  --app-accent-text: #2997ff;
-  --app-accent-tint: rgba(0, 113, 227, 0.2);
+  /* accent: fills use the blue gradient (white text on #2997ff would be low-contrast) */
+  --app-accent-text: #18acfe;
+  --app-accent-tint: rgba(24, 172, 254, 0.2);
 }
 html.app-dark body { background: ${D.bg}; color: ${D.ink}; }
 html.app-dark ::placeholder { color: ${D.muted}; }

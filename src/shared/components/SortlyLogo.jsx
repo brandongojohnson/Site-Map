@@ -8,7 +8,9 @@ import './SortlyLogo.css';
 // white app chrome, etc.) on top of this component's own layout/weight.
 const SortlyLogo = ({ context, subtitle, className = '', iconClassName = '', textClassName = '' }) => (
   <div className={`sortly-logo ${className}`}>
-    <span className={`material-symbols-outlined sortly-logo-icon ${iconClassName}`}>layers</span>
+    <span className="sortly-logo-mark">
+      <span className={`material-symbols-outlined sortly-logo-icon ${iconClassName}`}>blur_circular</span>
+    </span>
     <span className={`sortly-logo-text ${textClassName}`}>Sortly</span>
     {(context || subtitle) && (
       <>

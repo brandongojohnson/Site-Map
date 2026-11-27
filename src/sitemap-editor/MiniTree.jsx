@@ -48,7 +48,7 @@ const MiniTree = ({ tree, className = '' }) => {
           height={NH}
           rx={4}
           fill="var(--app-node-fill, white)"
-          stroke={n.id === rootId ? 'var(--app-accent, #0071e3)' : 'var(--app-node-stroke, #e0e0e3)'}
+          stroke={n.id === rootId ? 'var(--app-accent, #0163e0)' : 'var(--app-node-stroke, #e0e0e3)'}
           strokeWidth={n.id === rootId ? 1.5 : 1}
         />
       ))}

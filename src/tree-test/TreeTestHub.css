@@ -107,7 +107,7 @@
 
 .card-sort-hub-error {
   font-size: 12px;
-  color: #dc2626;
+  color: #d4403d;
   background: #fef2f2;
   border-radius: 4px;
   padding: 10px 16px;
@@ -130,7 +130,7 @@
   text-align: left;
   border-radius: 8px;
   padding: 24px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   transition: opacity 0.15s;
 }

@@ -39,7 +39,7 @@
 
 .import-error {
   font-size: 14px;
-  color: #dc2626;
+  color: #d4403d;
   background: #fef2f2;
   border-radius: 4px;
   padding: 12px 16px;
@@ -111,7 +111,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: normal;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   transition: opacity 0.15s;
 }
@@ -154,7 +154,7 @@
 
 .import-preview-error {
   font-size: 12px;
-  color: #dc2626;
+  color: #d4403d;
   padding: 16px;
 }
 
@@ -185,7 +185,7 @@
 .import-submit-btn {
   margin-top: 32px;
   padding: 12px 32px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
   font-weight: 700;

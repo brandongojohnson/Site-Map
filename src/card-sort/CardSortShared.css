@@ -129,10 +129,10 @@
   color: #8a8a8a;
 }
 .results-save-state.is-saved {
-  color: #15803d;
+  color: #0b5563;
 }
 .results-save-state.is-error {
-  color: #dc2626;
+  color: #d4403d;
 }
 
 .results-grid {
@@ -242,7 +242,7 @@
 
 .results-action-primary {
   padding: 12px 24px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
   font-weight: 700;
@@ -334,11 +334,11 @@
   background: #e8e8e8;
 }
 .results-tab.is-active {
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
 }
 .results-tab.is-active:hover {
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
 }
 
 .results-toolbar-actions {
@@ -402,7 +402,7 @@
 .centered-check-badge {
   width: 64px;
   height: 64px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -453,7 +453,7 @@
 .centered-copy-btn {
   flex-shrink: 0;
   padding: 8px 16px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
   font-weight: 700;
@@ -567,7 +567,7 @@
 .take-study-begin-btn {
   width: 100%;
   padding: 12px 0;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
   font-weight: 700;

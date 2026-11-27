@@ -122,7 +122,7 @@ const StrataStartMenu = ({ onSelect, className, wrapClassName = '', align = 'cen
               onFocus={() => setActive(i)}
               className={`w-full flex items-center gap-3 rounded-xl px-2.5 py-2.5 focus:outline-none transition-colors ${active === i ? 'bg-white/10' : ''}`}
             >
-              <span className="w-9 h-9 shrink-0 flex items-center justify-center text-[#2997ff]">
+              <span className="w-9 h-9 shrink-0 flex items-center justify-center text-accent">
                 <span className="material-symbols-outlined text-[19px]">{opt.icon}</span>
               </span>
               <span className="flex flex-col">

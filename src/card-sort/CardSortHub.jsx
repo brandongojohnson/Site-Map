@@ -9,6 +9,7 @@ import CreateStudyForm from './CreateStudyForm';
 import StudyCreated from './StudyCreated';
 import StudyResults from './StudyResults';
 import AccountBadge from '../shared/components/AccountBadge';
+import ThemeToggle from '../shared/components/ThemeToggle';
 import GetStartedMenu from '../shared/components/GetStartedMenu';
 import SortlyLogo from '../shared/components/SortlyLogo';
 import './CardSortHub.css';
@@ -198,6 +199,7 @@ const CardSortHub = ({ onNavigate }) => {
         />
         <div className="card-sort-hub-header-actions">
           <GetStartedMenu onNavigate={onNavigate} />
+          <ThemeToggle />
           <AccountBadge />
         </div>
       </header>

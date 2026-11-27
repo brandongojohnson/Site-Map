@@ -132,7 +132,7 @@
 }
 
 .right-sidebar-status-btn.is-active {
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
 }
 
@@ -159,7 +159,7 @@
   padding: 12px 0;
   border-radius: 4px;
   border: 1px solid rgba(239, 68, 68, 0.2);
-  color: #dc2626;
+  color: #d4403d;
   transition: background-color 0.15s;
   font-size: 12px;
   font-weight: 700;

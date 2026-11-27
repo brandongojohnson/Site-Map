@@ -1,0 +1,18 @@
+.theme-toggle-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #474747;
+  transition: color 0.15s, background-color 0.15s;
+}
+.theme-toggle-btn:hover {
+  color: #000;
+  background: rgba(0, 0, 0, 0.06);
+}
+.theme-toggle-icon {
+  font-size: 19px;
+}

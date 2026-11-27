@@ -14,7 +14,7 @@ export const SHOW_COLOR_TOOL = true;
 const UI = {
   bg: 'rgba(16,16,19,0.96)', card: 'rgba(255,255,255,0.05)', line: 'rgba(255,255,255,0.12)',
   text: '#f4f4f5', muted: '#a1a1aa', accent: '#8b9bff', danger: '#ff6b6b', ok: '#7ee0a3',
-  font: "Geist, Inter, system-ui, -apple-system, sans-serif",
+  font: "Geist, system-ui, -apple-system, sans-serif",
 };
 const mono = { fontFamily: "'JetBrains Mono', ui-monospace, monospace" };
 const label = { fontSize: 11, color: UI.muted, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: 8, display: 'block' };

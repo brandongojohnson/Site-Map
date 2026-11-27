@@ -4,8 +4,24 @@
   gap: 6px;
 }
 
-.sortly-logo-icon {
+/* Same mark as the landing page navbar: accent-gradient disc with a white glyph. */
+.sortly-logo { gap: 10px; }
+.sortly-logo-mark {
   flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0163e0;
+  background-image: var(--accent-gradient, linear-gradient(180deg, #18acfe, #0163e0));
+}
+.sortly-logo .sortly-logo-mark .sortly-logo-icon {
+  flex-shrink: 0;
+  font-size: 17px;
+  line-height: 1;
+  color: #fff;
 }
 
 .sortly-logo-text {

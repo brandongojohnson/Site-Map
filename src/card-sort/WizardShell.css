@@ -15,7 +15,6 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 32px;
-  border-bottom: 1px solid rgba(198, 198, 198, 0.4);
   background: #fff;
 }
 
@@ -87,7 +86,7 @@
   transition: all 0.15s;
 }
 .wizard-progress-bar.is-done {
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
 }
 .wizard-progress-bar.is-pending {
   background: #dcdcdc;
@@ -243,7 +242,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: normal;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   transition: all 0.15s;
 }
@@ -341,7 +340,7 @@
 
 .wizard-next-btn {
   padding: 12px 32px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
   font-weight: 700;

@@ -1,5 +1,6 @@
 import React from 'react';
 import AccountBadge from '../shared/components/AccountBadge';
+import ThemeToggle from '../shared/components/ThemeToggle';
 import GetStartedMenu from '../shared/components/GetStartedMenu';
 import './TopBar.css';
 
@@ -10,6 +11,7 @@ import './TopBar.css';
 const TopBar = ({ onNavigate, style }) => (
   <header className="top-bar" style={style}>
     <GetStartedMenu onNavigate={onNavigate} />
+    <ThemeToggle />
     <AccountBadge />
   </header>
 );

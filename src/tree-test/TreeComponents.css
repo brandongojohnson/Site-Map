@@ -202,7 +202,7 @@
 .tasks-step-add-btn {
   margin-top: 16px;
   padding: 10px 20px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
   font-weight: 700;
@@ -376,7 +376,7 @@
 
 .tree-nav-choose-btn {
   padding: 10px 20px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
   font-weight: 700;

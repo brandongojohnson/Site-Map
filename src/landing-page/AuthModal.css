@@ -1,3 +1,5 @@
+/* Selectors are prefixed with the wrapper so they outrank the landing page's scoped
+   `.strata-lp button` reset (the modal renders inside .strata-lp there). */
 .auth-modal-overlay-wrap {
   position: fixed;
   inset: 0;
@@ -8,7 +10,7 @@
   padding: 0 16px;
 }
 
-.auth-modal-overlay {
+.auth-modal-overlay-wrap .auth-modal-overlay {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
@@ -16,20 +18,20 @@
   -webkit-backdrop-filter: blur(4px);
 }
 
-.auth-modal-card {
+.auth-modal-overlay-wrap .auth-modal-card {
   position: relative;
   width: 100%;
   max-width: 384px;
   border-radius: 16px;
-  background: rgba(10, 10, 12, 0.95);
+  background: rgba(18, 18, 18, 0.95);
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.8);
-  padding: 32px;
+  padding: 60px 32px 32px;
 }
 
-.auth-modal-close {
+.auth-modal-overlay-wrap .auth-modal-close {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -42,16 +44,16 @@
   color: rgba(255, 255, 255, 0.4);
   transition: color 0.2s ease-out, background-color 0.2s ease-out;
 }
-.auth-modal-close:hover {
+.auth-modal-overlay-wrap .auth-modal-close:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.1);
 }
 
-.auth-modal-close-icon {
+.auth-modal-overlay-wrap .auth-modal-close-icon {
   font-size: 18px;
 }
 
-.auth-modal-tabs {
+.auth-modal-overlay-wrap .auth-modal-tabs {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -62,24 +64,25 @@
   padding: 4px;
 }
 
-.auth-modal-tab {
+.auth-modal-overlay-wrap .auth-modal-tab {
   flex: 1 1 0%;
   border-radius: 9999px;
   padding: 8px 0;
+  text-align: center;
   font-size: 13px;
   font-weight: 600;
   transition: color 0.2s ease-out, background-color 0.2s ease-out;
   color: rgba(255, 255, 255, 0.5);
 }
-.auth-modal-tab:hover {
+.auth-modal-overlay-wrap .auth-modal-tab:hover {
   color: #fff;
 }
-.auth-modal-tab.is-active {
+.auth-modal-overlay-wrap .auth-modal-tab.is-active {
   background: #fff;
   color: #131313;
 }
 
-.auth-modal-title {
+.auth-modal-overlay-wrap .auth-modal-title {
   font-size: 20px;
   font-weight: 400;
   letter-spacing: -0.025em;
@@ -87,7 +90,7 @@
   margin-bottom: 8px;
 }
 
-.auth-modal-subtitle {
+.auth-modal-overlay-wrap .auth-modal-subtitle {
   font-size: 13px;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.5);
@@ -95,7 +98,7 @@
   line-height: 1.625;
 }
 
-.auth-modal-error {
+.auth-modal-overlay-wrap .auth-modal-error {
   font-size: 12px;
   font-weight: 400;
   color: #f58787;
@@ -105,7 +108,7 @@
   margin-bottom: 16px;
 }
 
-.auth-modal-google-btn {
+.auth-modal-overlay-wrap .auth-modal-google-btn {
   width: 100%;
   display: flex;
   align-items: center;
@@ -119,17 +122,17 @@
   font-weight: 600;
   transition: all 0.2s ease-out;
 }
-.auth-modal-google-btn:hover {
+.auth-modal-overlay-wrap .auth-modal-google-btn:hover {
   opacity: 0.9;
 }
-.auth-modal-google-btn:active {
+.auth-modal-overlay-wrap .auth-modal-google-btn:active {
   transform: scale(0.95);
 }
-.auth-modal-google-btn:disabled {
+.auth-modal-overlay-wrap .auth-modal-google-btn:disabled {
   opacity: 0.6;
 }
 
-.auth-modal-legal {
+.auth-modal-overlay-wrap .auth-modal-legal {
   font-size: 11px;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.35);
@@ -137,3 +140,21 @@
   margin-top: 24px;
   line-height: 1.625;
 }
+
+/* Light mode (the landing page's theme toggle): a light card on a softer scrim. */
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-overlay { background: rgba(250, 250, 250, 0.6); }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.25);
+}
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-close { color: rgba(0, 0, 0, 0.45); }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-close:hover { color: #000; background: rgba(0, 0, 0, 0.06); }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-tabs { background: rgba(0, 0, 0, 0.04); border-color: rgba(0, 0, 0, 0.08); }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-tab { color: rgba(0, 0, 0, 0.5); }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-tab:hover { color: #000; }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-tab.is-active { background: #131313; color: #fff; }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-title { color: #131313; }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-subtitle { color: rgba(0, 0, 0, 0.55); }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-google-btn { background: #131313; color: #fff; }
+.strata-lp.is-light .auth-modal-overlay-wrap .auth-modal-legal { color: rgba(0, 0, 0, 0.45); }

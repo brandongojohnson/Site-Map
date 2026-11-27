@@ -28,7 +28,7 @@
 .left-sidebar-primary-btn {
   width: 100%;
   padding: 12px 0;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 10px;
   font-weight: 700;

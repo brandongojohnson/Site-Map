@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ref, push } from 'firebase/database';
 import { db } from '../config/firebase';
-import { useAuth } from '../card-sort/useAuth';
+import { useAuth, signOutUser } from '../card-sort/useAuth';
 import AuthModal from './AuthModal';
 import StrataStartMenu from './StrataStartMenu';
 import HeroSitemapDemo from './StrataHeroDemo';
@@ -57,7 +57,7 @@ function Navbar({ light, onToggleTheme, user, onLogin, onStart }) {
     <div className="pointer-events-auto rounded-full glass-card border border-white/15 flex items-center justify-between gap-6 sm:gap-10 px-8 py-4">
     {/* Brand */}
     <a className="flex items-center gap-2.5 group" href="#product">
-    <div className="w-7 h-7 rounded-full flex items-center justify-center bg-[#0071e3]">
+    <div className="w-7 h-7 rounded-full flex items-center justify-center bg-accent">
     <span className="material-symbols-outlined text-[17px] text-white">blur_circular</span>
     </div>
     <span className="text-base font-semibold tracking-tight text-white">Sortly</span>
@@ -87,9 +87,10 @@ function Navbar({ light, onToggleTheme, user, onLogin, onStart }) {
     >
       <span className="material-symbols-outlined text-[18px]">{light ? 'dark_mode' : 'light_mode'}</span>
     </button>
-    <a className="text-[13px] font-medium text-zinc-400 hover:text-white transition-colors px-2 py-1" href="#" onClick={onLogin}>{user ? "Open app" : "Log in"}</a>
+    {!user && <a className="text-[13px] font-medium text-zinc-400 hover:text-white transition-colors px-2 py-1" href="#" onClick={onLogin}>Log in</a>}
+    {user && <button type="button" className="text-[13px] font-medium text-zinc-400 hover:text-white transition-colors px-2 py-1" onClick={() => signOutUser()}>Sign out</button>}
     <StrataStartMenu align="right" onSelect={onStart} className="inline-flex items-center justify-center text-[12px] font-semibold bg-white text-black px-4 py-1.5 rounded-full hover:bg-zinc-200 transition-all gap-1">
-            Start for free
+            {user ? 'Get started' : 'Start for free'}
           </StrataStartMenu>
     </div>
     </div>
@@ -101,7 +102,7 @@ function Navbar({ light, onToggleTheme, user, onLogin, onStart }) {
 // Hero
 // ----------------------------------------------------------------------
 // Hero: headline, subheadline, start/demo buttons and the animated sitemap mockup.
-function Hero({ onStart }) {
+function Hero({ onStart, user }) {
   return (
     <section id="product" className="scroll-mt-28 relative w-full pt-12 md:pt-16 pb-20 px-6 lg:px-12 flex flex-col items-center">
     {/* Apple-Pro Typography with Sheen Gradient */}
@@ -115,10 +116,10 @@ function Hero({ onStart }) {
     {/* CTAs */}
     <div className="flex flex-col sm:flex-row items-center gap-3.5 mb-24 z-10">
     <StrataStartMenu align="left" onSelect={onStart} className="h-11 px-7 rounded-full bg-white text-black font-semibold text-[14px] flex items-center justify-center gap-2 hover:bg-zinc-200 transition-all hover:scale-[1.02]">
-    <span>Start for free</span>
+    <span>{user ? 'Get started' : 'Start for free'}</span>
     </StrataStartMenu>
     <a className="h-11 px-6 rounded-full glass-card hover:bg-white/10 text-white font-medium text-[14px] flex items-center justify-center gap-2 transition-all border border-white/20" href="#contact">
-    <span className="material-symbols-outlined text-[18px] text-[#2997ff]">play_circle</span>
+    <span className="material-symbols-outlined text-[18px] text-accent">play_circle</span>
     <span>Book a demo</span>
     </a>
     </div>
@@ -134,14 +135,14 @@ function Hero({ onStart }) {
     </div>
     <span className="h-4 w-px bg-white/10 mx-1"></span>
     <div className="flex items-center gap-2">
-    <span className="material-symbols-outlined text-[#2997ff] text-[18px]">view_in_ar</span>
+    <span className="material-symbols-outlined text-accent text-[18px]">view_in_ar</span>
     <span className="text-[13px] font-semibold text-zinc-100">Acme_Global_IA_v4.spatial</span>
-    <span className="font-mono text-[10px] text-[#2997ff] bg-[#0071e3]/20 px-2 py-0.5 rounded-full border border-[#2997ff]/30">SYNCED 60FPS</span>
+    <span className="font-mono text-[10px] text-accent bg-accent/20 px-2 py-0.5 rounded-full border border-accent/30">SYNCED 60FPS</span>
     </div>
     </div>
     {/* Center Tools Pill */}
     <div className="hidden lg:flex items-center gap-1 bg-black/40 p-1 rounded-full border border-white/10 backdrop-blur-md">
-    <button className="px-3 py-1 text-[#2997ff] text-[12px] font-bold flex items-center gap-1.5">
+    <button className="px-3 py-1 text-accent text-[12px] font-bold flex items-center gap-1.5">
     <span className="material-symbols-outlined text-[15px]">add_box</span>
     <span>Add Node</span>
     </button>
@@ -159,9 +160,9 @@ function Hero({ onStart }) {
     {/* Collaborators */}
     <div className="flex items-center gap-3">
     <div className="flex items-center -space-x-1.5">
-    <div className="w-7 h-7 rounded-full bg-[#0071e3] border-2 border-black flex items-center justify-center text-[10px] font-bold text-white" title="Sarah K.">SK</div>
-    <div className="w-7 h-7 rounded-full bg-amber-500 border-2 border-black flex items-center justify-center text-[10px] font-bold text-white" title="Alex M.">AM</div>
-    <div className="w-7 h-7 rounded-full bg-purple-500 border-2 border-black flex items-center justify-center text-[10px] font-bold text-white" title="David P.">DP</div>
+    <div className="w-7 h-7 rounded-full bg-accent border-2 border-black flex items-center justify-center text-[10px] font-bold text-white" title="Sarah K.">SK</div>
+    <div className="w-7 h-7 rounded-full bg-[#4fd09b] border-2 border-black flex items-center justify-center text-[10px] font-bold text-[#252323]" title="Alex M.">AM</div>
+    <div className="w-7 h-7 rounded-full bg-[#8783d1] border-2 border-black flex items-center justify-center text-[10px] font-bold text-[#252323]" title="David P.">DP</div>
     <div className="w-7 h-7 rounded-full bg-white/10 border-2 border-black flex items-center justify-center text-[10px] font-semibold text-zinc-300">+4</div>
     </div>
     <button className="h-7 px-3 rounded-full bg-white text-black text-[12px] font-semibold flex items-center gap-1 hover:bg-zinc-200 transition-all">
@@ -185,11 +186,11 @@ function SpatialEngine() {
     <section className="w-full py-24 px-6 lg:px-12 max-w-[1240px] mx-auto">
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
     <div className="lg:col-span-5 flex flex-col items-start">
-    <div className="block font-mono text-[11px] text-[#2997ff] uppercase tracking-wider mb-5">
+    <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-5">
               [ Spatial Engine ]
             </div>
     <h2 className="text-3xl md:text-5xl font-normal tracking-[-0.03em] text-white leading-[1.12] mb-5">
-              Map your structure <span className="text-[#2997ff]">visually</span> in infinite canvas
+              Map your structure <span className="text-accent">visually</span> in infinite canvas
             </h2>
     <p className="text-[15px] text-[#a1a1aa] leading-relaxed mb-8">
               Traditional flowcharting tools flatten information architecture. Sortly treats hierarchy as multi-dimensional spatial systems with live URL computing, breadcrumb routing, and zero click-depth loss.
@@ -220,13 +221,13 @@ function SpatialEngine() {
     <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
     <div className="flex items-center gap-2">
     <span className="font-mono text-[12px] text-white font-semibold">Spatial-Layout Engine v2.4</span>
-    <span className="font-mono text-[10px] text-[#2997ff] bg-[#0071e3]/20 border border-[#2997ff]/40 px-2 py-0.5 rounded-full">Snapping Active</span>
+    <span className="font-mono text-[10px] text-accent bg-accent/20 border border-accent/40 px-2 py-0.5 rounded-full">Snapping Active</span>
     </div>
-    <span className="font-mono text-[11px] text-emerald-400">Depth: PASSED</span>
+    <span className="font-mono text-[11px] text-[#4fd09b]">Depth: PASSED</span>
     </div>
     <div className="bg-black/60 rounded-2xl border border-white/10 p-6 flex flex-col items-center justify-center flex-1">
-    <div className="w-60 glass-card rounded-xl border border-[#2997ff] p-3 text-center">
-    <span className="font-mono text-[9px] text-[#2997ff] uppercase font-bold">Taxonomy Group</span>
+    <div className="w-60 glass-card rounded-xl border border-accent p-3 text-center">
+    <span className="font-mono text-[9px] text-accent uppercase font-bold">Taxonomy Group</span>
     <div className="text-[13px] text-white font-bold">/workspace/settings</div>
     <div className="font-mono text-[10px] text-zinc-400 mt-0.5">Direct Child Nodes: 3</div>
     </div>
@@ -243,22 +244,22 @@ function SpatialEngine() {
     <div className="glass-card rounded-xl p-3 text-center border border-white/10">
     <div className="font-mono text-[9px] text-zinc-400">SLUG</div>
     <div className="text-[12px] font-bold text-white">/billing</div>
-    <div className="font-mono text-[10px] text-[#2997ff] mt-1">98% match</div>
+    <div className="font-mono text-[10px] text-accent mt-1">98% match</div>
     </div>
-    <div className="glass-card rounded-xl p-3 text-center border border-[#2997ff]">
-    <div className="font-mono text-[9px] text-[#2997ff] font-bold">REORDERED</div>
+    <div className="glass-card rounded-xl p-3 text-center border border-accent">
+    <div className="font-mono text-[9px] text-accent font-bold">REORDERED</div>
     <div className="text-[12px] font-bold text-white">/security-sso</div>
-    <div className="font-mono text-[10px] text-[#2997ff] mt-1">Auto-routed</div>
+    <div className="font-mono text-[10px] text-accent mt-1">Auto-routed</div>
     </div>
     <div className="glass-card rounded-xl p-3 text-center border border-white/10">
     <div className="font-mono text-[9px] text-zinc-400">SLUG</div>
     <div className="text-[12px] font-bold text-white">/api-tokens</div>
-    <div className="font-mono text-[10px] text-[#2997ff] mt-1">92% match</div>
+    <div className="font-mono text-[10px] text-accent mt-1">92% match</div>
     </div>
     </div>
     <div className="w-full mt-6 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-400">
     <span className="flex items-center gap-1.5">
-    <span className="material-symbols-outlined text-[14px] text-[#2997ff]">terminal</span>
+    <span className="material-symbols-outlined text-[14px] text-accent">terminal</span>
     <span>Rebalanced 3 nodes in 4.2ms</span>
     </span>
     <span>UUID: #ia-992-spatial</span>
@@ -278,7 +279,7 @@ function Capabilities() {
   return (
     <section id="features" className="scroll-mt-28 w-full py-24 px-6 lg:px-12 max-w-[1240px] mx-auto border-t border-white/10">
     <div className="flex flex-col items-center text-center mb-16">
-    <div className="block font-mono text-[11px] text-[#2997ff] uppercase tracking-wider mb-3">
+    <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-3">
             [ Spatial Capabilities ]
           </div>
     <h2 className="text-3xl md:text-5xl font-normal tracking-tight text-white">
@@ -291,7 +292,7 @@ function Capabilities() {
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <div>
     <div className="flex items-center justify-between mb-4">
-    <div className="w-10 h-10 flex items-center justify-start text-[#2997ff]">
+    <div className="w-10 h-10 flex items-center justify-start text-accent">
     <span className="material-symbols-outlined text-[28px]">view_column</span>
     </div>
     <span className="font-mono text-[10px] text-zinc-400 uppercase">Open / Closed</span>
@@ -302,14 +303,14 @@ function Capabilities() {
     <div className="bg-black/50 rounded-2xl border border-white/10 p-3 space-y-2">
     <div className="flex justify-between items-center text-[10px] font-mono text-zinc-400">
     <span>Stack: Settings</span>
-    <span className="text-[#2997ff]">94% Consensus</span>
+    <span className="text-accent">94% Consensus</span>
     </div>
     <div className="space-y-1.5">
     <div className="bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/10 flex justify-between text-[11px] text-white">
     <span>Billing History</span>
     <span className="font-mono text-[10px] text-zinc-400">46 sorts</span>
     </div>
-    <div className="bg-[#0071e3]/20 px-2.5 py-1.5 rounded-lg border border-[#2997ff]/40 flex justify-between text-[11px] text-[#2997ff]">
+    <div className="bg-accent/20 px-2.5 py-1.5 rounded-lg border border-accent/40 flex justify-between text-[11px] text-accent">
     <span>SSO &amp; Security</span>
     <span className="font-mono text-[10px]">Active</span>
     </div>
@@ -320,10 +321,10 @@ function Capabilities() {
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <div>
     <div className="flex items-center justify-between mb-4">
-    <div className="w-10 h-10 flex items-center justify-start text-[#2997ff]">
+    <div className="w-10 h-10 flex items-center justify-start text-accent">
     <span className="material-symbols-outlined text-[28px]">alt_route</span>
     </div>
-    <span className="font-mono text-[10px] text-[#2997ff] bg-[#0071e3]/20 px-2 py-0.5 rounded-full">Findability</span>
+    <span className="font-mono text-[10px] text-accent bg-accent/20 px-2 py-0.5 rounded-full">Findability</span>
     </div>
     <h3 className="text-lg text-white font-semibold mb-1.5">Tree Testing</h3>
     <p className="text-[13px] text-[#a1a1aa] mb-6 leading-relaxed">Validate proposed hierarchy with zero graphic noise. Measure directness and task completion rates instantly.</p>
@@ -334,8 +335,8 @@ function Capabilities() {
     <span className="text-white font-bold">92.4%</span>
     </div>
     <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden flex">
-    <div className="bg-[#2997ff] h-full w-[92%]"></div>
-    <div className="bg-amber-500 h-full w-[8%]"></div>
+    <div className="bg-accent h-full w-[92%]"></div>
+    <div className="bg-[#8783d1] h-full w-[8%]"></div>
     </div>
     <div className="flex justify-between text-[10px] font-mono text-zinc-400 pt-1">
     <span>Avg: 11.4s</span>
@@ -347,7 +348,7 @@ function Capabilities() {
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <div>
     <div className="flex items-center justify-between mb-4">
-    <div className="w-10 h-10 flex items-center justify-start text-[#2997ff]">
+    <div className="w-10 h-10 flex items-center justify-start text-accent">
     <span className="material-symbols-outlined text-[28px]">hub</span>
     </div>
     <span className="font-mono text-[10px] text-zinc-400 uppercase">1-Click Synthesis</span>
@@ -357,7 +358,7 @@ function Capabilities() {
     </div>
     <div className="bg-black/50 rounded-2xl border border-white/10 p-3 text-center">
     <div className="font-mono text-[10px] text-zinc-400 mb-2">Cluster Matrix → Spatial Tree</div>
-    <div className="py-2 px-3 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-[#2997ff] truncate">
+    <div className="py-2 px-3 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-accent truncate">
                 /security-compliance [Generated]
               </div>
     </div>
@@ -366,7 +367,7 @@ function Capabilities() {
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <div>
     <div className="flex items-center justify-between mb-4">
-    <div className="w-10 h-10 flex items-center justify-start text-[#2997ff]">
+    <div className="w-10 h-10 flex items-center justify-start text-accent">
     <span className="material-symbols-outlined text-[28px]">groups</span>
     </div>
     <span className="font-mono text-[10px] text-zinc-400 uppercase">Multiplayer</span>
@@ -376,17 +377,17 @@ function Capabilities() {
     </div>
     <div className="bg-black/50 rounded-2xl border border-white/10 p-3 space-y-2">
     <div className="flex items-center gap-2">
-    <div className="w-5 h-5 rounded-full bg-[#0071e3] text-[9px] font-bold text-white flex items-center justify-center">SK</div>
+    <div className="w-5 h-5 rounded-full bg-accent text-[9px] font-bold text-white flex items-center justify-center">SK</div>
     <div className="text-[11px] text-zinc-300 truncate">“Should /changelog live under /resources?”</div>
     </div>
-    <div className="text-[10px] font-mono text-emerald-400">Resolved by Marcus • 2m ago</div>
+    <div className="text-[10px] font-mono text-[#4fd09b]">Resolved by Marcus • 2m ago</div>
     </div>
     </div>
     {/* 5: Branching & Versioning */}
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <div>
     <div className="flex items-center justify-between mb-4">
-    <div className="w-10 h-10 flex items-center justify-start text-[#2997ff]">
+    <div className="w-10 h-10 flex items-center justify-start text-accent">
     <span className="material-symbols-outlined text-[28px]">fork_right</span>
     </div>
     <span className="font-mono text-[10px] text-zinc-400 uppercase">Git-Style Diff</span>
@@ -397,16 +398,16 @@ function Capabilities() {
     <div className="bg-black/50 rounded-2xl border border-white/10 p-3 font-mono text-[11px] space-y-1">
     <div className="flex justify-between text-zinc-200">
     <span>branch: v3-revamp</span>
-    <span className="text-[#2997ff]">+14 / -3</span>
+    <span className="text-accent">+14 / -3</span>
     </div>
-    <div className="text-emerald-400 text-[10px]">+ /solutions/spatial</div>
+    <div className="text-[#4fd09b] text-[10px]">+ /solutions/spatial</div>
     </div>
     </div>
     {/* 6: Dev Handoff */}
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <div>
     <div className="flex items-center justify-between mb-4">
-    <div className="w-10 h-10 flex items-center justify-start text-[#2997ff]">
+    <div className="w-10 h-10 flex items-center justify-start text-accent">
     <span className="material-symbols-outlined text-[28px]">data_object</span>
     </div>
     <span className="font-mono text-[10px] text-zinc-400 uppercase">Export</span>
@@ -415,9 +416,9 @@ function Capabilities() {
     <p className="text-[13px] text-[#a1a1aa] mb-6 leading-relaxed">Instant compilation into XML sitemaps, Next.js App Router scaffolds, and Figma token maps.</p>
     </div>
     <div className="bg-black/50 rounded-2xl border border-white/10 p-3 font-mono text-[10px] text-zinc-400 leading-tight">
-              &lt;<span className="text-[#2997ff]">url</span>&gt;<br />
+              &lt;<span className="text-accent">url</span>&gt;<br />
                 &lt;<span className="text-white">loc</span>&gt;https://acme.co/spatial&lt;/<span className="text-white">loc</span>&gt;<br />
-              &lt;/<span className="text-[#2997ff]">url</span>&gt;
+              &lt;/<span className="text-accent">url</span>&gt;
             </div>
     </div>
     </div>
@@ -436,11 +437,11 @@ function Pipeline() {
     <section id="our-approach" className="scroll-mt-28 w-full py-24 px-6 lg:px-12 max-w-[1240px] mx-auto">
     <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
     <div>
-    <div className="block font-mono text-[11px] text-[#2997ff] uppercase tracking-wider mb-3">
+    <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-3">
               [ Pipeline ]
             </div>
     <h2 className="text-3xl md:text-5xl font-normal tracking-[-0.03em] text-white">
-              From research to sitemap<br />in <span className="text-[#2997ff]">three steps</span>
+              From research to sitemap<br />in <span className="text-accent">three steps</span>
     </h2>
     </div>
     {/* Step Buttons */}
@@ -464,16 +465,16 @@ function Pipeline() {
     {/* Step 1 */}
     <div className={`w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${step === 1 ? "" : "hidden"}`}>
     <div className="lg:col-span-5">
-    <span className="font-mono text-[11px] text-[#2997ff] uppercase tracking-wider">Step 01 • Clustering</span>
+    <span className="font-mono text-[11px] text-accent uppercase tracking-wider">Step 01 • Clustering</span>
     <h3 className="text-2xl md:text-3xl text-white font-semibold mt-2 mb-4">Gather mental models with card sorting</h3>
     <p className="text-[14px] text-[#a1a1aa] leading-relaxed mb-6">Launch unmoderated studies to vetted global participants. Watch the similarity matrix synthesize clusters automatically.</p>
     <div className="space-y-2 text-[13px] text-zinc-300">
     <div className="flex items-center gap-2">
-    <span className="material-symbols-outlined text-[18px] text-[#2997ff]">check_circle</span>
+    <span className="material-symbols-outlined text-[18px] text-accent">check_circle</span>
     <span>Open, closed, and hybrid card sorts</span>
     </div>
     <div className="flex items-center gap-2">
-    <span className="material-symbols-outlined text-[18px] text-[#2997ff]">check_circle</span>
+    <span className="material-symbols-outlined text-[18px] text-accent">check_circle</span>
     <span>Real-time semantic label clustering</span>
     </div>
     </div>
@@ -481,7 +482,7 @@ function Pipeline() {
     <div className="lg:col-span-7 bg-black/60 rounded-2xl border border-white/10 p-6">
     <div className="flex justify-between items-center mb-4 pb-3 border-b border-white/10 font-mono text-[11px]">
     <span className="text-zinc-200">Category Agreement Heatmap</span>
-    <span className="text-emerald-400">High Consensus</span>
+    <span className="text-[#4fd09b]">High Consensus</span>
     </div>
     <div className="grid grid-cols-4 gap-2 font-mono text-[11px]">
     <div className="text-zinc-500 uppercase text-[10px]">Node</div>
@@ -490,28 +491,28 @@ function Pipeline() {
     <div className="text-center text-zinc-500 uppercase text-[10px]">Dev</div>
     <div className="text-white truncate">/billing</div>
     <div className="bg-white/5 text-zinc-500 text-center py-2 rounded">4%</div>
-    <div className="bg-[#0071e3]/30 text-[#2997ff] font-bold text-center py-2 rounded border border-[#2997ff]/40">96%</div>
+    <div className="bg-accent/30 text-accent font-bold text-center py-2 rounded border border-accent/40">96%</div>
     <div className="bg-white/5 text-zinc-500 text-center py-2 rounded">0%</div>
     <div className="text-white truncate">/api-keys</div>
     <div className="bg-white/5 text-zinc-500 text-center py-2 rounded">2%</div>
     <div className="bg-white/5 text-zinc-500 text-center py-2 rounded">18%</div>
-    <div className="bg-[#0071e3]/30 text-[#2997ff] font-bold text-center py-2 rounded border border-[#2997ff]/40">80%</div>
+    <div className="bg-accent/30 text-accent font-bold text-center py-2 rounded border border-accent/40">80%</div>
     </div>
     </div>
     </div>
     {/* Step 2 */}
     <div className={`w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${step === 2 ? "" : "hidden"}`}>
     <div className="lg:col-span-5">
-    <span className="font-mono text-[11px] text-[#2997ff] uppercase tracking-wider">Step 02 • Validation</span>
+    <span className="font-mono text-[11px] text-accent uppercase tracking-wider">Step 02 • Validation</span>
     <h3 className="text-2xl md:text-3xl text-white font-semibold mt-2 mb-4">Stress-test with tree tests</h3>
     <p className="text-[14px] text-[#a1a1aa] leading-relaxed mb-6">Strip away graphic design cues to measure pure information scent, directness, and task success metrics.</p>
     <div className="space-y-2 text-[13px] text-zinc-300">
     <div className="flex items-center gap-2">
-    <span className="material-symbols-outlined text-[18px] text-[#2997ff]">check_circle</span>
+    <span className="material-symbols-outlined text-[18px] text-accent">check_circle</span>
     <span>Millisecond path tracking without bias</span>
     </div>
     <div className="flex items-center gap-2">
-    <span className="material-symbols-outlined text-[18px] text-[#2997ff]">check_circle</span>
+    <span className="material-symbols-outlined text-[18px] text-accent">check_circle</span>
     <span>Pietree journey visualization for path drift</span>
     </div>
     </div>
@@ -523,7 +524,7 @@ function Pipeline() {
     <div className="font-mono text-[10px] text-zinc-400 mt-1">SUCCESS</div>
     </div>
     <div className="p-3 bg-white/5 rounded-xl border border-white/10">
-    <div className="text-2xl font-bold text-[#2997ff] font-mono">89.0%</div>
+    <div className="text-2xl font-bold text-accent font-mono">89.0%</div>
     <div className="font-mono text-[10px] text-zinc-400 mt-1">DIRECTNESS</div>
     </div>
     <div className="p-3 bg-white/5 rounded-xl border border-white/10">
@@ -534,11 +535,11 @@ function Pipeline() {
     <div className="space-y-1.5">
     <div className="flex justify-between text-[11px] font-mono">
     <span className="text-zinc-400">Path: /account → /invoices</span>
-    <span className="text-emerald-400">89% of users</span>
+    <span className="text-[#4fd09b]">89% of users</span>
     </div>
     <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden flex">
-    <div className="bg-[#2997ff] h-full w-[89%]"></div>
-    <div className="bg-amber-500 h-full w-[11%]"></div>
+    <div className="bg-accent h-full w-[89%]"></div>
+    <div className="bg-[#8783d1] h-full w-[11%]"></div>
     </div>
     </div>
     </div>
@@ -546,16 +547,16 @@ function Pipeline() {
     {/* Step 3 */}
     <div className={`w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${step === 3 ? "" : "hidden"}`}>
     <div className="lg:col-span-5">
-    <span className="font-mono text-[11px] text-[#2997ff] uppercase tracking-wider">Step 03 • Deployment</span>
+    <span className="font-mono text-[11px] text-accent uppercase tracking-wider">Step 03 • Deployment</span>
     <h3 className="text-2xl md:text-3xl text-white font-semibold mt-2 mb-4">Ship consensus straight to code</h3>
     <p className="text-[14px] text-[#a1a1aa] leading-relaxed mb-6">Export validated sitemaps into your tech stack. Zero spreadsheets, zero broken routing paths.</p>
     <div className="space-y-2 text-[13px] text-zinc-300">
     <div className="flex items-center gap-2">
-    <span className="material-symbols-outlined text-[18px] text-[#2997ff]">check_circle</span>
+    <span className="material-symbols-outlined text-[18px] text-accent">check_circle</span>
     <span>1-click Figma component sync</span>
     </div>
     <div className="flex items-center gap-2">
-    <span className="material-symbols-outlined text-[18px] text-[#2997ff]">check_circle</span>
+    <span className="material-symbols-outlined text-[18px] text-accent">check_circle</span>
     <span>Direct Next.js App Router folder scaffold</span>
     </div>
     </div>
@@ -563,12 +564,12 @@ function Pipeline() {
     <div className="lg:col-span-7 bg-black/60 rounded-2xl border border-white/10 p-6">
     <div className="flex items-center justify-between mb-3">
     <span className="text-white font-semibold text-[13px]">Consensus Verified</span>
-    <span className="font-mono text-[10px] bg-[#0071e3]/20 text-[#2997ff] px-2 py-0.5 rounded-full border border-[#2997ff]/40">READY TO SHIP</span>
+    <span className="font-mono text-[10px] bg-accent/20 text-accent px-2 py-0.5 rounded-full border border-accent/40">READY TO SHIP</span>
     </div>
     <div className="bg-black rounded-xl p-4 font-mono text-[11px] space-y-1 border border-white/10">
-    <p className="text-[#2997ff]">$ sortly export --format=nextjs</p>
+    <p className="text-accent">$ sortly export --format=nextjs</p>
     <p className="text-zinc-500">&gt; Compiling 142 routes...</p>
-    <p className="text-emerald-400 font-semibold">&gt; Successfully written to /app/routes/ (2.4s)</p>
+    <p className="text-[#4fd09b] font-semibold">&gt; Successfully written to /app/routes/ (2.4s)</p>
     </div>
     </div>
     </div>
@@ -585,7 +586,7 @@ function UseCases() {
   return (
     <section id="use-cases" className="scroll-mt-28 w-full py-24 px-6 lg:px-12 max-w-[1240px] mx-auto border-t border-white/10">
     <div className="flex flex-col items-center text-center mb-16">
-    <div className="block font-mono text-[11px] text-[#2997ff] uppercase tracking-wider mb-3">
+    <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-3">
             [ Scalable Taxonomy ]
           </div>
     <h2 className="text-3xl md:text-5xl font-normal tracking-tight text-white">
@@ -597,7 +598,7 @@ function UseCases() {
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <div>
     <div className="flex items-center justify-between mb-4">
-    <span className="font-mono text-[10px] text-[#2997ff] bg-[#0071e3]/20 border border-[#2997ff]/40 px-2.5 py-1 rounded-full font-bold">140+ NODES</span>
+    <span className="font-mono text-[10px] text-accent bg-accent/20 border border-accent/40 px-2.5 py-1 rounded-full font-bold">140+ NODES</span>
     <span className="font-mono text-[11px] text-zinc-400">SaaS Multi-Product</span>
     </div>
     <h3 className="text-xl text-white font-semibold mb-2">SaaS Multi-Product Platform</h3>
@@ -606,7 +607,7 @@ function UseCases() {
               </p>
     </div>
     <div className="bg-black/50 rounded-2xl border border-white/10 p-4 font-mono text-[11px] space-y-1.5">
-    <div className="text-[#2997ff]">/workspace/[id]/settings</div>
+    <div className="text-accent">/workspace/[id]/settings</div>
     <div className="pl-3 border-l border-white/20 text-zinc-400 space-y-0.5">
     <div>/members • RBAC matrix</div>
     <div>/audit-logs • SOC2 retention</div>
@@ -626,7 +627,7 @@ function UseCases() {
               </p>
     </div>
     <div className="bg-black/50 rounded-2xl border border-white/10 p-4 font-mono text-[11px] space-y-1.5">
-    <div className="text-emerald-400">/shop/apparel/outerwear</div>
+    <div className="text-[#4fd09b]">/shop/apparel/outerwear</div>
     <div className="pl-3 border-l border-white/20 text-zinc-400 space-y-0.5">
     <div>/unisex • Dynamic filter</div>
     <div>/waterproof • Canonical tag</div>
@@ -637,7 +638,7 @@ function UseCases() {
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <div>
     <div className="flex items-center justify-between mb-4">
-    <span className="font-mono text-[10px] text-[#2997ff] bg-[#0071e3]/20 border border-[#2997ff]/40 px-2.5 py-1 rounded-full font-bold">DOCS AS CODE</span>
+    <span className="font-mono text-[10px] text-accent bg-accent/20 border border-accent/40 px-2.5 py-1 rounded-full font-bold">DOCS AS CODE</span>
     <span className="font-mono text-[11px] text-zinc-400">Developer Hub</span>
     </div>
     <h3 className="text-xl text-white font-semibold mb-2">Developer Documentation Hub</h3>
@@ -646,7 +647,7 @@ function UseCases() {
               </p>
     </div>
     <div className="bg-black/50 rounded-2xl border border-white/10 p-4 font-mono text-[11px] space-y-1.5">
-    <div className="text-[#2997ff]">/docs/api/v2/auth</div>
+    <div className="text-accent">/docs/api/v2/auth</div>
     <div className="pl-3 border-l border-white/20 text-zinc-400 space-y-0.5">
     <div>POST /oauth/token • 200 OK</div>
     <div>GET /userinfo • Scoped</div>
@@ -666,7 +667,7 @@ function UseCases() {
               </p>
     </div>
     <div className="bg-black/50 rounded-2xl border border-white/10 p-4 font-mono text-[11px] space-y-1.5">
-    <div className="text-emerald-400">/internal/security/policies</div>
+    <div className="text-[#4fd09b]">/internal/security/policies</div>
     <div className="pl-3 border-l border-white/20 text-zinc-400 space-y-0.5">
     <div>/incident-response-v4</div>
     <div>/soc2-type-2-procedures</div>
@@ -687,7 +688,7 @@ function Testimonials() {
     <section className="w-full py-24 px-6 lg:px-12 border-t border-white/10">
     <div className="max-w-[1240px] mx-auto">
     <div className="text-center max-w-xl mx-auto mb-16">
-    <span className="font-mono text-[11px] text-[#2997ff] uppercase tracking-wider block mb-3">[ Testimonials ]</span>
+    <span className="font-mono text-[11px] text-accent uppercase tracking-wider block mb-3">[ Testimonials ]</span>
     <h2 className="text-3xl md:text-4xl font-normal tracking-tight text-white">
               Built for the architects<br />who shape the modern web
             </h2>
@@ -696,10 +697,10 @@ function Testimonials() {
     {/* Quote 1 */}
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <p className="text-[15px] text-zinc-300 leading-relaxed mb-8">
-                “Sortly transformed how we pitched redesigns. We showed tree test data verifying a <span className="text-[#2997ff] font-semibold">40% jump</span> in findability before writing a single line of frontend code.”
+                “Sortly transformed how we pitched redesigns. We showed tree test data verifying a <span className="text-accent font-semibold">40% jump</span> in findability before writing a single line of frontend code.”
               </p>
     <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-    <div className="w-10 h-10 rounded-full bg-[#0071e3] text-white font-bold text-sm flex items-center justify-center">CV</div>
+    <div className="w-10 h-10 rounded-full bg-accent text-white font-bold text-sm flex items-center justify-center">CV</div>
     <div>
     <div className="font-semibold text-[14px] text-white">Dr. Claire Vance</div>
     <div className="font-mono text-[11px] text-zinc-400">Principal IA • Spotify</div>
@@ -712,7 +713,7 @@ function Testimonials() {
                 “Card sorting used to mean messy CSVs in whiteboard tools. Sortly performs statistical similarity clustering in real-time right inside the spatial canvas.”
               </p>
     <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-    <div className="w-10 h-10 rounded-full bg-amber-500 text-white font-bold text-sm flex items-center justify-center">MT</div>
+    <div className="w-10 h-10 rounded-full bg-[#4fd09b] text-[#252323] font-bold text-sm flex items-center justify-center">MT</div>
     <div>
     <div className="font-semibold text-[14px] text-white">Marcus Thorne</div>
     <div className="font-mono text-[11px] text-zinc-400">Head of Research • Monzo</div>
@@ -748,11 +749,11 @@ function Pricing({ onSelectPlan }) {
   return (
     <section id="pricing" className="scroll-mt-28 w-full py-24 px-6 lg:px-12 max-w-[1240px] mx-auto border-t border-white/10">
     <div className="flex flex-col items-center text-center mb-12">
-    <div className="block font-mono text-[11px] text-[#2997ff] uppercase tracking-wider mb-3">
+    <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-3">
             [ Pricing ]
           </div>
     <h2 className="text-3xl md:text-5xl font-normal tracking-tight text-white mb-8">
-            Structure your site.<br /><span className="text-[#2997ff]">Scale with confidence.</span>
+            Structure your site.<br /><span className="text-accent">Scale with confidence.</span>
     </h2>
     {/* Toggle */}
     <div className="flex items-center gap-1 glass-card p-1.5 rounded-full border border-white/15">
@@ -761,7 +762,7 @@ function Pricing({ onSelectPlan }) {
             </button>
     <button className={(yearly ? BILL_ON : BILL_OFF) + " flex items-center gap-1.5"} onClick={() => setYearly(true)}>
     <span>Annual</span>
-    <span className="bg-[#0071e3]/30 text-[#2997ff] font-mono text-[10px] px-1.5 py-0.5 rounded-full border border-[#2997ff]/40">Save 20%</span>
+    <span className="bg-accent/30 text-accent font-mono text-[10px] px-1.5 py-0.5 rounded-full border border-accent/40">Save 20%</span>
     </button>
     </div>
     </div>
@@ -796,8 +797,8 @@ function Pricing({ onSelectPlan }) {
             </a>
     </div>
     {/* Professional */}
-    <div className="glass-card rounded-3xl p-8 flex flex-col justify-between relative border border-[#2997ff]">
-    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#0071e3] text-white font-mono text-[10px] tracking-wider uppercase px-3 py-1 rounded-full font-bold">
+    <div className="glass-card rounded-3xl p-8 flex flex-col justify-between relative border border-accent">
+    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-accent text-white font-mono text-[10px] tracking-wider uppercase px-3 py-1 rounded-full font-bold">
               Most Popular for Teams
             </div>
     <div>
@@ -809,19 +810,19 @@ function Pricing({ onSelectPlan }) {
     </div>
     <div className="space-y-3 text-[13px] text-zinc-200 mb-8">
     <div className="flex items-center gap-2.5">
-    <span className="material-symbols-outlined text-[16px] text-[#2997ff]">check</span>
+    <span className="material-symbols-outlined text-[16px] text-accent">check</span>
     <span className="font-semibold text-white">Unlimited Sitemaps &amp; Nodes</span>
     </div>
     <div className="flex items-center gap-2.5">
-    <span className="material-symbols-outlined text-[16px] text-[#2997ff]">check</span>
+    <span className="material-symbols-outlined text-[16px] text-accent">check</span>
     <span>Unlimited Card Sorts &amp; Tree Tests</span>
     </div>
     <div className="flex items-center gap-2.5">
-    <span className="material-symbols-outlined text-[16px] text-[#2997ff]">check</span>
+    <span className="material-symbols-outlined text-[16px] text-accent">check</span>
     <span>Multiplayer Spatial Canvas</span>
     </div>
     <div className="flex items-center gap-2.5">
-    <span className="material-symbols-outlined text-[16px] text-[#2997ff]">check</span>
+    <span className="material-symbols-outlined text-[16px] text-accent">check</span>
     <span>Git-style Branching &amp; Diffs</span>
     </div>
     </div>
@@ -907,7 +908,7 @@ const FAQItem = ({ q, a, id }) => {
         <span
           aria-hidden="true"
           className={`material-symbols-outlined text-[20px] shrink-0 transition-transform duration-200 ${
-            open ? 'rotate-45 text-[#2997ff]' : 'text-zinc-400'
+            open ? 'rotate-45 text-accent' : 'text-zinc-400'
           }`}
         >
           add
@@ -926,7 +927,7 @@ const Faq = () => (
   <section id="faq" className="scroll-mt-28 w-full py-24 px-6 lg:px-12 max-w-[1240px] mx-auto border-t border-white/10">
     <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
       <div>
-        <div className="block font-mono text-[11px] text-[#2997ff] uppercase tracking-wider mb-4">
+        <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-4">
           [ FAQ ]
         </div>
         <h2 className="text-3xl md:text-5xl font-normal tracking-[-0.03em] text-white leading-[1.1]">
@@ -947,7 +948,7 @@ const Faq = () => (
 // ----------------------------------------------------------------------
 const FIELD =
   'w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-[14px] text-white placeholder:text-zinc-500 ' +
-  'transition-colors focus:outline-none focus:border-[#2997ff] focus:ring-4 focus:ring-[#2997ff]/20';
+  'transition-colors focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20';
 
 // Same Firebase path and payload as the previous contact form, so existing
 // messages and any tooling reading `contactMessages` keep working.
@@ -979,7 +980,7 @@ const ContactForm = () => {
   if (status === 'sent') {
     return (
       <div className="glass-card rounded-3xl p-8 text-center" role="status">
-        <span className="material-symbols-outlined text-[32px] text-[#2997ff] mb-3 block">check_circle</span>
+        <span className="material-symbols-outlined text-[32px] text-accent mb-3 block">check_circle</span>
         <h3 className="text-[17px] font-semibold text-white mb-1.5">Message sent</h3>
         <p className="text-[13px] text-zinc-400">We'll get back to you shortly.</p>
       </div>
@@ -1003,7 +1004,7 @@ const ContactForm = () => {
       />
 
       {status === 'error' && (
-        <p className="text-[12px] text-red-400" role="alert">
+        <p className="text-[12px] text-[#ff6663]" role="alert">
           Something went wrong sending your message — please try again.
         </p>
       )}
@@ -1023,7 +1024,7 @@ const Contact = () => (
   <section id="contact" className="scroll-mt-28 w-full py-24 px-6 lg:px-12 max-w-[1240px] mx-auto border-t border-white/10">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-14 items-start">
       <div>
-        <div className="block font-mono text-[11px] text-[#2997ff] uppercase tracking-wider mb-4">
+        <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-4">
           [ Get in touch ]
         </div>
         <h2 className="text-3xl md:text-5xl font-normal tracking-[-0.03em] text-white leading-[1.1] mb-5">
@@ -1043,23 +1044,23 @@ const Contact = () => (
 // Closing call to action
 // ----------------------------------------------------------------------
 // Closing call to action.
-function FinalCTA({ onStart }) {
+function FinalCTA({ onStart, user }) {
   return (
     <section className="w-full py-24 px-6 lg:px-12 relative">
     <div className="max-w-[1240px] mx-auto rounded-3xl glass-card p-10 md:p-20 text-center relative overflow-hidden border border-white/20">
     <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-    <div className="block font-mono text-[11px] text-[#2997ff] uppercase tracking-wider mb-6">
+    <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-6">
               Architectural Precision
             </div>
     <h2 className="text-3xl md:text-6xl font-normal tracking-tight text-white mb-6 leading-[1.1]">
-              Ready to build information architecture<br />that <span className="text-[#2997ff]">actually works</span>?
+              Ready to build information architecture<br />that <span className="text-accent">actually works</span>?
             </h2>
     <p className="text-[16px] text-zinc-300 max-w-xl mb-10 leading-relaxed font-light">
               Stop debating site menus in chaotic spreadsheets. Model, test, and ship your next digital experience with research-backed consensus.
             </p>
     <div className="flex flex-col sm:flex-row items-center gap-4 mb-6">
     <StrataStartMenu align="left" onSelect={onStart} className="h-12 px-8 rounded-full bg-white hover:bg-zinc-200 text-black text-[14px] font-semibold flex items-center justify-center gap-2 transition-all hover:scale-[1.02]">
-    <span>Start for free</span>
+    <span>{user ? 'Get started' : 'Start for free'}</span>
     </StrataStartMenu>
     <a className="h-12 px-8 rounded-full glass-card hover:bg-white/10 border border-white/20 text-white text-[14px] font-medium flex items-center justify-center transition-colors" href="#contact">
                 Book a 15-min demo
@@ -1085,7 +1086,7 @@ function Footer() {
     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-14 text-[13px]">
     <div className="col-span-2 lg:col-span-1">
     <div className="flex items-center gap-2.5 mb-4">
-    <div className="w-6 h-6 rounded-full bg-[#0071e3] flex items-center justify-center">
+    <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
     <span className="material-symbols-outlined text-[14px] text-white">blur_circular</span>
     </div>
     <span className="text-lg font-bold tracking-tight text-white">Sortly</span>
@@ -1094,7 +1095,7 @@ function Footer() {
               The spatial information architecture and UX structural modeling environment for modern product teams.
             </p>
     <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
-    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span className="w-2 h-2 rounded-full bg-[#4fd09b] animate-pulse"></span>
     <span className="font-mono text-[10px] text-zinc-400">Spatial Engine Operational</span>
     </div>
     </div>
@@ -1150,6 +1151,60 @@ function Footer() {
 }
 
 // ----------------------------------------------------------------------
+// Scroll reveal
+// ----------------------------------------------------------------------
+
+// Blocks that fade and rise into view as they enter the viewport. Chosen by
+// structure so the section markup stays free of animation attributes; elements
+// that enter together are staggered in reading order.
+const REVEAL_TARGETS = [
+  '#product > *',                                              // hero: headline, subhead, buttons, mockup
+  'main > section:nth-of-type(2) .grid > div:first-child > *', // spatial engine: copy blocks
+  'main > section:nth-of-type(2) .grid > div:last-child',      // spatial engine: card
+  '#features > div:first-child', '#features .grid > *',
+  '#our-approach > div:first-child', '#our-approach > div:nth-child(2)',
+  '#use-cases > div:first-child', '#use-cases .grid > *',
+  '#pricing > div:first-child', '#pricing .grid > *',
+  '#faq > div > div:first-child', '#faq > div > div:last-child > *',
+  '#contact > div > *',
+  'main > section:last-of-type > div',                         // closing call to action
+  'footer .grid > *',
+];
+
+function useScrollReveal(rootRef) {
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === 'undefined') return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const targets = [...new Set(REVEAL_TARGETS.flatMap((sel) => [...root.querySelectorAll(sel)]))];
+    // never animate something inside another animated block (they'd compound)
+    const list = targets.filter((el) => !targets.some((o) => o !== el && o.contains(el)));
+
+    // attributes (not classes): React owns className and would otherwise wipe them
+    root.setAttribute('data-reveal-ready', '');
+    list.forEach((el) => el.setAttribute('data-reveal', ''));
+
+    const io = new IntersectionObserver((entries) => {
+      const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      entering.forEach((el, i) => {
+        el.style.setProperty('--reveal-delay', `${Math.min(i * 90, 450)}ms`);
+        el.setAttribute('data-in', '');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    list.forEach((el) => io.observe(el));
+
+    return () => {
+      io.disconnect();
+      root.removeAttribute('data-reveal-ready');
+      list.forEach((el) => { el.removeAttribute('data-reveal'); el.removeAttribute('data-in'); el.style.removeProperty('--reveal-delay'); });
+    };
+  }, [rootRef]);
+}
+
+// ----------------------------------------------------------------------
 // Page: owns the theme and login state and composes the sections
 // ----------------------------------------------------------------------
 const LandingPage = ({ onGetStarted }) => {
@@ -1158,6 +1213,8 @@ const LandingPage = ({ onGetStarted }) => {
     try { return localStorage.getItem(THEME_KEY) === 'light'; } catch { return false; }
   });
   const { user } = useAuth();
+  const rootRef = useRef(null);
+  useScrollReveal(rootRef);
 
   // page-level niceties the original put on <html>/<body>
   useEffect(() => {
@@ -1174,7 +1231,7 @@ const LandingPage = ({ onGetStarted }) => {
 
   useEffect(() => {
     try { localStorage.setItem(THEME_KEY, light ? 'light' : 'dark'); } catch { /* storage unavailable */ }
-    document.body.style.background = light ? '#f5f5f7' : '#000';
+    document.body.style.background = light ? '#fafafa' : '#0a0a0a';
   }, [light]);
 
   const start = (target) => { if (onGetStarted) onGetStarted(target); };
@@ -1182,7 +1239,7 @@ const LandingPage = ({ onGetStarted }) => {
   const login = (e) => { e.preventDefault(); if (user) { if (onGetStarted) onGetStarted('studio'); } else setAuthOpen(true); };
 
   return (
-    <div className={`strata-lp ${light ? "is-light" : ""} bg-black text-zinc-100 antialiased selection:bg-[#2997ff] selection:text-black font-sans min-h-screen`}>
+    <div ref={rootRef} className={`strata-lp ${light ? "is-light" : ""} bg-black text-zinc-100 antialiased selection:bg-accent selection:text-black font-sans min-h-screen`}>
       <Navbar
         light={light}
         onToggleTheme={() => setLight((v) => !v)}
@@ -1191,7 +1248,7 @@ const LandingPage = ({ onGetStarted }) => {
         onStart={start}
       />
       <main className="w-full pt-28 bg-black min-h-screen relative overflow-hidden">
-        <Hero onStart={start} />
+        <Hero user={user} onStart={start} />
         <SpatialEngine />
         <Capabilities />
         <Pipeline />
@@ -1200,7 +1257,7 @@ const LandingPage = ({ onGetStarted }) => {
         <Pricing onSelectPlan={go} />
         <Faq />
         <Contact />
-        <FinalCTA onStart={start} />
+        <FinalCTA user={user} onStart={start} />
       </main>
       <Footer />
 

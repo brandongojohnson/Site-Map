@@ -19,7 +19,7 @@ const NodeCard = ({ node, isSelected, onSelect, onAddChild }) => {
           <feDropShadow
             dx="0" dy="2"
             stdDeviation={isSelected ? '6' : '3'}
-            floodColor={isSelected ? 'var(--app-accent, #0071e3)' : '#c6c6c6'}
+            floodColor={isSelected ? 'var(--app-accent, #0163e0)' : 'var(--app-node-shadow, #c6c6c6)'}
             floodOpacity={isSelected ? '0.25' : '0.25'}
           />
         </filter>
@@ -30,7 +30,7 @@ const NodeCard = ({ node, isSelected, onSelect, onAddChild }) => {
         width={NODE_W} height={NODE_H}
         rx={12} ry={12}
         fill="var(--app-node-fill, white)"
-        stroke={isSelected ? 'var(--app-accent, #0071e3)' : hovered ? 'var(--app-node-stroke-hover, #555)' : 'var(--app-node-stroke, #e0e0e0)'}
+        stroke={isSelected ? 'var(--app-accent, #0163e0)' : hovered ? 'var(--app-node-stroke-hover, #555)' : 'var(--app-node-stroke, #e0e0e0)'}
         strokeWidth={isSelected ? 2 : 1}
         filter={`url(#shadow-${node.id})`}
         onClick={() => onSelect()}
@@ -52,7 +52,7 @@ const NodeCard = ({ node, isSelected, onSelect, onAddChild }) => {
       </text>
 
       <circle cx={NODE_W - 14} cy={14} r={4}
-        fill={node.status === 'public' ? '#22c55e' : '#f59e0b'} />
+        fill={node.status === 'public' ? '#4fd09b' : '#8783d1'} />
 
       {/* Invisible bridge between the card's bottom edge and the + button.
          Hover on an SVG group only counts painted pixels, so without this the
@@ -71,7 +71,7 @@ const NodeCard = ({ node, isSelected, onSelect, onAddChild }) => {
 
       {hovered && (
         <g onClick={(e) => { e.stopPropagation(); onAddChild(node.id); }}>
-          <circle cx={NODE_W / 2} cy={NODE_H + 28} r={14} fill="var(--app-accent, #0071e3)" stroke="var(--app-node-fill, white)" strokeWidth={2} />
+          <circle cx={NODE_W / 2} cy={NODE_H + 28} r={14} fill="var(--app-accent, #0163e0)" stroke="var(--app-node-fill, white)" strokeWidth={2} />
           <text x={NODE_W / 2} y={NODE_H + 33} textAnchor="middle" fontSize={18} fill="white"
             style={{ userSelect: 'none', fontWeight: 600 }}>
             +

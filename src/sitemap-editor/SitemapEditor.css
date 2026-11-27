@@ -18,12 +18,12 @@
 }
 
 .sitemap-editor-error-text {
-  color: #dc2626;
+  color: #d4403d;
 }
 
 .sitemap-editor-error-btn {
   padding: 12px 24px;
-  background: var(--app-accent);
+  background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
   font-weight: 700;

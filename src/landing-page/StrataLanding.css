@@ -1,5 +1,5 @@
 /* ---- scoped reset (so the rest of the app is untouched) ---- */
-.strata-lp { background: #000; color: #f4f4f5; font-family: 'Geist', 'Inter', -apple-system, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+.strata-lp { --accent-gradient: linear-gradient(180deg, #18acfe, #0163e0); background: #0a0a0a; color: #fafafa; font-family: 'Geist', system-ui, -apple-system, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
 .strata-lp *, .strata-lp *::before, .strata-lp *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: currentColor; }
 .strata-lp h1, .strata-lp h2, .strata-lp h3, .strata-lp h4, .strata-lp p, .strata-lp ul { margin: 0; font-size: inherit; font-weight: inherit; }
 .strata-lp ul { padding: 0; list-style: none; }
@@ -68,7 +68,7 @@
 @keyframes strata-marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
 .strata-lp .animate-marquee { display: flex; width: max-content; animation: strata-marquee 35s linear infinite; }
 .strata-lp .animate-marquee:hover { animation-play-state: paused; }
-.strata-lp .glass-card { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+.strata-lp .glass-card { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
 .strata-lp .glass-card-hover { transition: all .3s cubic-bezier(.16, 1, .3, 1); }
 .strata-lp .glass-card-hover:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.22); transform: translateY(-2px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
 .strata-lp .text-glow { text-shadow: 0 0 40px rgba(255, 255, 255, 0.35); }
@@ -77,8 +77,8 @@
 /* ================= LIGHT MODE =================
    The design is authored dark. .is-light remaps its colour utilities. */
 .strata-lp { transition: background-color .35s ease, color .35s ease; }
-.strata-lp.is-light { --ink: #0b0b0f; background: #f5f5f7; color: #18181b; color-scheme: light; }
-.strata-lp.is-light.bg-black, .strata-lp.is-light .bg-black { background-color: #f5f5f7; }
+.strata-lp.is-light { --ink: #252323; background: #fafafa; color: #18181b; color-scheme: light; }
+.strata-lp.is-light.bg-black, .strata-lp.is-light .bg-black { background-color: #fafafa; }
 .strata-lp.is-light .text-glow { text-shadow: none; }
 
 /* text */
@@ -90,18 +90,17 @@
 .strata-lp.is-light .text-zinc-400, .strata-lp.is-light .text-\[\#a1a1aa\] { color: #52525b; }
 .strata-lp.is-light .text-zinc-500 { color: #71717a; }
 .strata-lp.is-light .text-white\/70 { color: rgba(11,11,15,.6); }
-.strata-lp.is-light .text-\[\#2997ff\] { color: #0071e3; }
-.strata-lp.is-light .text-emerald-400 { color: #059669; }
+.strata-lp.is-light .text-accent { color: #0163e0; }
+.strata-lp.is-light .text-\[\#4fd09b\] { color: #0b5563; }
 
-/* white-on-colour stays white (blue chips/buttons, avatars) */
-.strata-lp.is-light .bg-\[\#0071e3\], .strata-lp.is-light .bg-\[\#0071e3\] .text-white,
-.strata-lp.is-light .bg-amber-500, .strata-lp.is-light .bg-purple-500,
+/* white text stays white on the accent gradient and the charcoal avatar */
+.strata-lp.is-light .bg-accent, .strata-lp.is-light .bg-accent .text-white,
 .strata-lp.is-light .bg-zinc-800 { color: #fff; }
 
 /* the white pill buttons become dark pills */
-.strata-lp.is-light .bg-white.text-black { background-color: #0b0b0f; color: #fff; }
+.strata-lp.is-light .bg-white.text-black { background-color: #252323; color: #fff; }
 .strata-lp.is-light .hover\:bg-zinc-200:hover { background-color: #27272a; }
-.strata-lp.is-light .bg-white { background-color: #0b0b0f; }
+.strata-lp.is-light .bg-white { background-color: #252323; }
 
 /* translucent white fills -> translucent black fills */
 .strata-lp.is-light .bg-white\/5, .strata-lp.is-light .bg-white\/\[0\.02\], .strata-lp.is-light .bg-white\/\[0\.03\], .strata-lp.is-light .bg-white\/\[0\.04\] { background-color: rgba(0,0,0,.035); }
@@ -120,7 +119,7 @@
 .strata-lp.is-light .border-white\/15 { border-color: rgba(0,0,0,.13); }
 .strata-lp.is-light .border-white\/20 { border-color: rgba(0,0,0,.16); }
 .strata-lp.is-light .border-black { border-color: #fff; }
-.strata-lp.is-light .border-\[\#2997ff\] { border-color: #0071e3; }
+.strata-lp.is-light .border-accent { border-color: #0163e0; }
 
 /* glass + glows */
 .strata-lp.is-light .glass-card { background: rgba(255,255,255,.72); border-color: rgba(0,0,0,.08); box-shadow: 0 10px 34px rgba(20,20,40,.08); }
@@ -129,10 +128,10 @@
 .strata-lp.is-light [class*="rgba(255,255,255,0.4)"], .strata-lp.is-light [class*="rgba(255,255,255,0.35)"] { box-shadow: 0 6px 20px rgba(0,0,0,.18); }
 .strata-lp.is-light [class*="rgba(255,255,255,0.12)_1px"] { background-image: radial-gradient(rgba(0,0,0,.12) 1px, transparent 1px); }
 .strata-lp.is-light .theme-toggle { color: #52525b; }
-.strata-lp.is-light .text-red-400 { color: #dc2626; }
+.strata-lp.is-light .text-\[\#ff6663\] { color: #d4403d; }
 .strata-lp.is-light .placeholder\:text-zinc-500::placeholder { color: #8a8a93; }
-.strata-lp.is-light .focus\:border-\[\#2997ff\]:focus { border-color: #0071e3; }
-.strata-lp.is-light .rotate-45.text-\[\#2997ff\] { color: #0071e3; }
+.strata-lp.is-light .focus\:border-accent:focus { border-color: #0163e0; }
+.strata-lp.is-light .rotate-45.text-accent { color: #0163e0; }
 
 /* ---- hero mockup: scripted collaborators create/delete nodes ---- */
 .strata-lp .strata-cursor { transition: left 1.2s cubic-bezier(.45,.05,.35,1), top 1.2s cubic-bezier(.45,.05,.35,1); will-change: left, top; }
@@ -144,10 +143,24 @@
 @keyframes strata-node-in { from { flex-grow: 0; opacity: 0; } to { flex-grow: 1; opacity: 1; } }
 @keyframes strata-node-out { from { flex-grow: 1; opacity: 1; } to { flex-grow: 0; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .strata-lp .strata-cursor { transition: none; } .strata-lp .dn-in, .strata-lp .dn-out { animation: none; } }
-.strata-lp .strata-caret { display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -2px; background: #2997ff; animation: strata-blink 1s steps(1) infinite; }
+.strata-lp .strata-caret { display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -2px; background: #18acfe; animation: strata-blink 1s steps(1) infinite; }
 @keyframes strata-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .strata-lp .strata-caret { animation: none; } }
 
 /* ---- "Start for free" menu ---- */
-.strata-lp .start-menu-panel { background: rgba(34, 34, 42, 0.52); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 20px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14); }
+.strata-lp .start-menu-panel { background: rgba(23, 23, 23, 0.6); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 20px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14); }
 .strata-lp.is-light .start-menu-panel { background: rgba(255, 255, 255, 0.58); border-color: rgba(255,255,255,0.75); box-shadow: 0 14px 40px rgba(20,20,40,0.16), inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 1px rgba(0,0,0,0.05); }
+
+/* ---- scroll reveal: blur -> focus (see useScrollReveal in LandingPage.jsx) ----
+   Each block starts blurred, faded and slightly small, then comes into focus. Uses the individual
+   `scale` / `opacity` / `filter` properties and an animation, so it never fights the cards' hover
+   `transform` or their hover transitions. The animation only *backfills* its start state: once it
+   ends the element returns to its normal style, so no filter is left behind to break the frosted
+   (backdrop-filter) glass inside it. Content is only hidden once the script has marked the page
+   ready, so nothing disappears without JS. */
+@keyframes strata-reveal { from { opacity: 0; filter: blur(14px); scale: 0.97; } to { opacity: 1; filter: blur(0px); scale: 1; } }
+.strata-lp[data-reveal-ready] [data-reveal]:not([data-in]) { opacity: 0; filter: blur(14px); scale: 0.97; }
+.strata-lp[data-reveal-ready] [data-reveal][data-in] { animation: strata-reveal 1s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .strata-lp [data-reveal] { opacity: 1 !important; filter: none !important; scale: none !important; animation: none !important; }
+}
