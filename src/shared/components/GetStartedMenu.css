@@ -33,59 +33,66 @@
   cursor: default;
 }
 
+/* Same frosted dropdown as the landing page's "Start for free" menu. */
 .get-started-menu-panel {
   position: absolute;
   right: 0;
-  top: calc(100% + 16px);
+  top: calc(100% + 8px);
   z-index: 50;
-  width: 256px;
+  width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   border-radius: 16px;
   padding: 8px;
-  background: #fff;
-  border: 1px solid #e6e6e9;
-  box-shadow: 0 20px 50px -15px rgba(23, 21, 18, 0.25);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 40px rgba(20, 20, 40, 0.16);
 }
 
 .get-started-menu-item {
   width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 10px;
   text-align: left;
   transition: background-color 0.15s;
 }
-.get-started-menu-item:hover {
-  background: #f3f3f4;
+.get-started-menu-item:focus { outline: none; }
+.get-started-menu-item.is-active {
+  background: rgba(0, 0, 0, 0.06);
 }
 
 .get-started-menu-item-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: var(--app-accent-tint);
 }
 
 .get-started-menu-item-icon .material-symbols-outlined {
-  font-size: 16px;
-  color: var(--accent);
+  font-size: 19px;
+  color: var(--app-accent-text, var(--accent));
 }
 
 .get-started-menu-item-label {
   display: block;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.25;
   color: #000;
 }
 
 .get-started-menu-item-desc {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
-  color: #8a8a8a;
+  line-height: 1.4;
+  color: #6b6b6b;
 }

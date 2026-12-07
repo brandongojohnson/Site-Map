@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './GetStartedMenu.css';
 
 // Same destinations as the landing page's Get started dropdown — lets
@@ -12,10 +12,31 @@ const START_OPTIONS = [
 
 const GetStartedMenu = ({ onNavigate }) => {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const itemRefs = useRef([]);
+
+  // first item highlighted on open; Escape closes; arrow keys move through the list
+  useEffect(() => {
+    if (!open) return undefined;
+    setActive(0);
+    itemRefs.current[0]?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const onMenuKey = (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const n = START_OPTIONS.length;
+    const next = e.key === 'ArrowDown' ? (active + 1) % n : (active - 1 + n) % n;
+    setActive(next);
+    itemRefs.current[next]?.focus();
+  };
 
   return (
     <div className="get-started-menu">
-      <button onClick={() => setOpen((o) => !o)} className="get-started-menu-btn">
+      <button onClick={() => setOpen((o) => !o)} className="get-started-menu-btn" aria-haspopup="menu" aria-expanded={open}>
         Get started
         <span className={`material-symbols-outlined get-started-menu-btn-icon ${open ? 'is-open' : ''}`}>
           expand_more
@@ -29,15 +50,19 @@ const GetStartedMenu = ({ onNavigate }) => {
             onClick={() => setOpen(false)}
             className="get-started-menu-overlay"
           />
-          <div className="get-started-menu-panel">
-            {START_OPTIONS.map((opt) => (
+          <div className="get-started-menu-panel" role="menu" onKeyDown={onMenuKey}>
+            {START_OPTIONS.map((opt, i) => (
               <button
                 key={opt.target}
+                ref={(el) => { itemRefs.current[i] = el; }}
+                role="menuitem"
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
                 onClick={() => {
                   setOpen(false);
                   onNavigate(opt.target);
                 }}
-                className="get-started-menu-item"
+                className={`get-started-menu-item ${active === i ? 'is-active' : ''}`}
               >
                 <span className="get-started-menu-item-icon">
                   <span className="material-symbols-outlined">{opt.icon}</span>

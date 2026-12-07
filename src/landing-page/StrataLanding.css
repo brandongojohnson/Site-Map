@@ -164,3 +164,245 @@
 @media (prefers-reduced-motion: reduce) {
   .strata-lp [data-reveal] { opacity: 1 !important; filter: none !important; scale: none !important; animation: none !important; }
 }
+
+/* Hero WebGL wave backdrop (WaveBackground.jsx): behind the hero content, faded out at the bottom. */
+.strata-lp .wave-bg { position: absolute; top: -90px; left: 0; right: 0; height: 820px; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 45%, transparent 100%); }
+.strata-lp .wave-bg canvas { display: block; }
+
+/* Wave settings panel (WaveControls.jsx): small fixed button bottom-left, opens a glass panel. */
+.strata-lp .wave-controls { position: fixed; left: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.strata-lp .wave-controls-toggle { width: 40px; height: 40px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; color: #fafafa; background: rgba(23, 23, 23, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: background-color .15s; }
+.strata-lp .wave-controls-toggle:hover { background: rgba(40, 40, 40, 0.85); }
+.strata-lp .wave-controls-toggle .material-symbols-outlined { font-size: 19px; }
+.strata-lp .wave-controls-panel { width: 244px; display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 16px; background: rgba(23, 23, 23, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); color: #fafafa; }
+.strata-lp .wave-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.strata-lp .wave-controls-row.is-stacked { flex-direction: column; align-items: stretch; gap: 8px; }
+.strata-lp .wave-controls-label { font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #a3a3a3; display: flex; justify-content: space-between; }
+.strata-lp .wave-controls-label b { font-weight: 500; color: #fafafa; letter-spacing: 0; }
+.strata-lp .wave-controls-seg { display: flex; gap: 2px; padding: 2px; border-radius: 9999px; background: rgba(255, 255, 255, 0.06); }
+.strata-lp .wave-controls-seg button { padding: 5px 12px; border-radius: 9999px; font-size: 11px; font-weight: 500; color: #a3a3a3; transition: all .15s; }
+.strata-lp .wave-controls-seg button.is-on { background: #fafafa; color: #0a0a0a; }
+.strata-lp .wave-controls input[type="range"] { width: 100%; height: 4px; border-radius: 2px; appearance: none; -webkit-appearance: none; background: rgba(255, 255, 255, 0.14); outline: none; }
+.strata-lp .wave-controls input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #18acfe; border: 0; cursor: pointer; }
+.strata-lp .wave-controls input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #18acfe; border: 0; cursor: pointer; }
+.strata-lp .wave-controls-gradient { height: 10px; border-radius: 9999px; }
+.strata-lp .wave-controls-stops { display: flex; justify-content: space-between; }
+.strata-lp .wave-controls-stop { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #d4d4d4; cursor: pointer; }
+.strata-lp .wave-controls-stop input[type="color"] { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; background: none; cursor: pointer; }
+.strata-lp .wave-controls-reset { align-self: flex-end; font-size: 11px; font-weight: 500; color: #a3a3a3; padding: 4px 8px; border-radius: 8px; }
+.strata-lp .wave-controls-reset:hover { color: #fafafa; background: rgba(255, 255, 255, 0.08); }
+.strata-lp.is-light .wave-controls-toggle { color: #18181b; background: rgba(255, 255, 255, 0.8); border-color: rgba(0, 0, 0, 0.08); }
+.strata-lp.is-light .wave-controls-toggle:hover { background: #fff; }
+.strata-lp.is-light .wave-controls-panel { background: rgba(255, 255, 255, 0.82); border-color: rgba(0, 0, 0, 0.08); box-shadow: 0 14px 40px rgba(20, 20, 40, 0.16); color: #18181b; }
+.strata-lp.is-light .wave-controls-label { color: #6b6b6b; }
+.strata-lp.is-light .wave-controls-label b { color: #18181b; }
+.strata-lp.is-light .wave-controls-seg { background: rgba(0, 0, 0, 0.06); }
+.strata-lp.is-light .wave-controls-seg button { color: #6b6b6b; }
+.strata-lp.is-light .wave-controls-seg button.is-on { background: #18181b; color: #fff; }
+.strata-lp.is-light .wave-controls input[type="range"] { background: rgba(0, 0, 0, 0.14); }
+.strata-lp.is-light .wave-controls-stop { color: #3f3f46; }
+.strata-lp.is-light .wave-controls-stop input[type="color"] { border-color: rgba(0, 0, 0, 0.18); }
+.strata-lp.is-light .wave-controls-reset { color: #6b6b6b; }
+.strata-lp.is-light .wave-controls-reset:hover { color: #18181b; background: rgba(0, 0, 0, 0.06); }
+
+/* ElevenLabs-style hero extras: announcement pill, product links, trust strip */
+.strata-lp .el-pill { display: inline-flex; align-items: center; gap: 10px; padding: 5px 12px 5px 6px; border-radius: 9999px; font-size: 13px; color: #d4d4d4; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); transition: background-color .15s; }
+.strata-lp .el-pill:hover { background: rgba(255,255,255,0.1); }
+.strata-lp .el-pill-tag { padding: 2px 8px; border-radius: 9999px; background: #fafafa; color: #0a0a0a; font-size: 11px; font-weight: 600; }
+.strata-lp .el-products { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 56px; }
+.strata-lp .el-product { padding: 6px 14px; border-radius: 9999px; font-size: 13px; color: #d4d4d4; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); }
+.strata-lp .el-trust { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-bottom: 64px; }
+.strata-lp .el-trust-label { font-size: 13px; color: #818181; }
+.strata-lp .el-trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; }
+.strata-lp .el-trust-logo { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: #a3a3a3; opacity: .8; }
+.strata-lp.is-light .el-pill { color: #404040; background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.1); }
+.strata-lp.is-light .el-pill-tag { background: #0a0a0a; color: #fafafa; }
+.strata-lp.is-light .el-product { color: #404040; border-color: rgba(0,0,0,0.1); background: rgba(0,0,0,0.03); }
+.strata-lp.is-light .el-trust-logo { color: #525252; }
+
+/* ---- ElevenLabs-style hero panel ---- */
+.strata-lp .el-outline-btn { color: #fafafa; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); }
+.strata-lp .el-outline-btn:hover { background: rgba(255,255,255,0.1); }
+.strata-lp .el-panel { width: 100%; border-radius: 28px; padding: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); }
+.strata-lp .el-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.strata-lp .el-tab { display: flex; align-items: center; justify-content: center; gap: 10px; height: 46px; border-radius: 22px; font-size: 16px; color: #a3a3a3; transition: background-color .15s, color .15s; }
+.strata-lp .el-tab.is-on { background: #1a1a1a; color: #fafafa; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.strata-lp .el-tab-dot { width: 12px; height: 12px; border-radius: 9999px; }
+.strata-lp .el-stage { margin-top: 6px; border-radius: 24px; background: #101010; padding: 56px 24px 24px; overflow: hidden; }
+.strata-lp .el-carousel { position: relative; display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: start; gap: 24px; padding-bottom: 8px; }
+.strata-lp .el-slot { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 28px; color: #818181; }
+.strata-lp .el-slot.is-center { padding-top: 0; color: #fafafa; }
+.strata-lp .el-orb { position: relative; width: 200px; height: 200px; max-width: 100%; aspect-ratio: 1; border-radius: 9999px; margin-bottom: 44px; filter: saturate(1.05); }
+.strata-lp .el-slot.is-center .el-orb { width: 256px; height: 256px; margin-bottom: 40px; }
+.strata-lp .el-orb-play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 9999px; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; }
+.strata-lp .el-orb-play .material-symbols-outlined { font-size: 30px; font-variation-settings: 'FILL' 1; }
+.strata-lp .el-slot-name { display: flex; align-items: center; gap: 4px; font-size: 18px; margin-bottom: 8px; }
+.strata-lp .el-slot-name .material-symbols-outlined { font-size: 16px; }
+.strata-lp .el-slot-desc { font-size: 14px; line-height: 1.3; max-width: 210px; }
+.strata-lp .el-arrow { position: absolute; bottom: 36px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #fafafa; }
+.strata-lp .el-arrow.is-left { left: calc(50% - 190px); }
+.strata-lp .el-arrow.is-right { right: calc(50% - 190px); }
+.strata-lp .el-links { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.strata-lp .el-links-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.strata-lp .el-link { padding: 10px 18px; border-radius: 9999px; font-size: 15px; color: #a3a3a3; }
+.strata-lp .el-link.is-on { background: #1a1a1a; color: #fafafa; }
+@media (max-width: 800px) {
+  .strata-lp .el-tab { font-size: 13px; gap: 6px; }
+  .strata-lp .el-carousel { grid-template-columns: 1fr; }
+  .strata-lp .el-slot:not(.is-center) { display: none; }
+  .strata-lp .el-arrow { display: none; }
+  .strata-lp .el-links { flex-direction: column; align-items: stretch; }
+  .strata-lp .el-link-cta { width: 100%; }
+}
+
+/* light mode: warm off-white like elevenlabs.io */
+.strata-lp.is-light .el-outline-btn { color: #0a0a0a; border-color: rgba(0,0,0,0.08); background: #fff; }
+.strata-lp.is-light .el-outline-btn:hover { background: #f1f1f1; }
+.strata-lp.is-light .el-panel { background: #f1efed; border-color: rgba(0,0,0,0.04); }
+.strata-lp.is-light .el-tab { color: #52525b; }
+.strata-lp.is-light .el-tab.is-on { background: #fff; color: #0a0a0a; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.strata-lp.is-light .el-stage { background: #f5f4f3; }
+.strata-lp.is-light .el-slot { color: #8b8680; }
+.strata-lp.is-light .el-slot.is-center { color: #0a0a0a; }
+.strata-lp.is-light .el-arrow { color: #0a0a0a; }
+.strata-lp.is-light .el-link { color: #52525b; }
+.strata-lp.is-light .el-link.is-on { background: #fff; color: #0a0a0a; }
+
+.strata-lp .el-hero { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 96px 48px 80px; }
+.strata-lp .el-head { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-bottom: 40px; }
+.strata-lp .el-head-left { display: flex; flex-direction: column; align-items: flex-start; }
+.strata-lp .el-h1 { font-size: 64px; font-weight: 400; letter-spacing: -0.04em; line-height: 1.02; color: #fafafa; margin-bottom: 32px; }
+.strata-lp .el-cta-row { display: flex; align-items: center; gap: 10px; }
+.strata-lp .el-lead { font-size: 15px; line-height: 1.5; color: #fafafa; max-width: 560px; padding-top: 12px; justify-self: end; }
+.strata-lp.is-light .el-h1, .strata-lp.is-light .el-lead { color: #0a0a0a; }
+@media (max-width: 900px) {
+  .strata-lp .el-hero { padding: 56px 20px 56px; }
+  .strata-lp .el-head { grid-template-columns: 1fr; gap: 24px; }
+  .strata-lp .el-h1 { font-size: 44px; margin-bottom: 24px; }
+  .strata-lp .el-lead { justify-self: start; padding-top: 0; }
+}
+
+/* ---- Navbar: edge-to-edge at top, pill when scrolled ---- */
+.strata-lp .el-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; pointer-events: none; padding: 0; transition: padding .3s ease; }
+.strata-lp .el-nav.is-scrolled { padding: 16px 16px 0; }
+.strata-lp .el-nav-inner { pointer-events: auto; box-sizing: border-box; width: 100%; max-width: 1240px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 48px; border-radius: 9999px; border: 1px solid transparent; background: transparent; transition: max-width .35s ease, padding .35s ease, background-color .3s ease, border-color .3s ease, backdrop-filter .3s ease, box-shadow .3s ease; }
+.strata-lp .el-nav.is-scrolled .el-nav-inner { max-width: 880px; padding: 12px 24px; background: rgba(23,23,23,0.6); border-color: rgba(255,255,255,0.12); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+.strata-lp.is-light .el-nav.is-scrolled .el-nav-inner { background: rgba(255,255,255,0.7); border-color: rgba(0,0,0,0.08); box-shadow: 0 10px 40px rgba(20,20,40,0.12); }
+@media (max-width: 900px) { .strata-lp .el-nav-inner { padding: 14px 20px; } }
+
+/* hero type: 48px headline, 20px body */
+.strata-lp .el-h1 { font-size: 48px; margin-bottom: 28px; }
+.strata-lp .el-lead { font-size: 20px; line-height: 1.5; padding-top: 4px; }
+@media (max-width: 900px) { .strata-lp .el-h1 { font-size: 40px; } .strata-lp .el-lead { font-size: 18px; } }
+
+/* hero body: 16px / 24px */
+.strata-lp .el-lead { font-size: 16px; line-height: 24px; }
+@media (max-width: 900px) { .strata-lp .el-lead { font-size: 16px; line-height: 24px; } }
+
+/* hero subheadline: vertically centered against the headline + buttons */
+.strata-lp .el-head { align-items: center; }
+.strata-lp .el-lead { color: #FAFAFA; padding-top: 0; }
+@media (max-width: 900px) { .strata-lp .el-head { align-items: start; } }
+
+/* wave backdrop spans the full viewport width, not just the hero container */
+.strata-lp { overflow-x: clip; }
+.strata-lp .el-hero .wave-bg { left: 50%; right: auto; width: 100vw; transform: translateX(-50%); }
+
+/* hero headline: 44px */
+.strata-lp .el-h1 { font-size: 44px; }
+@media (max-width: 900px) { .strata-lp .el-h1 { font-size: 44px; } }
+
+/* hero subheadline color */
+.strata-lp .el-lead, .strata-lp.is-light .el-lead { color: #575653; }
+
+/* stacked, left-justified hero: headline, subheadline, buttons */
+.strata-lp .el-head { display: block; }
+.strata-lp .el-head-left { align-items: flex-start; text-align: left; }
+.strata-lp .el-h1 { margin-bottom: 16px; }
+.strata-lp .el-lead { max-width: 560px; justify-self: auto; margin-bottom: 28px; text-align: left; }
+
+/* hero text centered horizontally */
+.strata-lp .el-head-left { align-items: center; text-align: center; }
+.strata-lp .el-lead { margin-left: auto; margin-right: auto; text-align: center; justify-self: center; }
+.strata-lp .el-cta-row { justify-content: center; }
+
+/* hero headline matches the section headings: 30px, 48px from 768px up */
+.strata-lp .el-h1 { font-size: 30px; letter-spacing: -0.03em; line-height: 1.12; }
+@media (min-width: 768px) { .strata-lp .el-h1 { font-size: 48px; } }
+
+/* hero subheading: never more than 2 lines */
+.strata-lp .el-lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+
+/* hero headline: 62px on desktop */
+@media (min-width: 768px) { .strata-lp .el-h1 { font-size: 62px; } }
+
+/* hero headline weight */
+.strata-lp .el-h1 { font-weight: 800; }
+
+/* hero headline weight: reduced from 800 */
+.strata-lp .el-h1 { font-weight: 600; }
+
+/* hero headline weight: regular */
+.strata-lp .el-h1 { font-weight: 400; }
+
+/* hero headline left-justified (subheading and buttons stay centered) */
+.strata-lp .el-h1 { align-self: flex-start; text-align: left; }
+
+/* whole hero text block left-justified */
+.strata-lp .el-head-left { align-items: flex-start; text-align: left; }
+.strata-lp .el-lead { margin-left: 0; margin-right: 0; text-align: left; justify-self: start; }
+.strata-lp .el-cta-row { justify-content: flex-start; }
+
+/* ---- hero text in the style of contiq.framer.website: centered, tight display type, muted short subhead, solid + ghost buttons ---- */
+.strata-lp .el-head { display: block; }
+.strata-lp .el-head-left { align-items: center; text-align: center; }
+.strata-lp .el-h1 { align-self: center; text-align: center; font-weight: 500; letter-spacing: -0.045em; line-height: 1.04; max-width: 760px; margin-bottom: 20px; }
+.strata-lp .el-lead { text-align: center; justify-self: center; margin: 0 auto 32px; max-width: 400px; }
+.strata-lp .el-cta-row { justify-content: center; gap: 12px; }
+.strata-lp .el-cta-row > :first-child { border-radius: 12px; height: 44px; padding: 0 22px; font-weight: 600; }
+.strata-lp .el-ghost-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 500; color: #fafafa; transition: background-color .15s; }
+.strata-lp .el-ghost-btn:hover { background: rgba(255,255,255,0.08); }
+.strata-lp .el-ghost-btn .material-symbols-outlined { font-size: 20px; }
+.strata-lp.is-light .el-ghost-btn { color: #0a0a0a; }
+.strata-lp.is-light .el-ghost-btn:hover { background: rgba(0,0,0,0.05); }
+
+/* hero subtext color */
+.strata-lp .el-lead, .strata-lp.is-light .el-lead { color: #FAFAFA; }
+
+/* hero subtext matches the section body text (#a1a1aa) */
+.strata-lp .el-lead { color: #a1a1aa; }
+.strata-lp.is-light .el-lead { color: #52525b; }
+
+/* hero subtext: #fafafa in dark mode, dark gray in light mode so it stays readable */
+.strata-lp .el-lead { color: #fafafa; }
+.strata-lp.is-light .el-lead { color: #404040; }
+
+/* hero text left-justified (overrides the earlier centered variant) */
+.strata-lp .el-head-left { align-items: flex-start; text-align: left; }
+.strata-lp .el-h1 { align-self: flex-start; text-align: left; }
+.strata-lp .el-lead { margin: 0 0 32px; text-align: left; justify-self: start; }
+.strata-lp .el-cta-row { justify-content: flex-start; }
+
+/* hero headline on a single line (wraps only on narrow screens) */
+.strata-lp .el-h1 { max-width: none; }
+@media (min-width: 768px) { .strata-lp .el-h1 { white-space: nowrap; } }
+
+/* hero headline horizontally centered */
+.strata-lp .el-h1 { align-self: center; text-align: center; }
+
+/* whole hero text block horizontally centered */
+.strata-lp .el-head-left { align-items: center; text-align: center; }
+.strata-lp .el-lead { margin: 0 auto 32px; text-align: center; justify-self: center; }
+.strata-lp .el-cta-row { justify-content: center; }
+
+/* hero demo: more breathing room around the node cards */
+.strata-lp .dn-canvas { padding: 40px 20px 72px; }
+.strata-lp .dn-row { max-width: 600px; }
+.strata-lp .dn-root-stem { height: 24px; }
+.strata-lp .dn-cell { padding: 24px 8px 0; }
+.strata-lp .dn-cell .dn-stem { height: 24px; }
+.strata-lp .dn-cell .dn-dot { top: 24px; }
+.strata-lp .dn-sub { margin-top: 32px; }
+
+/* subheading wide enough for its copy to fit in 2 lines without clipping */
+.strata-lp .el-lead { max-width: 560px; }

@@ -8,6 +8,7 @@ import TakeTreeTestStudy from "./tree-test/TakeStudy";
 import LandingPage from "./landing-page/LandingPage";
 import Qarin from "./qarin/Qarin";
 import ColorReplacer from "./shared/ColorReplacer";
+import PlanLimitModal from "./shared/components/PlanLimitModal";
 import { restore as restoreColorReplacements, refresh as refreshColorReplacements } from "./shared/colorReplace";
 import "./styles/app-tokens.css";
 import "./styles/app-dark.css";
@@ -114,7 +115,7 @@ export default function App() {
 
   // The colour tool's floating button is hidden; open any page with ?colors to bring it back.
   const showColorTool = params.has("colors");
-  const withTool = (screen) => (<>{screen}{showColorTool && <ColorReplacer />}</>);
+  const withTool = (screen) => (<>{screen}<PlanLimitModal />{showColorTool && <ColorReplacer />}</>);
 
   if (view === "landing") {
     return withTool(<LandingPage onGetStarted={navigate} />);

@@ -5,6 +5,7 @@ import MiniTree from './MiniTree';
 import { createBoard, blankTree } from './boardStore';
 import { parseStructureText } from './importUtils';
 import { countNodes } from '../utils/treeUtils';
+import { handlePlanError } from '../shared/plan';
 import './ImportPage.css';
 
 const PLACEHOLDER = `Paste JSON:
@@ -60,9 +61,10 @@ const ImportPage = ({ onNavigate, onOpenBoard, hideDashboard = false }) => {
       const board = await createBoard('Untitled Board', blankTree());
       onOpenBoard(board.id);
     } catch (err) {
+      setCreating(false);
+      if (handlePlanError(err)) return;
       console.error('Failed to create blank board:', err);
       setError('Could not create the board. Please try again.');
-      setCreating(false);
     }
   };
 
@@ -74,9 +76,10 @@ const ImportPage = ({ onNavigate, onOpenBoard, hideDashboard = false }) => {
       const board = await createBoard(boardName.trim() || 'Untitled Board', tree);
       onOpenBoard(board.id);
     } catch (err) {
+      setCreating(false);
+      if (handlePlanError(err)) return;
       console.error('Failed to create board from import:', err);
       setError('Could not create the board. Please try again.');
-      setCreating(false);
     }
   };
 

@@ -11,6 +11,7 @@ import {
   timeAgo,
 } from './boardStore';
 import { countNodes } from '../utils/treeUtils';
+import { handlePlanError } from '../shared/plan';
 import './DashboardPage.css';
 
 const DashboardPage = ({ onNavigate, onOpenBoard }) => {
@@ -39,9 +40,10 @@ const DashboardPage = ({ onNavigate, onOpenBoard }) => {
       const board = await createBoard('Untitled Board', blankTree());
       onOpenBoard(board.id);
     } catch (err) {
+      setCreating(false);
+      if (handlePlanError(err)) return;
       console.error('Failed to create board:', err);
       setError('Could not create a board. Please try again.');
-      setCreating(false);
     }
   };
 

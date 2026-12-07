@@ -1,0 +1,12 @@
+.plan-limit-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.5); }
+.plan-limit-card { width: 100%; max-width: 380px; padding: 28px; border-radius: 16px; background: #fff; color: #111; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); font-family: inherit; }
+.plan-limit-icon { font-size: 28px; color: var(--accent, #0163e0); }
+.plan-limit-title { margin: 8px 0 6px; font-size: 18px; font-weight: 600; }
+.plan-limit-text { margin: 0 0 20px; font-size: 14px; line-height: 1.5; color: #555; }
+.plan-limit-actions { display: flex; gap: 8px; justify-content: center; }
+.plan-limit-primary { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 9999px; background: #111; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
+.plan-limit-secondary { height: 38px; padding: 0 18px; border-radius: 9999px; border: 1px solid rgba(0, 0, 0, 0.12); background: transparent; color: #111; font-size: 13px; font-weight: 500; cursor: pointer; }
+html.app-dark .plan-limit-card { background: #121212; color: #fafafa; }
+html.app-dark .plan-limit-text { color: #a3a3a3; }
+html.app-dark .plan-limit-primary { background: #fafafa; color: #0a0a0a; }
+html.app-dark .plan-limit-secondary { color: #fafafa; border-color: rgba(255, 255, 255, 0.12); }

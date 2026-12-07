@@ -85,14 +85,12 @@ function mapText(c) {
   if (L <= 0.6) return D.muted;
   return null;                                                        // white text stays white
 }
+const BORDER = 'rgba(255, 255, 255, 0.05)';   // dark-mode hairline
 function mapBorder(c) {
-  if (c.a < 1) return lum(c) < 0.2 ? rgba(255, 255, 255, Math.min(0.2, c.a * 1.4)) : null;
+  if (c.a < 1) return (lum(c) < 0.2 || lum(c) > 0.6) ? BORDER : null;
   const L = lum(c);
   if (sat(c) > 0.2) return null;
-  if (L > 0.96) return D.line;
-  if (L > 0.9) return D.line;
-  if (L > 0.8) return D.line;
-  if (L > 0.65) return D.line2;
+  if (L > 0.65) return BORDER;
   if (L <= 0.25) return D.ink;
   return null;
 }
@@ -165,10 +163,10 @@ html.app-dark {
   /* values for colours that live in JSX (SVG fills/strokes, inline styles) */
   --app-ink: ${D.ink};
   --app-node-fill: ${D.surface};
-  --app-node-stroke: ${D.line};
+  --app-node-stroke: rgba(255, 255, 255, 0.05);
   --app-node-shadow: #000000;
   --app-node-stroke-hover: ${D.muted};
-  --app-line-2: ${D.line2};
+  --app-line-2: rgba(255, 255, 255, 0.05);
   --app-canvas-bg: ${D.bg};
   --app-canvas-dot: #242424;
   --app-matrix-empty: ${D.surface};

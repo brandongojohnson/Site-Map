@@ -17,7 +17,9 @@ import {
   layoutTree,
   collectNodes,
   collectEdges,
+  countNodes,
 } from '../utils/treeUtils';
+import { usePlan, notifyPlanLimit } from '../shared/plan';
 
 const NODE_W = 192;
 const NODE_H = 96;
@@ -25,6 +27,7 @@ const H_GAP = 48;
 const V_GAP = 80;
 
 const SitemapEditor = ({ boardId, onNavigate, hideDashboard = false }) => {
+  const { limits } = usePlan();
   const [tree, setTree] = useState(null);
   const [boardName, setBoardName] = useState('');
   const [selectedId, setSelectedId] = useState(null);
@@ -116,6 +119,10 @@ const SitemapEditor = ({ boardId, onNavigate, hideDashboard = false }) => {
   // ====================== Handlers ======================
   const handleAddChild = useCallback((parentId) => {
     if (!tree) return;
+    if (countNodes(tree) >= limits.sitemapNodes) {
+      notifyPlanLimit(`Free plans include up to ${limits.sitemapNodes} pages per sitemap. Upgrade to add more.`);
+      return;
+    }
 
     const newNode = {
       id: uid(),
@@ -132,7 +139,7 @@ const SitemapEditor = ({ boardId, onNavigate, hideDashboard = false }) => {
     setTree(newTree);
     queueSave(newTree);
     setSelectedId(newNode.id);
-  }, [tree, queueSave]);
+  }, [tree, queueSave, limits]);
 
   const handleUpdate = useCallback((patch) => {
     if (!tree || !selectedId) return;
@@ -151,6 +158,10 @@ const SitemapEditor = ({ boardId, onNavigate, hideDashboard = false }) => {
 
   const handleExportJSON = useCallback(() => {
     if (!tree) return;
+    if (!limits.export) {
+      notifyPlanLimit('Exporting a sitemap is a paid feature. Upgrade to download your sitemap as JSON.');
+      return;
+    }
     const blob = new Blob([JSON.stringify(tree, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const filename = `${(boardName || 'sitemap').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
@@ -161,7 +172,7 @@ const SitemapEditor = ({ boardId, onNavigate, hideDashboard = false }) => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-  }, [tree, boardName]);
+  }, [tree, boardName, limits]);
 
   // ====================== Pan & zoom ======================
   const onMouseDown = (e) => {

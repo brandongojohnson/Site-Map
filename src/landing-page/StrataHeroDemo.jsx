@@ -50,12 +50,12 @@ const NodeCell = ({ node, first, last, cellRef }) => {
   return (
     <div ref={cellRef} className={`dn-cell relative px-[5px] pt-4 ${phaseCls}`}>
       {/* connector: stem to the card, horizontal bar toward siblings, dot where it lands */}
-      <span className="absolute top-0 left-1/2 -translate-x-1/2 w-[1.5px] h-4 bg-[#a1a1aa]" />
+      <span className="dn-stem absolute top-0 left-1/2 -translate-x-1/2 w-[1.5px] h-4 bg-[#a1a1aa]" />
       <span
         className="absolute top-0 h-[1.5px] bg-[#a1a1aa]"
         style={{ left: first ? '50%' : 0, right: last ? '50%' : 0 }}
       />
-      <span className="absolute top-4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[6px] h-[6px] rounded-full bg-[#a1a1aa] z-20" />
+      <span className="dn-dot absolute top-4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[6px] h-[6px] rounded-full bg-[#a1a1aa] z-20" />
       <div
         className={`glass-card rounded-xl border p-2.5 flex flex-col gap-0.5 overflow-hidden whitespace-nowrap transition-colors duration-300 ${border}`}
       >
@@ -286,7 +286,7 @@ const HeroSitemapDemo = () => {
       {/* Center Node Graph View */}
       <div
         ref={canvasRef}
-        className="col-span-12 md:col-span-9 lg:col-span-6 relative p-6 pb-14 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px]"
+        className="dn-canvas col-span-12 md:col-span-9 lg:col-span-6 relative p-6 pb-14 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px]"
       >
         <Cursor user={USERS.sarah} state={cur.sarah} />
         <Cursor user={USERS.alex} state={cur.alex} />
@@ -305,8 +305,8 @@ const HeroSitemapDemo = () => {
         </div>
 
         {/* Level 1 nodes + connectors (driven by the nodes list) */}
-        <div className="relative w-full max-w-[520px] z-10">
-          <div className="relative mx-auto w-[1.5px] h-4 bg-[#a1a1aa]">
+        <div className="dn-row relative w-full max-w-[520px] z-10">
+          <div className="dn-root-stem relative mx-auto w-[1.5px] h-4 bg-[#a1a1aa]">
             <span className="absolute -bottom-[3px] left-1/2 -translate-x-1/2 w-[6px] h-[6px] rounded-full bg-[#a1a1aa]" />
           </div>
           <div className="flex">
@@ -326,7 +326,7 @@ const HeroSitemapDemo = () => {
         </div>
 
         {/* Subnode */}
-        <div className="self-start ml-12 sm:ml-20 mt-4 z-10 glass-card rounded-xl border border-accent/60 p-2.5 flex items-center gap-2">
+        <div className="dn-sub self-start ml-12 sm:ml-20 mt-4 z-10 glass-card rounded-xl border border-accent/60 p-2.5 flex items-center gap-2">
           <span className="material-symbols-outlined text-[16px] text-accent">insights</span>
           <div>
             <div className="text-[11px] font-semibold text-white">/products/analytics</div>

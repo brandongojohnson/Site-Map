@@ -98,10 +98,6 @@ const SetupScreen = ({ onStart, onExit }) => {
             <p className="wizard-header-subtitle">Setup</p>
           </div>
         </div>
-        <button onClick={onExit} className="wizard-cancel-btn">
-          <span className="material-symbols-outlined wizard-icon-16">close</span>
-          Cancel
-        </button>
       </header>
 
       <div className="wizard-progress">

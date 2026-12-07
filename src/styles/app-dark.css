@@ -7,10 +7,10 @@ html.app-dark {
   /* values for colours that live in JSX (SVG fills/strokes, inline styles) */
   --app-ink: #fafafa;
   --app-node-fill: #121212;
-  --app-node-stroke: #242424;
+  --app-node-stroke: rgba(255, 255, 255, 0.05);
   --app-node-shadow: #000000;
   --app-node-stroke-hover: #818181;
-  --app-line-2: #333333;
+  --app-line-2: rgba(255, 255, 255, 0.05);
   --app-canvas-bg: #0a0a0a;
   --app-canvas-dot: #242424;
   --app-matrix-empty: #121212;
@@ -53,7 +53,7 @@ html.app-dark .matrix-legend {
   color: #818181;
 }
 html.app-dark .matrix-scroll {
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .matrix-th-corner {
   background: #121212;
@@ -69,7 +69,7 @@ html.app-dark .matrix-th-row {
   color: #d4d4d4;
 }
 html.app-dark .dendrogram-scroll {
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
 }
 
@@ -125,6 +125,7 @@ html.app-dark .results-loading {
   color: #fafafa;
 }
 html.app-dark .results-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
 }
 html.app-dark .results-logo-icon {
@@ -141,6 +142,7 @@ html.app-dark .results-subtitle {
 }
 html.app-dark .results-btn-outline {
   background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .results-btn-outline:hover {
   background: #171717;
@@ -172,6 +174,9 @@ html.app-dark .results-group-count {
 html.app-dark .results-card-item {
   background: #171717;
 }
+html.app-dark .results-unsorted-card {
+  border: 2px dashed rgba(255, 255, 255, 0.05);
+}
 html.app-dark .results-unsorted-title {
   color: #818181;
 }
@@ -181,6 +186,7 @@ html.app-dark .results-unsorted-item {
 }
 html.app-dark .results-action-outline {
   background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .results-action-outline:hover {
   background: #171717;
@@ -194,6 +200,9 @@ html.app-dark .results-action-ghost:hover {
 html.app-dark .results-intention {
   color: #fafafa;
   background: #121212;
+}
+html.app-dark .results-empty-banner {
+  border: 2px dashed rgba(255, 255, 255, 0.05);
 }
 html.app-dark .results-empty-icon {
   color: #818181;
@@ -233,6 +242,7 @@ html.app-dark .centered-desc {
 }
 html.app-dark .centered-link-row {
   background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .centered-link-input {
   color: #fafafa;
@@ -259,6 +269,7 @@ html.app-dark .take-study-name-label-text {
   color: #fafafa;
 }
 html.app-dark .take-study-name-input {
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
   color: #fafafa;
 }
@@ -269,6 +280,7 @@ html.app-dark .sort-board {
   color: #fafafa;
 }
 html.app-dark .sort-board-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
 }
 html.app-dark .sort-board-logo-icon {
@@ -291,6 +303,9 @@ html.app-dark .sort-board-quit-btn {
 }
 html.app-dark .sort-board-quit-btn:hover {
   background: #171717;
+}
+html.app-dark .sort-board-tray {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .sort-board-tray.is-drag-over {
   background: #171717;
@@ -327,6 +342,7 @@ html.app-dark .sort-board-cat-delete:hover {
 }
 html.app-dark .sort-board-new-group-btn {
   color: #818181;
+  border-color: rgba(255, 255, 255, 0.05);
 }
 html.app-dark .sort-board-new-group-btn.is-drag-over {
   color: #fafafa;
@@ -334,6 +350,7 @@ html.app-dark .sort-board-new-group-btn.is-drag-over {
 }
 html.app-dark .sort-board-card {
   background: #121212;
+  border-color: rgba(255, 255, 255, 0.05);
 }
 html.app-dark .sort-board-card-drag-icon {
   color: #818181;
@@ -375,6 +392,7 @@ html.app-dark .wizard-step-subtitle {
   color: #fafafa;
 }
 html.app-dark .wizard-input {
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
   color: #fafafa;
 }
@@ -398,6 +416,7 @@ html.app-dark .wizard-field-label {
 }
 html.app-dark .wizard-btn-outline-sm {
   background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .wizard-btn-outline-sm:hover {
   background: #171717;
@@ -409,13 +428,14 @@ html.app-dark .wizard-review-card {
   background: #121212;
 }
 html.app-dark .wizard-review-card > * + * {
-  border-top: 1px solid #242424;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .wizard-review-label {
   color: #818181;
 }
 html.app-dark .wizard-footer {
   background: #121212;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .wizard-back-btn {
   color: #fafafa;
@@ -438,6 +458,7 @@ html.app-dark .tree-step-preview-label {
   color: #fafafa;
 }
 html.app-dark .tree-step-preview-box {
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #171717;
 }
 html.app-dark .tree-step-preview-empty {
@@ -445,7 +466,7 @@ html.app-dark .tree-step-preview-empty {
 }
 html.app-dark .tree-node-card {
   background: #121212;
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .tree-node-card-icon {
   color: #818181;
@@ -478,10 +499,11 @@ html.app-dark .tasks-step-picker-hint {
   color: #818181;
 }
 html.app-dark .tree-picker {
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #171717;
 }
 html.app-dark .tree-picker-row {
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
 }
 html.app-dark .tree-picker-row:hover {
@@ -521,12 +543,34 @@ html.app-dark .tree-nav-child-chevron {
   color: #818181;
 }
 html.app-dark .tree-nav-footer {
-  border-top: 1px solid #242424;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .tree-nav-skip-btn {
   color: #818181;
 }
 html.app-dark .tree-nav-skip-btn:hover {
+  color: #fafafa;
+}
+html.app-dark .tree-builder-input {
+  color: #fafafa;
+}
+html.app-dark .tree-builder-input::placeholder {
+  color: #818181;
+}
+html.app-dark .tree-builder-btn {
+  color: #fafafa;
+}
+html.app-dark .tree-builder-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fafafa;
+}
+html.app-dark .tree-builder-btn.is-danger:hover:not(:disabled) {
+  color: #ff6663;
+}
+html.app-dark .tree-builder-empty {
+  color: #fafafa;
+}
+html.app-dark .tree-builder-empty:hover {
   color: #fafafa;
 }
 
@@ -614,6 +658,7 @@ html.app-dark .results-loading {
   color: #fafafa;
 }
 html.app-dark .results-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
 }
 html.app-dark .results-logo-icon {
@@ -630,6 +675,7 @@ html.app-dark .results-subtitle {
 }
 html.app-dark .results-btn-outline {
   background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .results-btn-outline:hover {
   background: #171717;
@@ -661,6 +707,9 @@ html.app-dark .results-group-count {
 html.app-dark .results-card-item {
   background: #171717;
 }
+html.app-dark .results-unsorted-card {
+  border: 2px dashed rgba(255, 255, 255, 0.05);
+}
 html.app-dark .results-unsorted-title {
   color: #818181;
 }
@@ -670,6 +719,7 @@ html.app-dark .results-unsorted-item {
 }
 html.app-dark .results-action-outline {
   background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .results-action-outline:hover {
   background: #171717;
@@ -683,6 +733,9 @@ html.app-dark .results-action-ghost:hover {
 html.app-dark .results-intention {
   color: #fafafa;
   background: #121212;
+}
+html.app-dark .results-empty-banner {
+  border: 2px dashed rgba(255, 255, 255, 0.05);
 }
 html.app-dark .results-empty-icon {
   color: #818181;
@@ -722,6 +775,7 @@ html.app-dark .centered-desc {
 }
 html.app-dark .centered-link-row {
   background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .centered-link-input {
   color: #fafafa;
@@ -748,6 +802,7 @@ html.app-dark .take-study-name-label-text {
   color: #fafafa;
 }
 html.app-dark .take-study-name-input {
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
   color: #fafafa;
 }
@@ -756,6 +811,7 @@ html.app-dark .test-runner {
   color: #fafafa;
 }
 html.app-dark .test-runner-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
 }
 html.app-dark .test-runner-progress-track {
@@ -798,6 +854,7 @@ html.app-dark .wizard-shell {
   color: #fafafa;
 }
 html.app-dark .wizard-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
 }
 html.app-dark .wizard-header-logo-icon {
@@ -828,6 +885,7 @@ html.app-dark .wizard-step-subtitle {
   color: #fafafa;
 }
 html.app-dark .wizard-input {
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
   color: #fafafa;
 }
@@ -835,13 +893,14 @@ html.app-dark .wizard-review-card {
   background: #121212;
 }
 html.app-dark .wizard-review-card > * + * {
-  border-top: 1px solid #242424;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .wizard-review-label {
   color: #818181;
 }
 html.app-dark .wizard-footer {
   background: #121212;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .wizard-back-btn {
   color: #fafafa;
@@ -873,11 +932,11 @@ html.app-dark .dashboard-loading {
 }
 html.app-dark .dashboard-board-card {
   background: #121212;
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .dashboard-board-thumb {
   background: #0e0e0e;
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .dashboard-board-name {
   color: #fafafa;
@@ -894,7 +953,7 @@ html.app-dark .dashboard-board-open-btn {
   color: #fafafa;
 }
 html.app-dark .dashboard-create-tile {
-  border: 2px dashed #242424;
+  border: 2px dashed rgba(255, 255, 255, 0.05);
   color: #818181;
 }
 
@@ -920,6 +979,7 @@ html.app-dark .import-label {
   color: #818181;
 }
 html.app-dark .import-input {
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
   color: #fafafa;
 }
@@ -933,6 +993,7 @@ html.app-dark .import-preview-label {
   color: #fafafa;
 }
 html.app-dark .import-preview-box {
+  border: 1px solid rgba(255, 255, 255, 0.05);
   background: #121212;
 }
 html.app-dark .import-preview-error {
@@ -942,13 +1003,14 @@ html.app-dark .import-preview-empty {
   color: #818181;
 }
 html.app-dark .import-preview-count {
-  border-top: 1px solid #242424;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
   color: #818181;
 }
 
 /* ---- src\sitemap-editor\SitemapCanvas.css ---- */
 html.app-dark .sitemap-canvas-zoom-controls {
   background: rgba(18, 18, 18, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .sitemap-canvas-zoom-btn:hover {
   background: #171717;
@@ -982,16 +1044,16 @@ html.app-dark .templates-error {
   background: #171717;
 }
 html.app-dark .templates-import-tile {
-  border: 2px dashed #242424;
+  border: 2px dashed rgba(255, 255, 255, 0.05);
   color: #818181;
 }
 html.app-dark .templates-card {
   background: #121212;
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .templates-card-thumb {
   background: #0e0e0e;
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .templates-card-name {
   color: #fafafa;
@@ -1031,6 +1093,7 @@ html.app-dark .left-sidebar-nav-item.is-clickable:hover {
 /* ---- src\dashboard\RightSidebar.css ---- */
 html.app-dark .right-sidebar {
   background: #121212;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .right-sidebar-title {
   color: #fafafa;
@@ -1068,6 +1131,9 @@ html.app-dark .right-sidebar-status-btn.is-inactive {
 html.app-dark .right-sidebar-status-btn.is-inactive:hover {
   background: #171717;
 }
+html.app-dark .right-sidebar-delete-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
 html.app-dark .right-sidebar-delete-btn {
   color: #ff6663;
 }
@@ -1083,14 +1149,14 @@ html.app-dark .account-badge-login:hover {
   color: #fafafa;
 }
 html.app-dark .account-badge-avatar-btn {
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .account-badge-menu {
   background: #121212;
-  border: 1px solid #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .account-badge-menu-header {
-  border-bottom: 1px solid #242424;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 html.app-dark .account-badge-menu-name {
   color: #fafafa;
@@ -1110,11 +1176,11 @@ html.app-dark .account-badge-logout-icon {
 
 /* ---- src\shared\components\GetStartedMenu.css ---- */
 html.app-dark .get-started-menu-panel {
-  background: #121212;
-  border: 1px solid #242424;
+  background: rgba(18, 18, 18, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
-html.app-dark .get-started-menu-item:hover {
-  background: #171717;
+html.app-dark .get-started-menu-item.is-active {
+  background: rgba(255, 255, 255, 0.09);
 }
 html.app-dark .get-started-menu-item-label {
   color: #fafafa;

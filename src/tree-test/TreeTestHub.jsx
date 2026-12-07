@@ -12,6 +12,7 @@ import ThemeToggle from '../shared/components/ThemeToggle';
 import GetStartedMenu from '../shared/components/GetStartedMenu';
 import SortlyLogo from '../shared/components/SortlyLogo';
 import './TreeTestHub.css';
+import { handlePlanError } from '../shared/plan';
 
 const StudyRow = ({ study, onViewResults, onDelete }) => {
   const [copied, setCopied] = useState(false);
@@ -121,7 +122,7 @@ const TreeTestHub = ({ onNavigate }) => {
       setLastCreated(record);
       setMode('created');
     } catch (err) {
-      console.error('Failed to create study:', err);
+      if (!handlePlanError(err)) console.error('Failed to create study:', err);
     } finally {
       setCreating(false);
     }

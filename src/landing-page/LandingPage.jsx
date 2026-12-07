@@ -3,6 +3,8 @@ import { ref, push } from 'firebase/database';
 import { db } from '../config/firebase';
 import { useAuth, signOutUser } from '../card-sort/useAuth';
 import AuthModal from './AuthModal';
+import WaveBackground from './WaveBackground';
+import WaveControls, { useWaveSettings } from './WaveControls';
 import StrataStartMenu from './StrataStartMenu';
 import HeroSitemapDemo from './StrataHeroDemo';
 import './StrataUtilities.css';
@@ -34,12 +36,24 @@ const TAB_OFF = 'inline-flex items-center gap-2 whitespace-nowrap px-5 py-2 roun
 const BILL_ON = 'px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white text-black transition-all';
 const BILL_OFF = 'px-4 py-1.5 rounded-full text-[12px] font-medium text-zinc-400 hover:text-white transition-all';
 
+// Only this account sees the wave settings panel.
+const WAVE_ADMIN_EMAIL = 'brandon.johnson0416@gmail.com';
+
 // ----------------------------------------------------------------------
 // Navbar
 // ----------------------------------------------------------------------
-// Floating capsule navbar: brand, section links, theme toggle, login and the Start menu.
+// Navbar that morphs from full-width to a floating capsule: brand, section links, theme toggle, login and the Start menu.
 function Navbar({ light, onToggleTheme, user, onLogin, onStart }) {
   const [active, setActive] = useState('product');
+  const [scrolled, setScrolled] = useState(false);
+
+  // edge-to-edge at the top of the page, a floating pill once scrolled
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // highlight the nav item for the section currently in the middle of the viewport
   useEffect(() => {
@@ -53,8 +67,8 @@ function Navbar({ light, onToggleTheme, user, onLogin, onStart }) {
   }, []);
 
   return (
-    <header className="fixed top-5 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-    <div className="pointer-events-auto rounded-full glass-card border border-white/15 flex items-center justify-between gap-6 sm:gap-10 px-8 py-4">
+    <header className={`el-nav${scrolled ? ' is-scrolled' : ''}`}>
+    <div className="el-nav-inner">
     {/* Brand */}
     <a className="flex items-center gap-2.5 group" href="#product">
     <div className="w-7 h-7 rounded-full flex items-center justify-center bg-accent">
@@ -101,30 +115,32 @@ function Navbar({ light, onToggleTheme, user, onLogin, onStart }) {
 // ----------------------------------------------------------------------
 // Hero
 // ----------------------------------------------------------------------
-// Hero: headline, subheadline, start/demo buttons and the animated sitemap mockup.
-function Hero({ onStart, user }) {
+// Hero laid out like elevenlabs.io: left-aligned headline + CTAs with the
+// description in a right column, then the animated sitemap mockup below.
+function Hero({ onStart, user, light, wave }) {
   return (
-    <section id="product" className="scroll-mt-28 relative w-full pt-12 md:pt-16 pb-20 px-6 lg:px-12 flex flex-col items-center">
-    {/* Apple-Pro Typography with Sheen Gradient */}
-    <h1 className="text-center text-[32px] sm:text-[54px] md:text-[65px] lg:text-[68px] font-normal tracking-[-0.035em] max-w-4xl mx-auto mb-6 leading-[1.05]">
-    <span className="text-white">Turn Complexity</span><br />
-    <span className="text-white">Into Clarity.</span>
+    <section id="product" style={{ isolation: 'isolate' }} className="scroll-mt-28 el-hero">
+    {wave.visible !== false && <WaveBackground light={light} settings={wave} />}
+    <div className="el-head">
+    <div className="el-head-left">
+    <h1 className="el-h1">
+    Turn Complexity Into Clarity.
     </h1>
-    <p className="text-[15px] md:text-[17px] text-white text-center max-w-2xl mx-auto mb-10 leading-[22.5px] font-normal">
-          Plan site structure, stress-test mental models in spatial depth, and ship an architecture your entire team agrees on.
-        </p>
-    {/* CTAs */}
-    <div className="flex flex-col sm:flex-row items-center gap-3.5 mb-24 z-10">
-    <StrataStartMenu align="left" onSelect={onStart} className="h-11 px-7 rounded-full bg-white text-black font-semibold text-[14px] flex items-center justify-center gap-2 hover:bg-zinc-200 transition-all hover:scale-[1.02]">
-    <span>{user ? 'Get started' : 'Start for free'}</span>
+    <p className="el-lead">
+    Plan site structure, sort content and test navigation in one workspace, then ship an architecture your whole team agrees on.
+    </p>
+    <div className="el-cta-row">
+    <StrataStartMenu align="left" onSelect={onStart} className="h-11 px-6 rounded-full bg-white text-black font-medium text-[15px] flex items-center justify-center hover:bg-zinc-200 transition-all">
+    <span>{user ? 'Get started' : 'Sign up'}</span>
     </StrataStartMenu>
-    <a className="h-11 px-6 rounded-full glass-card hover:bg-white/10 text-white font-medium text-[14px] flex items-center justify-center gap-2 transition-all border border-white/20" href="#contact">
-    <span className="material-symbols-outlined text-[18px] text-accent">play_circle</span>
-    <span>Book a demo</span>
-    </a>
+    <a className="el-ghost-btn" href="#contact"><span className="material-symbols-outlined">play_circle</span>Book a demo</a>
     </div>
+    </div>
+    </div>
+
+    <div className="h-12"></div>
     {/* SPATIAL COMPUTING WINDOW FRAME */}
-    <div className="w-full max-w-[1220px] rounded-3xl glass-card border border-white/20 overflow-hidden relative backdrop-blur-3xl">
+    <div className="w-full mx-auto max-w-[1220px] rounded-3xl glass-card border border-white/20 overflow-hidden relative backdrop-blur-3xl">
     {/* Window Chrome */}
     <div className="h-12 px-5 bg-white/[0.04] border-b border-white/10 flex items-center justify-between gap-4">
     <div className="flex items-center gap-3">
@@ -790,6 +806,10 @@ function Pricing({ onSelectPlan }) {
     <span className="material-symbols-outlined text-[16px] text-white">check</span>
     <span>1 Card Sort (30 participants)</span>
     </div>
+    <div className="flex items-center gap-2.5">
+    <span className="material-symbols-outlined text-[16px] text-white">check</span>
+    <span>1 Tree Test (30 participants)</span>
+    </div>
     </div>
     </div>
     <a className="w-full h-11 rounded-full bg-white/10 hover:bg-white/15 text-white text-[13px] font-semibold flex items-center justify-center transition-colors border border-white/10" href="#signup" onClick={onSelectPlan}>
@@ -1209,6 +1229,7 @@ function useScrollReveal(rootRef) {
 // ----------------------------------------------------------------------
 const LandingPage = ({ onGetStarted }) => {
   const [authOpen, setAuthOpen] = useState(false);
+  const [wave, setWave] = useWaveSettings();
   const [light, setLight] = useState(() => {
     try { return localStorage.getItem(THEME_KEY) === 'light'; } catch { return false; }
   });
@@ -1248,7 +1269,7 @@ const LandingPage = ({ onGetStarted }) => {
         onStart={start}
       />
       <main className="w-full pt-28 bg-black min-h-screen relative overflow-hidden">
-        <Hero user={user} onStart={start} />
+        <Hero user={user} light={light} wave={wave} onStart={start} />
         <SpatialEngine />
         <Capabilities />
         <Pipeline />
@@ -1261,6 +1282,8 @@ const LandingPage = ({ onGetStarted }) => {
       </main>
       <Footer />
 
+
+      {user?.email?.toLowerCase() === WAVE_ADMIN_EMAIL && <WaveControls settings={wave} onChange={setWave} />}
       {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
     </div>
   );

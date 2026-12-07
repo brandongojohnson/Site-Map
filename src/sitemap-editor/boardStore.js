@@ -1,5 +1,7 @@
 import { ref, get, set, push, update, remove, onValue } from 'firebase/database';
-import { db } from '../config/firebase';
+import { db, auth } from '../config/firebase';
+import { countNodes } from '../utils/treeUtils';
+import { getPlan, limitsFor, PlanLimitError } from '../shared/plan';
 
 // Boards live at sitemapBoards/{id} = { id, name, tree, createdAt, updatedAt }.
 
@@ -15,11 +17,26 @@ export const blankTree = () => ({
 });
 
 export const createBoard = async (name, tree) => {
+  const owner = auth.currentUser;
+  if (owner) {
+    // Free plan: limited projects and pages per sitemap.
+    const limits = limitsFor(await getPlan(owner));
+    if (countNodes(tree) > limits.sitemapNodes) {
+      throw new PlanLimitError(`Free plans include up to ${limits.sitemapNodes} pages per sitemap. Trim this sitemap or upgrade to import more.`);
+    }
+    if (limits.sitemapProjects !== Infinity) {
+      const mine = (await listBoards()).filter((b) => b.ownerId === owner.uid);
+      if (mine.length >= limits.sitemapProjects) {
+        throw new PlanLimitError(`Free plans include ${limits.sitemapProjects} active sitemap project. Delete your existing one or upgrade to create more.`);
+      }
+    }
+  }
   const boardRef = push(ref(db, 'sitemapBoards'));
   const board = {
     id: boardRef.key,
     name,
     tree,
+    ownerId: owner ? owner.uid : null,
     createdAt: Date.now(),
     updatedAt: Date.now(),
   };

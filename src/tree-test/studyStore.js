@@ -1,5 +1,6 @@
 import { ref, push, get, set, update, onValue } from 'firebase/database';
-import { db } from '../config/firebase';
+import { db, auth } from '../config/firebase';
+import { getPlan, limitsFor, PlanLimitError } from '../shared/plan';
 
 // ---------- Firebase: studies ----------
 
@@ -9,9 +10,17 @@ import { db } from '../config/firebase';
 // without scanning every study. Kept separate from users/{uid}/studies
 // (card sort's index) so the two features can never collide on an id.
 export const createStudy = async (study, ownerId) => {
+  // Free plan: limited studies, and a cap on responses per study.
+  const limits = limitsFor(await getPlan(auth.currentUser));
+  if (limits.treeTests !== Infinity) {
+    const existing = await listMyStudies(ownerId);
+    if (existing.length >= limits.treeTests) {
+      throw new PlanLimitError(`Free plans include ${limits.treeTests} tree test. Delete your existing one or upgrade to create more.`);
+    }
+  }
   const studyRef = push(ref(db, 'treeTestStudies'));
   const id = studyRef.key;
-  const record = { ...study, id, ownerId, createdAt: new Date().toISOString() };
+  const record = { ...study, id, ownerId, createdAt: new Date().toISOString(), participantLimit: limits.participants === Infinity ? null : limits.participants };
   await update(ref(db), {
     [`treeTestStudies/${id}`]: record,
     [`users/${ownerId}/treeTestStudies/${id}`]: true,
@@ -48,6 +57,14 @@ export const listMyStudies = async (ownerId) => {
 // ---------- Firebase: sessions (responses) ----------
 
 export const saveStudySession = async (studyId, session) => {
+  // Free-plan studies stop accepting responses at their participant cap.
+  const study = await getStudy(studyId);
+  if (study && study.participantLimit) {
+    const existing = await get(ref(db, `treeTestStudySessions/${studyId}`));
+    if (existing.size >= study.participantLimit) {
+      throw new PlanLimitError('This study has reached its response limit.');
+    }
+  }
   const sessionRef = push(ref(db, `treeTestStudySessions/${studyId}`));
   await set(sessionRef, session);
   return sessionRef.key;

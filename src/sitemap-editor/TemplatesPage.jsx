@@ -5,6 +5,7 @@ import MiniTree from './MiniTree';
 import { TEMPLATES } from '../data/templates';
 import { createBoard, blankTree } from './boardStore';
 import { countNodes } from '../utils/treeUtils';
+import { handlePlanError } from '../shared/plan';
 import './TemplatesPage.css';
 
 const TemplatesPage = ({ onNavigate, onOpenBoard, hideDashboard = false }) => {
@@ -22,9 +23,10 @@ const TemplatesPage = ({ onNavigate, onOpenBoard, hideDashboard = false }) => {
       );
       onOpenBoard(board.id);
     } catch (err) {
+      setCreatingId(null);
+      if (handlePlanError(err)) return;
       console.error('Failed to create board from template:', err);
       setError('Could not create the board. Please try again.');
-      setCreatingId(null);
     }
   };
 
