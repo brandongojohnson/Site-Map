@@ -20,7 +20,7 @@ const MENU_WIDTH = 270;
  * when it sits inside another glass element (the navbar), only when it's a
  * sibling of the page content.
  */
-const StrataStartMenu = ({ onSelect, className, wrapClassName = '', align = 'center', children }) => {
+const StrataStartMenu = ({ onSelect, className, wrapClassName = '', align = 'center', chevron = true, children }) => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [pos, setPos] = useState({ top: 0, left: 0 });
@@ -95,12 +95,14 @@ const StrataStartMenu = ({ onSelect, className, wrapClassName = '', align = 'cen
         onClick={() => setOpen((o) => !o)}
       >
         {children}
-        <span
-          aria-hidden="true"
-          className={`material-symbols-outlined text-[16px] -mr-1 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-        >
-          expand_more
-        </span>
+        {chevron && (
+          <span
+            aria-hidden="true"
+            className={`material-symbols-outlined text-[16px] -mr-1 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          >
+            expand_more
+          </span>
+        )}
       </button>
 
       {open && portalTarget && createPortal(

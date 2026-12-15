@@ -137,6 +137,36 @@ const FRAGMENT = /* glsl */ `
 
 export const WAVE_DEFAULTS = {
   visible: true,
+  style: 'ribs', // 'ribs' (the UXFirm Wave) | 'columns' (fluted glass) | 'beams' (light curtain) | 'waves' (3D surface)
+  rev: 3, // bump to move saved settings onto a new default style
+  // ribs only: the values published on the UXFirm site
+  ribWidth: 39,
+  ribHeight: 0.64,
+  ribSpeed: 1.7,
+  ribBrightness: 0.5,
+  ribDepth: 0,
+  ribRefraction: 0.6,
+  ribGrain: 2.8,
+  ribColors: ['#0c3550', '#1fc4dc', '#1c8f7e', '#4fe3f2'], // deep, main, accent, glow
+  // columns only
+  colWidth: 150,
+  colBrightness: 1,
+  colEdges: 1,
+  colRefraction: 0.6,
+  colGrain: 1,
+  colColors: ['#1f5e69', '#5ecca8', '#9e99e3', '#a18059'], // top left, top right, bottom, corner
+  // beams only
+  beamLayout: 'pair', // 'pair' | 'center' | 'wall'
+  beamIntensity: 1.9,
+  beamHeight: 0.5,
+  beamSpread: 0.38,
+  beamWidth: 0.11,
+  beamDensity: 9,
+  beamSharpness: 1.6,
+  beamSway: 0.02,
+  beamFloor: 0.22,
+  beamCore: 0.55,
+  // waves only
   amplitude: 2.0,
   frequency: 0.5,
   speed: 1.0,

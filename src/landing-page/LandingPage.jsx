@@ -4,8 +4,12 @@ import { db } from '../config/firebase';
 import { useAuth, signOutUser } from '../card-sort/useAuth';
 import AuthModal from './AuthModal';
 import WaveBackground from './WaveBackground';
+import BeamsBackground from './BeamsBackground';
+import ColumnsBackground from './ColumnsBackground';
+import ExtraBackground, { EXTRA_STYLES } from './ExtraBackground';
 import WaveControls, { useWaveSettings } from './WaveControls';
 import StrataStartMenu from './StrataStartMenu';
+import SiteNav from './SiteNav';
 import HeroSitemapDemo from './StrataHeroDemo';
 import './StrataUtilities.css';
 import './StrataLanding.css';
@@ -40,107 +44,69 @@ const BILL_OFF = 'px-4 py-1.5 rounded-full text-[12px] font-medium text-zinc-400
 const WAVE_ADMIN_EMAIL = 'brandon.johnson0416@gmail.com';
 
 // ----------------------------------------------------------------------
-// Navbar
-// ----------------------------------------------------------------------
-// Navbar that morphs from full-width to a floating capsule: brand, section links, theme toggle, login and the Start menu.
-function Navbar({ light, onToggleTheme, user, onLogin, onStart }) {
-  const [active, setActive] = useState('product');
-  const [scrolled, setScrolled] = useState(false);
-
-  // edge-to-edge at the top of the page, a floating pill once scrolled
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // highlight the nav item for the section currently in the middle of the viewport
-  useEffect(() => {
-    const els = NAV.map(([, id]) => document.getElementById(id)).filter(Boolean);
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-40% 0px -55% 0px' }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <header className={`el-nav${scrolled ? ' is-scrolled' : ''}`}>
-    <div className="el-nav-inner">
-    {/* Brand */}
-    <a className="flex items-center gap-2.5 group" href="#product">
-    <div className="w-7 h-7 rounded-full flex items-center justify-center bg-accent">
-    <span className="material-symbols-outlined text-[17px] text-white">blur_circular</span>
-    </div>
-    <span className="text-base font-semibold tracking-tight text-white">Sortly</span>
-    <span className="hidden xl:inline-block font-mono text-[10px] bg-white/10 text-zinc-300 px-2 py-0.5 rounded-full border border-white/10">v2.4 Spatial</span>
-    </a>
-    {/* Center Nav Items */}
-    <nav className="hidden lg:flex items-center gap-5 text-[13px] text-zinc-400 font-medium">
-    {NAV.map(([label, id]) => (
-      <a
-        key={id}
-        href={`#${id}`}
-        aria-current={active === id ? 'page' : undefined}
-        className={`transition-colors hover:text-white ${active === id ? 'text-white' : ''}`}
-      >
-        {label}
-      </a>
-    ))}
-    </nav>
-    {/* CTAs */}
-    <div className="flex items-center gap-3">
-    <button
-      type="button"
-      onClick={() => onToggleTheme()}
-      aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}
-      aria-pressed={light}
-      className="theme-toggle w-8 h-8 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
-    >
-      <span className="material-symbols-outlined text-[18px]">{light ? 'dark_mode' : 'light_mode'}</span>
-    </button>
-    {!user && <a className="text-[13px] font-medium text-zinc-400 hover:text-white transition-colors px-2 py-1" href="#" onClick={onLogin}>Log in</a>}
-    {user && <button type="button" className="text-[13px] font-medium text-zinc-400 hover:text-white transition-colors px-2 py-1" onClick={() => signOutUser()}>Sign out</button>}
-    <StrataStartMenu align="right" onSelect={onStart} className="inline-flex items-center justify-center text-[12px] font-semibold bg-white text-black px-4 py-1.5 rounded-full hover:bg-zinc-200 transition-all gap-1">
-            {user ? 'Get started' : 'Start for free'}
-          </StrataStartMenu>
-    </div>
-    </div>
-    </header>
-  );
-}
-
-// ----------------------------------------------------------------------
 // Hero
 // ----------------------------------------------------------------------
-// Hero laid out like elevenlabs.io: left-aligned headline + CTAs with the
-// description in a right column, then the animated sitemap mockup below.
+// Full-screen hero (beam columns, large left-aligned headline, copy and actions
+// along the bottom), then the animated sitemap mockup below.
 function Hero({ onStart, user, light, wave }) {
+  // The app mockup starts slightly smaller and grows to full size as the page scrolls.
+  const frameRef = useRef(null);
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const MIN = 0.85;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      // 0 while the frame's top is at the bottom of the screen, 1 once it has risen ~70% of the way up
+      const p = Math.min(1, Math.max(0, (window.innerHeight - el.getBoundingClientRect().top) / (window.innerHeight * 0.7)));
+      const eased = 1 - (1 - p) ** 2;
+      const scale = MIN + (1 - MIN) * eased;
+      el.style.transform = `scale(${scale})`;
+      // the beams behind the frame follow its scaled height so both span the same y-range
+      el.parentElement?.style.setProperty('--frame-scale', scale);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
   return (
-    <section id="product" style={{ isolation: 'isolate' }} className="scroll-mt-28 el-hero">
-    {wave.visible !== false && <WaveBackground light={light} settings={wave} />}
-    <div className="el-head">
-    <div className="el-head-left">
-    <h1 className="el-h1">
-    Turn Complexity Into Clarity.
+    <section id="product" style={{ isolation: 'isolate' }} className="scroll-mt-28 el-hero el-hero--split">
+    {wave.visible !== false && wave.style === 'waves' && <WaveBackground light={light} settings={wave} />}
+    {/* full-screen first view: headline bottom-left over the beams, copy opposite the actions */}
+    <div className={`sh-top${wave.style === 'ribs' ? ' sh-top--ribs' : ''}`}>
+    {wave.visible !== false && (wave.style === 'ribs' || wave.style === 'columns') && <ColumnsBackground light={light} settings={wave} />}
+    {wave.visible !== false && EXTRA_STYLES.includes(wave.style) && <ExtraBackground light={light} style={wave.style} />}
+    <p className="sh-eyebrow">Sitemaps, card sorting &amp; tree testing</p>
+    <h1 className="sh-h1">
+    <span>Turn Complexity</span>
+    <span>Into Clarity.</span>
     </h1>
-    <p className="el-lead">
+    <div className="sh-foot">
+    <p className="sh-sub">
     Plan site structure, sort content and test navigation in one workspace, then ship an architecture your whole team agrees on.
     </p>
-    <div className="el-cta-row">
-    <StrataStartMenu align="left" onSelect={onStart} className="h-11 px-6 rounded-full bg-white text-black font-medium text-[15px] flex items-center justify-center hover:bg-zinc-200 transition-all">
+    <div className="sh-actions">
+    <StrataStartMenu align="left" chevron={false} onSelect={onStart} className="sh-btn sh-btn--primary">
     <span>{user ? 'Get started' : 'Sign up'}</span>
+    <span className="sh-chip" aria-hidden="true"><span className="material-symbols-outlined">arrow_forward</span></span>
     </StrataStartMenu>
-    <a className="el-ghost-btn" href="#contact"><span className="material-symbols-outlined">play_circle</span>Book a demo</a>
+    <a className="sh-btn sh-btn--ghost" href="#contact">Book a demo</a>
     </div>
     </div>
     </div>
 
-    <div className="h-12"></div>
+    {/* the beams span the same vertical range as the screenshot and sit behind it */}
+    <div className="el-frame-wrap">
+    {wave.visible !== false && wave.style === 'beams' && <BeamsBackground light={light} settings={wave} />}
     {/* SPATIAL COMPUTING WINDOW FRAME */}
-    <div className="w-full mx-auto max-w-[1220px] rounded-3xl glass-card border border-white/20 overflow-hidden relative backdrop-blur-3xl">
+    <div ref={frameRef} style={{ transformOrigin: '50% 0' }} className="w-full mx-auto max-w-[1220px] rounded-3xl glass-card border border-white/20 overflow-hidden relative backdrop-blur-3xl">
     {/* Window Chrome */}
     <div className="h-12 px-5 bg-white/[0.04] border-b border-white/10 flex items-center justify-between gap-4">
     <div className="flex items-center gap-3">
@@ -188,6 +154,7 @@ function Hero({ onStart, user, light, wave }) {
     </div>
     </div>
     <HeroSitemapDemo />
+    </div>
     </div>
     </section>
   );
@@ -1178,7 +1145,6 @@ function Footer() {
 // structure so the section markup stays free of animation attributes; elements
 // that enter together are staggered in reading order.
 const REVEAL_TARGETS = [
-  '#product > *',                                              // hero: headline, subhead, buttons, mockup
   'main > section:nth-of-type(2) .grid > div:first-child > *', // spatial engine: copy blocks
   'main > section:nth-of-type(2) .grid > div:last-child',      // spatial engine: card
   '#features > div:first-child', '#features .grid > *',
@@ -1261,11 +1227,13 @@ const LandingPage = ({ onGetStarted }) => {
 
   return (
     <div ref={rootRef} className={`strata-lp ${light ? "is-light" : ""} bg-black text-zinc-100 antialiased selection:bg-accent selection:text-black font-sans min-h-screen`}>
-      <Navbar
+      <SiteNav
+        links={NAV}
         light={light}
         onToggleTheme={() => setLight((v) => !v)}
         user={user}
         onLogin={login}
+        onSignOut={signOutUser}
         onStart={start}
       />
       <main className="w-full pt-28 bg-black min-h-screen relative overflow-hidden">

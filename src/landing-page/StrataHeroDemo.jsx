@@ -101,7 +101,9 @@ const HeroSitemapDemo = () => {
   useLayoutEffect(() => {
     const c = canvasRef.current;
     if (!c) return;
-    const { width, height } = c.getBoundingClientRect();
+    // offsetWidth/Height are unscaled, so this stays right while the hero scales the mockup
+    const width = c.offsetWidth;
+    const height = c.offsetHeight;
     setCur((s) => ({
       sarah: { ...s.sarah, x: width * 0.1, y: height * 0.1 },
       alex: { ...s.alex, x: width * 0.74, y: height * 0.14 },
@@ -131,9 +133,12 @@ const HeroSitemapDemo = () => {
     const patch = (who, p) => setCur((s) => ({ ...s, [who]: { ...s[who], ...p } }));
     const setPhase = (id, phase) => setNodes((ns) => ns.map((n) => (n.id === id ? { ...n, phase } : n)));
     const pointAt = (el, fx, fy) => {
-      const c = canvasRef.current.getBoundingClientRect();
+      const box = canvasRef.current;
+      const c = box.getBoundingClientRect();
       const r = el.getBoundingClientRect();
-      return { x: r.left - c.left + r.width * fx, y: r.top - c.top + r.height * fy };
+      // the hero scales the mockup on scroll; convert screen px back to the canvas's own px
+      const k = box.offsetWidth ? c.width / box.offsetWidth : 1;
+      return { x: (r.left - c.left + r.width * fx) / k, y: (r.top - c.top + r.height * fy) / k };
     };
 
     const addNode = (def) => {

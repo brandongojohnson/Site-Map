@@ -1,0 +1,71 @@
+.overlay-scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  z-index: 1500; /* above the navigation, below full-screen dialogs */
+  opacity: 0;
+  pointer-events: none; /* while hidden, clicks go to the page */
+  transition: opacity 0.4s ease;
+  touch-action: none;
+}
+.overlay-scrollbar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: 0.1s;
+}
+
+.overlay-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 7px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.6);
+  transition: width 0.15s ease, background-color 0.15s ease;
+}
+.overlay-scrollbar.is-hovered .overlay-scrollbar__thumb,
+.overlay-scrollbar.is-dragging .overlay-scrollbar__thumb {
+  width: 11px;
+  right: 2px;
+  background: rgba(128, 128, 128, 0.85);
+}
+
+/* Touch only: show the position, but leave swipes near the edge to the page */
+@media not all and (any-pointer: fine) {
+  .overlay-scrollbar.is-visible { pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay-scrollbar,
+  .overlay-scrollbar__thumb { transition: none; }
+}
+
+/* The page never gets a native scrollbar, so there is no strip beside the content:
+   OverlayScrollbar draws a floating one. !important beats extensions that restyle it. */
+html { scrollbar-width: none !important; }
+html::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+/* Smaller scrolling boxes: a rounded pill on an invisible track */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  min-width: 48px;
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(128, 128, 128, 0.55);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  border-width: 3px;
+  background-color: rgba(128, 128, 128, 0.85);
+}
+
+/* Firefox has no scrollbar pseudo-elements */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: rgba(128, 128, 128, 0.55) transparent; }
+}
