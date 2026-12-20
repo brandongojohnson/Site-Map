@@ -129,7 +129,7 @@ const HeroMockup = ({ className = '' }) => {
 
   return (
     <WindowChrome
-      label="Sortly · Homepage Redesign"
+      label="PageSort · Homepage Redesign"
       accent
       light
       className={className}

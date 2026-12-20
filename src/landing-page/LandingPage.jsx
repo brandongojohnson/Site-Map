@@ -2,7 +2,6 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ref, push } from 'firebase/database';
 import { db } from '../config/firebase';
 import { useAuth, signOutUser } from '../card-sort/useAuth';
-import AuthModal from './AuthModal';
 import WaveBackground from './WaveBackground';
 import BeamsBackground from './BeamsBackground';
 import ColumnsBackground from './ColumnsBackground';
@@ -10,15 +9,17 @@ import ExtraBackground, { EXTRA_STYLES } from './ExtraBackground';
 import WaveControls, { useWaveSettings } from './WaveControls';
 import StrataStartMenu from './StrataStartMenu';
 import SiteNav from './SiteNav';
+import SortlyLogo from '../shared/components/SortlyLogo';
+import { sendContactEmail } from './contactMail';
 import HeroSitemapDemo from './StrataHeroDemo';
 import './StrataUtilities.css';
 import './StrataLanding.css';
 
-// The Sortly landing page. Every section is defined in this file, top to bottom in
+// The PageSort landing page. Every section is defined in this file, top to bottom in
 // page order, and composed at the bottom by LandingPage. Styles are plain CSS scoped
 // under .strata-lp: StrataUtilities.css (utility rules) + StrataLanding.css (theme).
 // Self-contained widgets live beside it: StrataHeroDemo (animated sitemap mockup),
-// StrataStartMenu (the "Start for free" dropdown) and AuthModal (login).
+// StrataStartMenu (the "Start for free" dropdown). Login and sign-up are src/auth/AuthPage.jsx.
 
 // ----------------------------------------------------------------------
 // Settings and shared class strings
@@ -172,11 +173,12 @@ function SpatialEngine() {
     <div className="block font-mono text-[11px] text-accent uppercase tracking-wider mb-5">
               [ Spatial Engine ]
             </div>
-    <h2 className="text-3xl md:text-5xl font-normal tracking-[-0.03em] text-white leading-[1.12] mb-5">
-              Map your structure <span className="text-accent">visually</span> in infinite canvas
+    <h2 className="se-title font-normal tracking-[-0.03em] text-white leading-[1.12] mb-5">
+    <span>Map your structure</span>{' '}
+    <span><span className="text-accent">visually</span> in infinite canvas</span>
             </h2>
     <p className="text-[15px] text-[#a1a1aa] leading-relaxed mb-8">
-              Traditional flowcharting tools flatten information architecture. Sortly treats hierarchy as multi-dimensional spatial systems with live URL computing, breadcrumb routing, and zero click-depth loss.
+              Traditional flowcharting tools flatten information architecture. PageSort treats hierarchy as multi-dimensional spatial systems with live URL computing, breadcrumb routing, and zero click-depth loss.
             </p>
     <div className="space-y-3.5 w-full">
     <div className="flex items-center gap-3.5 p-4 rounded-2xl glass-card glass-card-hover">
@@ -208,7 +210,7 @@ function SpatialEngine() {
     </div>
     <span className="font-mono text-[11px] text-[#4fd09b]">Depth: PASSED</span>
     </div>
-    <div className="bg-black/60 rounded-2xl border border-white/10 p-6 flex flex-col items-center justify-center flex-1">
+    <div className="se-canvas bg-black/60 rounded-2xl border border-white/10 p-6 flex flex-col items-center justify-center flex-1">
     <div className="w-60 glass-card rounded-xl border border-accent p-3 text-center">
     <span className="font-mono text-[9px] text-accent uppercase font-bold">Taxonomy Group</span>
     <div className="text-[13px] text-white font-bold">/workspace/settings</div>
@@ -550,7 +552,7 @@ function Pipeline() {
     <span className="font-mono text-[10px] bg-accent/20 text-accent px-2 py-0.5 rounded-full border border-accent/40">READY TO SHIP</span>
     </div>
     <div className="bg-black rounded-xl p-4 font-mono text-[11px] space-y-1 border border-white/10">
-    <p className="text-accent">$ sortly export --format=nextjs</p>
+    <p className="text-accent">$ pagesort export --format=nextjs</p>
     <p className="text-zinc-500">&gt; Compiling 142 routes...</p>
     <p className="text-[#4fd09b] font-semibold">&gt; Successfully written to /app/routes/ (2.4s)</p>
     </div>
@@ -680,7 +682,7 @@ function Testimonials() {
     {/* Quote 1 */}
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <p className="text-[15px] text-zinc-300 leading-relaxed mb-8">
-                “Sortly transformed how we pitched redesigns. We showed tree test data verifying a <span className="text-accent font-semibold">40% jump</span> in findability before writing a single line of frontend code.”
+                “PageSort transformed how we pitched redesigns. We showed tree test data verifying a <span className="text-accent font-semibold">40% jump</span> in findability before writing a single line of frontend code.”
               </p>
     <div className="flex items-center gap-3 pt-4 border-t border-white/10">
     <div className="w-10 h-10 rounded-full bg-accent text-white font-bold text-sm flex items-center justify-center">CV</div>
@@ -693,7 +695,7 @@ function Testimonials() {
     {/* Quote 2 */}
     <div className="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
     <p className="text-[15px] text-zinc-300 leading-relaxed mb-8">
-                “Card sorting used to mean messy CSVs in whiteboard tools. Sortly performs statistical similarity clustering in real-time right inside the spatial canvas.”
+                “Card sorting used to mean messy CSVs in whiteboard tools. PageSort performs statistical similarity clustering in real-time right inside the spatial canvas.”
               </p>
     <div className="flex items-center gap-3 pt-4 border-t border-white/10">
     <div className="w-10 h-10 rounded-full bg-[#4fd09b] text-[#252323] font-bold text-sm flex items-center justify-center">MT</div>
@@ -758,12 +760,12 @@ function Pricing({ onSelectPlan }) {
     <p className="text-[13px] text-zinc-400 mb-6">For solo designers mapping initial structures.</p>
     <div className="flex items-baseline gap-1 mb-6">
     <span className="text-4xl font-extrabold text-white">$0</span>
-    <span className="text-[13px] text-zinc-500">/ forever</span>
+    <span className="text-[13px] text-zinc-500">/ to try</span>
     </div>
     <div className="space-y-3 text-[13px] text-zinc-300 mb-8">
     <div className="flex items-center gap-2.5">
     <span className="material-symbols-outlined text-[16px] text-white">check</span>
-    <span>1 Active Sitemap Project</span>
+    <span>1 Free Sitemap Session</span>
     </div>
     <div className="flex items-center gap-2.5">
     <span className="material-symbols-outlined text-[16px] text-white">check</span>
@@ -771,11 +773,11 @@ function Pricing({ onSelectPlan }) {
     </div>
     <div className="flex items-center gap-2.5">
     <span className="material-symbols-outlined text-[16px] text-white">check</span>
-    <span>1 Card Sort (30 participants)</span>
+    <span>1 Free Card Sort Session (30 participants)</span>
     </div>
     <div className="flex items-center gap-2.5">
     <span className="material-symbols-outlined text-[16px] text-white">check</span>
-    <span>1 Tree Test (30 participants)</span>
+    <span>1 Free Tree Test Session (30 participants)</span>
     </div>
     </div>
     </div>
@@ -815,7 +817,7 @@ function Pricing({ onSelectPlan }) {
     </div>
     </div>
     <a className="w-full h-11 rounded-full bg-white hover:bg-zinc-200 text-black text-[13px] font-semibold flex items-center justify-center transition-all" href="#signup" onClick={onSelectPlan}>
-              Start 14-Day Free Trial
+              Upgrade to Pro
             </a>
     </div>
     {/* Enterprise */}
@@ -937,10 +939,12 @@ const FIELD =
   'w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-[14px] text-white placeholder:text-zinc-500 ' +
   'transition-colors focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20';
 
-// Same Firebase path and payload as the previous contact form, so existing
-// messages and any tooling reading `contactMessages` keep working.
+// Each message is emailed to the site owner (see contactMail.js) and also saved to Firebase,
+// with the same path and payload as the previous contact form, so existing messages and any
+// tooling reading `contactMessages` keep working. It counts as sent if either one worked.
 const ContactForm = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [honey, setHoney] = useState(''); // hidden field: only bots fill it in
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
   const onChange = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -948,20 +952,21 @@ const ContactForm = () => {
   const onSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+    if (honey) { setStatus('sent'); return; } // a bot: look like it worked, send nothing
     setStatus('sending');
-    try {
-      await push(ref(db, 'contactMessages'), {
-        name: form.name.trim(),
-        email: form.email.trim(),
-        message: form.message.trim(),
-        submittedAt: Date.now(),
-      });
-      setStatus('sent');
-      setForm({ name: '', email: '', message: '' });
-    } catch (err) {
-      console.error('Contact form submission failed:', err);
+    const record = { name: form.name.trim(), email: form.email.trim(), message: form.message.trim() };
+    const [mailed, saved] = await Promise.allSettled([
+      sendContactEmail(record),
+      push(ref(db, 'contactMessages'), { ...record, submittedAt: Date.now() }),
+    ]);
+    if (mailed.status === 'rejected') console.error('Contact email failed:', mailed.reason);
+    if (saved.status === 'rejected') console.error('Contact message was not saved:', saved.reason);
+    if (mailed.status === 'rejected' && saved.status === 'rejected') {
       setStatus('error');
+      return;
     }
+    setStatus('sent');
+    setForm({ name: '', email: '', message: '' });
   };
 
   if (status === 'sent') {
@@ -980,6 +985,16 @@ const ContactForm = () => {
         <input type="text" required placeholder="Name" aria-label="Name" value={form.name} onChange={onChange('name')} className={FIELD} />
         <input type="email" required placeholder="Email" aria-label="Email" value={form.email} onChange={onChange('email')} className={FIELD} />
       </div>
+      <input
+        type="text"
+        name="_honey"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        value={honey}
+        onChange={(e) => setHoney(e.target.value)}
+        style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+      />
       <textarea
         required
         rows={5}
@@ -1072,11 +1087,8 @@ function Footer() {
     <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-14 text-[13px]">
     <div className="col-span-2 lg:col-span-1">
-    <div className="flex items-center gap-2.5 mb-4">
-    <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
-    <span className="material-symbols-outlined text-[14px] text-white">blur_circular</span>
-    </div>
-    <span className="text-lg font-bold tracking-tight text-white">Sortly</span>
+    <div className="mb-4">
+    <SortlyLogo textClassName="text-white" />
     </div>
     <p className="text-zinc-500 leading-relaxed mb-4 max-w-xs text-[12px]">
               The spatial information architecture and UX structural modeling environment for modern product teams.
@@ -1125,7 +1137,7 @@ function Footer() {
     </div>
     </div>
     <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[12px] text-zinc-500">
-    <div>© 2025 Sortly. All rights reserved.</div>
+    <div>© 2025 PageSort. All rights reserved.</div>
     <div className="flex items-center gap-4 text-zinc-400">
     <span className="hover:text-white cursor-pointer transition-colors">Terms of Service</span>
     <span className="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>
@@ -1194,7 +1206,6 @@ function useScrollReveal(rootRef) {
 // Page: owns the theme and login state and composes the sections
 // ----------------------------------------------------------------------
 const LandingPage = ({ onGetStarted }) => {
-  const [authOpen, setAuthOpen] = useState(false);
   const [wave, setWave] = useWaveSettings();
   const [light, setLight] = useState(() => {
     try { return localStorage.getItem(THEME_KEY) === 'light'; } catch { return false; }
@@ -1223,7 +1234,7 @@ const LandingPage = ({ onGetStarted }) => {
 
   const start = (target) => { if (onGetStarted) onGetStarted(target); };
   const go = (e) => { e.preventDefault(); if (onGetStarted) onGetStarted('studio'); };
-  const login = (e) => { e.preventDefault(); if (user) { if (onGetStarted) onGetStarted('studio'); } else setAuthOpen(true); };
+  const login = (e) => { e.preventDefault(); if (onGetStarted) onGetStarted(user ? 'studio' : 'login'); };
 
   return (
     <div ref={rootRef} className={`strata-lp ${light ? "is-light" : ""} bg-black text-zinc-100 antialiased selection:bg-accent selection:text-black font-sans min-h-screen`}>
@@ -1252,7 +1263,6 @@ const LandingPage = ({ onGetStarted }) => {
 
 
       {user?.email?.toLowerCase() === WAVE_ADMIN_EMAIL && <WaveControls settings={wave} onChange={setWave} />}
-      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import SitemapApp from "./sitemap-editor/SitemapApp";
 import SitemapAppPreview from "./sitemap-editor-preview/SitemapApp";
 import CardSortHub from "./card-sort/CardSortHub";
@@ -6,6 +6,8 @@ import TakeCardSortStudy from "./card-sort/TakeStudy";
 import TreeTestHub from "./tree-test/TreeTestHub";
 import TakeTreeTestStudy from "./tree-test/TakeStudy";
 import LandingPage from "./landing-page/LandingPage";
+import AuthPage from "./auth/AuthPage";
+import { useAuth } from "./card-sort/useAuth";
 import Qarin from "./qarin/Qarin";
 import ColorReplacer from "./shared/ColorReplacer";
 import PlanLimitModal from "./shared/components/PlanLimitModal";
@@ -23,7 +25,14 @@ const savedThemeIsDark = () => {
 
 // Each app lives at its own slug. Anything else (no slug, or an unknown one)
 // is the landing page.
-const VIEW_PATHS = { landing: "/", studio: "/sitemap", cardsort: "/card-sort", treetest: "/tree-test" };
+const VIEW_PATHS = { landing: "/", studio: "/sitemap", cardsort: "/card-sort", treetest: "/tree-test", signup: "/signup", login: "/login" };
+// The three services need an account. Study links sent to participants don't.
+const PROTECTED = ["studio", "cardsort", "treetest"];
+// Where to go after signing up or logging in (?next=), limited to our own screens.
+const nextView = () => {
+  const next = new URLSearchParams(window.location.search).get("next");
+  return PROTECTED.includes(next) ? next : "studio";
+};
 const viewFromPath = (pathname) => {
   const clean = pathname.replace(/\/+$/, "") || "/";
   return Object.keys(VIEW_PATHS).find((v) => VIEW_PATHS[v] === clean) || "landing";
@@ -33,6 +42,31 @@ export default function App() {
   // Each view change is a real history entry, so the browser's Back/Forward
   // buttons move between the landing page and the app screens.
   const [view, setView] = useState(() => viewFromPath(window.location.pathname));
+  const { user } = useAuth();
+
+  // Signed-out visitors opening a service are sent to sign up, then brought back to it.
+  useEffect(() => {
+    if (user !== null || !PROTECTED.includes(view)) return;
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("cardsort") || q.get("treetest") || q.get("preview")) return;
+    window.history.replaceState({ view: "signup" }, "", `${VIEW_PATHS.signup}?next=${view}`);
+    setView("signup");
+  }, [user, view]);
+
+  const finishAuth = useCallback(() => {
+    const next = nextView();
+    window.history.replaceState({ view: next }, "", VIEW_PATHS[next]);
+    window.scrollTo(0, 0);
+    setView(next);
+  }, []);
+  const closeAuth = useCallback(() => {
+    window.history.replaceState({ view: "landing" }, "", VIEW_PATHS.landing);
+    setView("landing");
+  }, []);
+  const switchAuthMode = useCallback((mode) => {
+    window.history.replaceState({ view: mode }, "", `${VIEW_PATHS[mode]}?next=${nextView()}`);
+    setView(mode);
+  }, []);
 
   useEffect(() => {
     // An unknown slug is not an app: send it to the landing page ("/"), keeping any
@@ -93,7 +127,8 @@ export default function App() {
   // Sitemap Editor, reading the same real boards as the live editor. Not
   // linked from any nav — reach it directly via ?preview=sitemap so the
   // live editor stays completely untouched.
-  if (params.get("preview") === "sitemap") {
+  // Dev only: it opens every board with no account or paywall.
+  if (import.meta.env.DEV && params.get("preview") === "sitemap") {
     return <SitemapAppPreview onNavigateApp={() => {}} />;
   }
 
@@ -107,8 +142,15 @@ export default function App() {
       target === "cardsort" ? "cardsort"
       : target === "treetest" ? "treetest"
       : target === "landing" ? "landing"
+      : target === "login" || target === "signup" ? target
       : "studio";
     if (next === view) return;
+    // Signed out and heading into a service: open the sign-up modal right where they are.
+    if (user === null && PROTECTED.includes(next)) {
+      window.history.pushState({ view: "signup" }, "", `${VIEW_PATHS.signup}?next=${next}`);
+      setView("signup");
+      return;
+    }
     window.history.pushState({ view: next }, "", VIEW_PATHS[next]);
     window.scrollTo(0, 0);
     setView(next);
@@ -118,9 +160,20 @@ export default function App() {
   const showColorTool = params.has("colors");
   const withTool = (screen) => (<>{screen}<PlanLimitModal /><OverlayScrollbar />{showColorTool && <ColorReplacer />}</>);
 
-  if (view === "landing") {
-    return withTool(<LandingPage onGetStarted={navigate} />);
+  // Log in and sign up are a modal over the landing page, which stays mounted underneath.
+  if (view === "landing" || view === "signup" || view === "login") {
+    return withTool(
+      <>
+        <LandingPage onGetStarted={navigate} />
+        {view !== "landing" && (
+          <AuthPage mode={view} onSwitchMode={switchAuthMode} onDone={finishAuth} onClose={closeAuth} />
+        )}
+      </>
+    );
   }
+
+  // Still resolving the session, or about to be redirected to sign up.
+  if (!user) return null;
 
   if (view === "cardsort") {
     return withTool(<CardSortHub onNavigate={navigate} />);

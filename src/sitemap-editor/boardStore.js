@@ -1,7 +1,10 @@
 import { ref, get, set, push, update, remove, onValue } from 'firebase/database';
 import { db, auth } from '../config/firebase';
 import { countNodes } from '../utils/treeUtils';
-import { getPlan, limitsFor, PlanLimitError } from '../shared/plan';
+import { getPlan, limitsFor, claimSession, PlanLimitError } from '../shared/plan';
+
+// Boards created before accounts existed have no ownerId; only this account sees them.
+const UNOWNED_BOARDS_EMAIL = 'brandon.johnson0416@gmail.com';
 
 // Boards live at sitemapBoards/{id} = { id, name, tree, createdAt, updatedAt }.
 
@@ -18,29 +21,27 @@ export const blankTree = () => ({
 
 export const createBoard = async (name, tree) => {
   const owner = auth.currentUser;
-  if (owner) {
-    // Free plan: limited projects and pages per sitemap.
-    const limits = limitsFor(await getPlan(owner));
-    if (countNodes(tree) > limits.sitemapNodes) {
-      throw new PlanLimitError(`Free plans include up to ${limits.sitemapNodes} pages per sitemap. Trim this sitemap or upgrade to import more.`);
-    }
-    if (limits.sitemapProjects !== Infinity) {
-      const mine = (await listBoards()).filter((b) => b.ownerId === owner.uid);
-      if (mine.length >= limits.sitemapProjects) {
-        throw new PlanLimitError(`Free plans include ${limits.sitemapProjects} active sitemap project. Delete your existing one or upgrade to create more.`);
-      }
-    }
+  if (!owner) throw new PlanLimitError('Create an account to start your free session.');
+  const limits = limitsFor(await getPlan(owner));
+  if (countNodes(tree) > limits.sitemapNodes) {
+    throw new PlanLimitError(`Free plans include up to ${limits.sitemapNodes} pages per sitemap. Trim this sitemap or upgrade to import more.`);
   }
+  const release = await claimSession('sitemap');
   const boardRef = push(ref(db, 'sitemapBoards'));
   const board = {
     id: boardRef.key,
     name,
     tree,
-    ownerId: owner ? owner.uid : null,
+    ownerId: owner.uid,
     createdAt: Date.now(),
     updatedAt: Date.now(),
   };
-  await set(boardRef, board);
+  try {
+    await set(boardRef, board);
+  } catch (err) {
+    await release();
+    throw err;
+  }
   return board;
 };
 
@@ -48,6 +49,13 @@ export const listBoards = async () => {
   const snap = await get(ref(db, 'sitemapBoards'));
   const val = snap.val() || {};
   return Object.values(val).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+};
+
+export const listMyBoards = async () => {
+  const user = auth.currentUser;
+  if (!user) return [];
+  const seesUnowned = (user.email || '').toLowerCase() === UNOWNED_BOARDS_EMAIL;
+  return (await listBoards()).filter((b) => b.ownerId === user.uid || (!b.ownerId && seesUnowned));
 };
 
 export const deleteBoard = (boardId) => remove(ref(db, `sitemapBoards/${boardId}`));

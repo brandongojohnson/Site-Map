@@ -16,7 +16,7 @@ const Footer = () => (
     <div className="landing-footer-inner">
       <div className="footer-brand">
         <a href="#top" className="footer-brand-link">
-          Sortly
+          PageSort
         </a>
         <p className="footer-brand-desc">
           Card sorting and sitemap design for teams who'd rather agree on structure once, in
@@ -25,7 +25,7 @@ const Footer = () => (
       </div>
 
       <div className="footer-bottom">
-        <p className="footer-copyright">© {new Date().getFullYear()} Sortly, Inc. All rights reserved.</p>
+        <p className="footer-copyright">© {new Date().getFullYear()} PageSort, Inc. All rights reserved.</p>
         <div className="footer-socials">
           {SOCIALS.map((s) => (
             <a key={s.label} href="#top" aria-label={s.label} className="footer-social-btn">

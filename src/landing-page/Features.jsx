@@ -34,7 +34,7 @@ const SECTIONS = [
     id: 'reports-feature',
     eyebrow: 'Analysis',
     title: "See where people agree — and where they don't.",
-    desc: 'Sortly runs the statistics for you, so you can spend your time interpreting results, not calculating them.',
+    desc: 'PageSort runs the statistics for you, so you can spend your time interpreting results, not calculating them.',
     bullets: [
       { text: 'Similarity matrices show which cards belong together', icon: 'grid_on' },
       { text: 'Dendrograms reveal natural category clusters', icon: 'schema' },

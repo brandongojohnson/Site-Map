@@ -79,7 +79,7 @@ const AuthModal = ({ onClose }) => {
         </button>
 
         <p className="auth-modal-legal">
-          By continuing, you agree to Sortly's Terms of Service and Privacy Policy.
+          By continuing, you agree to PageSort's Terms of Service and Privacy Policy.
         </p>
       </div>
     </div>

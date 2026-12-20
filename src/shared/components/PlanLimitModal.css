@@ -3,6 +3,12 @@
 .plan-limit-icon { font-size: 28px; color: var(--accent, #0163e0); }
 .plan-limit-title { margin: 8px 0 6px; font-size: 18px; font-weight: 600; }
 .plan-limit-text { margin: 0 0 20px; font-size: 14px; line-height: 1.5; color: #555; }
+.plan-limit-plan { margin: 0 0 20px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.1); text-align: left; font-size: 13px; }
+.plan-limit-plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.plan-limit-plan-head strong { font-size: 18px; font-weight: 600; }
+.plan-limit-plan ul { margin: 0; padding-left: 18px; list-style: disc; display: flex; flex-direction: column; gap: 6px; color: #555; }
+html.app-dark .plan-limit-plan { border-color: rgba(255, 255, 255, 0.12); }
+html.app-dark .plan-limit-plan ul { color: #a3a3a3; }
 .plan-limit-actions { display: flex; gap: 8px; justify-content: center; }
 .plan-limit-primary { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 9999px; background: #111; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
 .plan-limit-secondary { height: 38px; padding: 0 18px; border-radius: 9999px; border: 1px solid rgba(0, 0, 0, 0.12); background: transparent; color: #111; font-size: 13px; font-weight: 500; cursor: pointer; }

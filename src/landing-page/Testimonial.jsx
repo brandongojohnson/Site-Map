@@ -10,7 +10,7 @@ const Testimonial = () => (
     <div className="testimonial-inner">
       <p className="section-eyebrow testimonial-eyebrow">Research at Product Speed</p>
       <blockquote className="testimonial-quote">
-        "Sortly cut what used to be a two-week card sort into an afternoon of setup and a
+        "PageSort cut what used to be a two-week card sort into an afternoon of setup and a
         results link we could hand straight to engineering."
       </blockquote>
       <p className="testimonial-attribution">Early access pilot, UX research team</p>

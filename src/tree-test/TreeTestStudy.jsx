@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { claimSession, handlePlanError } from '../shared/plan';
 import { ref, push } from 'firebase/database';
 import { db } from '../config/firebase';
 
@@ -12,6 +13,24 @@ const TreeTestStudy = ({ onExit }) => {
   const [session, setSession] = useState(null);
   const [saveState, setSaveState] = useState('idle');
   const [runId, setRunId] = useState(0);
+  const claiming = useRef(false);
+
+  // Every run is a session: claim it first, and show the paywall if the free one is gone.
+  const withSession = async (run) => {
+    if (claiming.current) return;
+    claiming.current = true;
+    try {
+      await claimSession('treeTest');
+      run();
+    } catch (err) {
+      if (!handlePlanError(err)) {
+        console.error('Failed to start session:', err);
+        window.alert('Could not start the session. Check your connection and try again.');
+      }
+    } finally {
+      claiming.current = false;
+    }
+  };
 
   const handleStart = ({ studyName, participant, tree, tasks }) => {
     setStudy({ studyName, participant, tree, tasks });
@@ -56,17 +75,17 @@ const TreeTestStudy = ({ onExit }) => {
       <ResultsScreen
         session={session}
         saveState={saveState}
-        onRestart={() => {
+        onRestart={() => withSession(() => {
           setRunId((n) => n + 1);
           setStep('test');
-        }}
+        })}
         onNewStudy={() => setStep('setup')}
         onExit={onExit}
       />
     );
   }
 
-  return <SetupScreen onStart={handleStart} onExit={onExit} />;
+  return <SetupScreen onStart={(data) => withSession(() => handleStart(data))} onExit={onExit} />;
 };
 
 export default TreeTestStudy;

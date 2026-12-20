@@ -1,6 +1,6 @@
 import { ref, push, get, set, update, onValue } from 'firebase/database';
 import { db, auth } from '../config/firebase';
-import { getPlan, limitsFor, PlanLimitError } from '../shared/plan';
+import { getPlan, limitsFor, claimSession, PlanLimitError } from '../shared/plan';
 
 // ---------- Firebase: studies ----------
 
@@ -10,19 +10,19 @@ import { getPlan, limitsFor, PlanLimitError } from '../shared/plan';
 export const createStudy = async (study, ownerId) => {
   // Free plan: limited studies, and a cap on responses per study.
   const limits = limitsFor(await getPlan(auth.currentUser));
-  if (limits.cardSorts !== Infinity) {
-    const existing = await listMyStudies(ownerId);
-    if (existing.length >= limits.cardSorts) {
-      throw new PlanLimitError(`Free plans include ${limits.cardSorts} card sort. Delete your existing one or upgrade to create more.`);
-    }
-  }
+  const release = await claimSession('cardSort');
   const studyRef = push(ref(db, 'cardSortStudies'));
   const id = studyRef.key;
   const record = { ...study, id, ownerId, createdAt: new Date().toISOString(), participantLimit: limits.participants === Infinity ? null : limits.participants };
-  await update(ref(db), {
-    [`cardSortStudies/${id}`]: record,
-    [`users/${ownerId}/studies/${id}`]: true,
-  });
+  try {
+    await update(ref(db), {
+      [`cardSortStudies/${id}`]: record,
+      [`users/${ownerId}/studies/${id}`]: true,
+    });
+  } catch (err) {
+    await release();
+    throw err;
+  }
   return record;
 };
 

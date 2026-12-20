@@ -11,7 +11,7 @@ const NAV_ITEMS = [
 ];
 
 const LeftSidebar = ({
-  title = 'Sortly Studio',
+  title = 'PageSort Studio',
   subtitle = 'Sitemap Studio',
   activeView,
   onNavigate = () => {},

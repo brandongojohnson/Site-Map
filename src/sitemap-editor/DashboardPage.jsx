@@ -3,7 +3,7 @@ import LeftSidebar from '../dashboard/LeftSidebar';
 import TopBar from '../dashboard/TopBar';
 import MiniTree from './MiniTree';
 import {
-  listBoards,
+  listMyBoards,
   createBoard,
   deleteBoard,
   blankTree,
@@ -22,7 +22,7 @@ const DashboardPage = ({ onNavigate, onOpenBoard }) => {
   const load = useCallback(async () => {
     try {
       await migrateLegacyIfNeeded();
-      setBoards(await listBoards());
+      setBoards(await listMyBoards());
     } catch (err) {
       console.error('Failed to load boards:', err);
       setError('Could not load your boards. Check your connection and refresh.');

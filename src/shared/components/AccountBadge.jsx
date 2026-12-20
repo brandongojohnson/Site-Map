@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useAuth, signOutUser } from '../../card-sort/useAuth';
-import AuthModal from '../../landing-page/AuthModal';
 import './AccountBadge.css';
 
 // Light-theme counterpart to the account badge in the landing page's Nav —
@@ -9,18 +8,14 @@ import './AccountBadge.css';
 const AccountBadge = () => {
   const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
 
   if (user === undefined) return null;
 
   if (!user) {
     return (
-      <>
-        <button onClick={() => setAuthOpen(true)} className="account-badge-login">
-          Log in
-        </button>
-        {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
-      </>
+      <a href="/login" className="account-badge-login">
+        Log in
+      </a>
     );
   }
 

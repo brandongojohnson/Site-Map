@@ -187,6 +187,8 @@
 .strata-lp .wave-controls input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #18acfe; border: 0; cursor: pointer; }
 .strata-lp .wave-controls-gradient { height: 10px; border-radius: 9999px; }
 .strata-lp .wave-controls-stops { display: flex; justify-content: space-between; }
+/* four colour stops don't fit on one line in the panel: two by two */
+.strata-lp .wave-controls-stops:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
 .strata-lp .wave-controls-stop { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #d4d4d4; cursor: pointer; }
 .strata-lp .wave-controls-stop input[type="color"] { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; background: none; cursor: pointer; }
 .strata-lp .wave-controls-reset { align-self: flex-end; font-size: 11px; font-weight: 500; color: #a3a3a3; padding: 4px 8px; border-radius: 8px; }
@@ -564,3 +566,11 @@
   .strata-lp .sh-eyebrow { margin-bottom: 20px; }
   .strata-lp .sh-foot { margin-top: 28px; }
 }
+
+/* Spatial Engine headline: always two lines, sized to fit its column */
+.strata-lp :has(> .se-title) { container-type: inline-size; width: 100%; }
+.strata-lp .se-title { width: 100%; font-size: min(48px, 8.8cqw); }
+.strata-lp .se-title > span { display: block; white-space: nowrap; }
+
+/* Spatial Engine canvas (dark mode): #0E0E0E with the same dot grid as the hero screenshot */
+.strata-lp:not(.is-light) .se-canvas { background-color: #0E0E0E; background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px); background-size: 24px 24px; }

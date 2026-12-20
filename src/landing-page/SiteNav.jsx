@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import StrataStartMenu from './StrataStartMenu';
+import SortlyLogo from '../shared/components/SortlyLogo';
 
 // Full-width navbar, matching the Brandon-UXFirm site: wordmark, centred links (Features
 // opens a menu panel), theme toggle and an arrow-chip CTA. Once scrolled it becomes a
@@ -90,7 +91,7 @@ const SiteNav = ({ links, light, onToggleTheme, user, onLogin, onSignOut, onStar
         onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPanelOpen(false); }}
       >
         <div className="sn__bar">
-          <a className="sn__logo" href="#product" onClick={closeAll}>Sortly</a>
+          <a className="sn__logo" href="#product" onClick={closeAll} aria-label="PageSort"><SortlyLogo /></a>
 
           <nav className="sn__links" aria-label="Main">
             {links.map(([label, id]) => (id === 'features' ? (

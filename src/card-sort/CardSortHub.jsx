@@ -13,7 +13,7 @@ import ThemeToggle from '../shared/components/ThemeToggle';
 import GetStartedMenu from '../shared/components/GetStartedMenu';
 import SortlyLogo from '../shared/components/SortlyLogo';
 import './CardSortHub.css';
-import { handlePlanError } from '../shared/plan';
+import { handlePlanError, assertSessionAvailable } from '../shared/plan';
 
 const StudyRow = ({ study, onViewResults, onDelete }) => {
   const [copied, setCopied] = useState(false);
@@ -151,9 +151,20 @@ const CardSortHub = ({ onNavigate }) => {
     }
   };
 
+  // Show the paywall before the setup screens, not after someone has filled them in.
+  const enter = async (next) => {
+    try {
+      await assertSessionAvailable('cardSort');
+    } catch (err) {
+      if (handlePlanError(err)) return;
+      console.error('Failed to check plan:', err);
+    }
+    setMode(next);
+  };
+
   const startCreateFlow = () => {
     if (user) {
-      setMode('create');
+      enter('create');
       return;
     }
     sessionStorage.setItem(POST_LOGIN_INTENT_KEY, 'create');
@@ -222,12 +233,12 @@ const CardSortHub = ({ onNavigate }) => {
                 : 'Studies and their responses are saved to your Google account, so you can come back to results from any device. Click to sign in and get started.'}
             </p>
           </button>
-          <button onClick={() => setMode('quick')} className="card-sort-hub-cta-secondary">
+          <button onClick={() => enter('quick')} className="card-sort-hub-cta-secondary">
             <span className="material-symbols-outlined card-sort-hub-cta-icon">bolt</span>
             <h2 className="card-sort-hub-cta-title">Quick Sort (This Device)</h2>
             <p className="card-sort-hub-cta-desc-secondary">
-              Sort a deck yourself, right now, and see your own results immediately. No sign-in
-              needed.
+              Sort a deck yourself, right now, and see your own results immediately. Counts as
+              your free card sort session.
             </p>
           </button>
         </div>
