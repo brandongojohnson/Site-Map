@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard (Workers & Pages).
+  "name": "pagesort",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths (/sitemap, /login, /card-sort, ...) serve index.html so the
+    // client-side router can handle them, including on a page refresh.
+    "not_found_handling": "single-page-application"
+  }
+}
