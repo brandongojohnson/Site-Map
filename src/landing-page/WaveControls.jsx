@@ -39,7 +39,7 @@ const SLIDERS = [
   { key: 'beamSway', label: 'Sway', min: 0, max: 0.12, step: 0.005, digits: 3, for: 'beams' },
   { key: 'beamFloor', label: 'Floor glow', min: 0, max: 1, step: 0.01, digits: 2, for: 'beams' },
   { key: 'beamCore', label: 'Hot core', min: 0, max: 1.5, step: 0.05, digits: 2, for: 'beams' },
-  { key: 'ribWidth', label: 'Rib width (px)', min: 8, max: 60, step: 1, digits: 0, for: 'ribs' },
+  { key: 'ribWidth', label: 'Rib width (px)', min: 8, max: 200, step: 1, digits: 0, for: 'ribs' },
   { key: 'ribHeight', label: 'Wave height', min: 0.25, max: 1, step: 0.01, digits: 2, for: 'ribs' },
   { key: 'ribSpeed', label: 'Speed', min: 0, max: 3, step: 0.1, for: 'ribs' },
   { key: 'ribBrightness', label: 'Brightness', min: 0.2, max: 1.6, step: 0.05, digits: 2, for: 'ribs' },
