@@ -1,0 +1,173 @@
+/* Restyle for the app screens (Sitemap, Card Sort, Tree Test and their shared pieces) to match the
+   marketing site: neutral palette, hairline borders and black primary buttons, with Inter as the type.
+   Loaded after app-tokens.css and app-dark.css (see App.jsx), so everything here is just tokens and a
+   few overrides: the screens themselves still read --accent / --app-accent-* as before.
+   Dark theme inverts the fills (white buttons, dark text). */
+:root {
+  --accent: #171717;
+  --accent-rgb: 23, 23, 23;
+  --accent-foreground: #fafafa;
+  --accent-gradient: linear-gradient(#171717, #171717);
+
+  --app-accent: #171717;
+  --app-accent-gradient: linear-gradient(#171717, #171717);
+  --app-accent-text: #0a0a0a;
+  --app-accent-tint: #f5f5f5;
+  --app-ok: #10b981; /* the one colour accent: success, "done" and live status */
+}
+html.app-dark {
+  --accent: #fafafa;
+  --accent-rgb: 250, 250, 250;
+  --accent-foreground: #0a0a0a;
+  --accent-gradient: linear-gradient(#fafafa, #fafafa);
+
+  --app-accent: #fafafa;
+  --app-accent-gradient: linear-gradient(#fafafa, #fafafa);
+  --app-accent-text: #fafafa;
+  --app-accent-tint: rgba(255, 255, 255, 0.08);
+}
+
+/* Filled controls: dark text on the light fill in dark mode (their own rules say #fff). */
+/* card-sort/CardSortHub.css */
+html.app-dark .card-sort-hub-cta-primary { color: var(--accent-foreground); }
+/* card-sort/CardSortShared.css */
+html.app-dark .results-action-primary,
+html.app-dark .results-tab.is-active,
+html.app-dark .centered-check-badge,
+html.app-dark .centered-copy-btn,
+html.app-dark .take-study-begin-btn { color: var(--accent-foreground); }
+/* card-sort/SortBoard.css */
+html.app-dark .sort-board-finish-btn { color: var(--accent-foreground); }
+/* card-sort/WizardShell.css */
+html.app-dark .wizard-btn-primary-sm,
+html.app-dark .wizard-next-btn { color: var(--accent-foreground); }
+/* dashboard/LeftSidebar.css */
+html.app-dark .left-sidebar-primary-btn { color: var(--accent-foreground); }
+/* dashboard/RightSidebar.css */
+html.app-dark .right-sidebar-status-btn.is-active { color: var(--accent-foreground); }
+/* shared/components/GetStartedMenu.css */
+html.app-dark .get-started-menu-btn { color: var(--accent-foreground); }
+/* sitemap-editor/DashboardPage.css */
+html.app-dark .dashboard-board-card:hover .dashboard-board-open-btn { color: var(--accent-foreground); }
+/* sitemap-editor/ImportPage.css */
+html.app-dark .import-upload-btn,
+html.app-dark .import-submit-btn { color: var(--accent-foreground); }
+/* sitemap-editor/SitemapEditor.css */
+html.app-dark .sitemap-editor-error-btn { color: var(--accent-foreground); }
+/* sitemap-editor/TemplatesPage.css */
+html.app-dark .templates-card:hover .templates-card-btn { color: var(--accent-foreground); }
+/* tree-test/TreeComponents.css */
+html.app-dark .tasks-step-add-btn,
+html.app-dark .tree-nav-choose-btn { color: var(--accent-foreground); }
+
+/* ---- surfaces: white pages, hairline borders, soft grey only for fills ---- */
+html:not(.app-dark) body { background: #fff; }
+html:not(.app-dark) .dashboard-page,
+html:not(.app-dark) .import-page,
+html:not(.app-dark) .templates-page,
+html:not(.app-dark) .card-sort-hub,
+html:not(.app-dark) .results-page,
+html:not(.app-dark) .centered-screen,
+html:not(.app-dark) .centered-screen-col,
+html:not(.app-dark) .sort-board,
+html:not(.app-dark) .wizard-shell,
+html:not(.app-dark) .test-runner { background: #fff; }
+html:not(.app-dark) .left-sidebar { background: #fff; border-right: 1px solid #e5e5e5; }
+html:not(.app-dark) .top-bar { background: rgba(255, 255, 255, 0.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid #e5e5e5; }
+html:not(.app-dark) .card-sort-hub-header { border-bottom: 1px solid #e5e5e5; }
+html.app-dark .left-sidebar { border-right: 1px solid #262626; }
+html.app-dark .top-bar, html.app-dark .card-sort-hub-header { border-bottom: 1px solid #262626; }
+
+/* white cards sit on a white page now, so they carry the hairline instead of a shadow */
+html:not(.app-dark) .card-sort-study-row,
+html:not(.app-dark) .card-sort-hub-cta-secondary,
+html:not(.app-dark) .dashboard-board-card,
+html:not(.app-dark) .templates-card { border: 1px solid #e5e5e5; box-shadow: none; }
+html:not(.app-dark) .card-sort-hub-cta-secondary:hover,
+html:not(.app-dark) .dashboard-board-card:hover,
+html:not(.app-dark) .templates-card:hover { border-color: #a3a3a3; box-shadow: none; }
+html.app-dark .card-sort-hub-cta-secondary { border: 1px solid #262626; }
+html.app-dark .card-sort-hub-cta-secondary:hover, html.app-dark .dashboard-board-card:hover, html.app-dark .templates-card:hover { border-color: #525252; box-shadow: none; }
+
+/* "add" tiles: solid hairlines instead of dashed boxes */
+.dashboard-create-tile, .templates-import-tile { border: 1px solid #e5e5e5; }
+.dashboard-create-tile:hover, .templates-import-tile:hover { border-color: #a3a3a3; background: #fafafa; }
+html.app-dark .dashboard-create-tile, html.app-dark .templates-import-tile { border: 1px solid #262626; }
+html.app-dark .dashboard-create-tile:hover, html.app-dark .templates-import-tile:hover { border-color: #525252; background: #121212; }
+
+/* ---- type ---- */
+.dashboard-title, .import-title, .templates-title { font-size: 32px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; }
+.centered-title, .take-study-intro-title, .wizard-step-title { font-weight: 400; letter-spacing: -0.02em; }
+
+/* ---- buttons: 6px corners, sentence case, medium weight (as on the marketing site) ---- */
+.left-sidebar-primary-btn, .import-upload-btn, .import-submit-btn, .sitemap-editor-error-btn, .templates-card-btn,
+.card-sort-copy-btn, .dashboard-board-open-btn, .wizard-next-btn, .wizard-btn-primary-sm, .results-action-primary,
+.take-study-begin-btn, .sort-board-finish-btn, .tasks-step-add-btn, .tree-nav-choose-btn, .get-started-menu-btn {
+  border-radius: 6px; font-weight: 500; letter-spacing: 0; text-transform: none;
+}
+.left-sidebar-primary-btn { height: 40px; font-size: 14px; }
+::selection { background: rgba(16, 185, 129, 0.25); }
+html.app-dark ::selection { background: rgba(16, 185, 129, 0.35); color: #fff; }
+
+/* dark: near-black pages (as on the site) and readable copy on the inverted (white) primary card */
+html.app-dark .dashboard-page,
+html.app-dark .import-page,
+html.app-dark .templates-page,
+html.app-dark .card-sort-hub,
+html.app-dark .results-page,
+html.app-dark .centered-screen,
+html.app-dark .centered-screen-col,
+html.app-dark .sort-board,
+html.app-dark .wizard-shell,
+html.app-dark .test-runner,
+html.app-dark .left-sidebar { background: #0a0a0a; }
+html.app-dark .card-sort-hub-cta-desc { color: rgba(10, 10, 10, 0.68); }
+
+/* white cards that used to sit on a grey page: hairline border, no drop shadow */
+html:not(.app-dark) .results-group-card,
+html:not(.app-dark) .results-unsorted-item,
+html:not(.app-dark) .results-intention,
+html:not(.app-dark) .results-tabs,
+html:not(.app-dark) .results-panel,
+html:not(.app-dark) .take-study-intro-card,
+html:not(.app-dark) .wizard-review-card,
+html:not(.app-dark) .tasks-step-item,
+html:not(.app-dark) .tasks-step-form,
+html:not(.app-dark) .tree-nav,
+html:not(.app-dark) .result-card { border: 1px solid #e5e5e5; box-shadow: none; }
+html:not(.app-dark) .wizard-type-card { background: #fff; border: 1px solid #e5e5e5; }
+html:not(.app-dark) .wizard-type-card:hover { border-color: #a3a3a3; box-shadow: none; }
+html:not(.app-dark) .wizard-type-card.is-selected { border-color: #0a0a0a; box-shadow: 0 0 0 1px #0a0a0a; }
+html.app-dark .wizard-type-card { border: 1px solid #262626; }
+html.app-dark .wizard-type-card:hover { border-color: #525252; }
+html.app-dark .wizard-type-card.is-selected { border-color: #fafafa; box-shadow: 0 0 0 1px #fafafa; }
+
+/* ---- motion: screens fade in, cards rise in turn, modals and menus pop. All of it is off when the
+   visitor prefers reduced motion. `backwards` fill keeps the elements un-animated once they land. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes app-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes app-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes app-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes app-modal { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+  .dashboard-page, .templates-page, .import-page, .card-sort-hub, .wizard-shell, .results-page, .centered-screen { animation: app-fade 0.3s ease backwards; }
+
+  :is(.dashboard-board-card, .dashboard-create-tile, .templates-card, .templates-import-tile, .card-sort-study-row,
+      .card-sort-hub-cta-primary, .card-sort-hub-cta-secondary, .wizard-type-card) { animation: app-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  :is(.dashboard-board-card, .dashboard-create-tile, .templates-card, .templates-import-tile, .card-sort-study-row, .card-sort-hub-cta-primary, .card-sort-hub-cta-secondary, .wizard-type-card):nth-child(2) { animation-delay: 50ms; }
+  :is(.dashboard-board-card, .dashboard-create-tile, .templates-card, .templates-import-tile, .card-sort-study-row, .card-sort-hub-cta-primary, .card-sort-hub-cta-secondary, .wizard-type-card):nth-child(3) { animation-delay: 100ms; }
+  :is(.dashboard-board-card, .dashboard-create-tile, .templates-card, .templates-import-tile, .card-sort-study-row, .card-sort-hub-cta-primary, .card-sort-hub-cta-secondary, .wizard-type-card):nth-child(4) { animation-delay: 150ms; }
+  :is(.dashboard-board-card, .dashboard-create-tile, .templates-card, .templates-import-tile, .card-sort-study-row, .card-sort-hub-cta-primary, .card-sort-hub-cta-secondary, .wizard-type-card):nth-child(5) { animation-delay: 200ms; }
+  :is(.dashboard-board-card, .dashboard-create-tile, .templates-card, .templates-import-tile, .card-sort-study-row, .card-sort-hub-cta-primary, .card-sort-hub-cta-secondary, .wizard-type-card):nth-child(n + 6) { animation-delay: 250ms; }
+
+  .dashboard-board-card, .templates-card, .dashboard-create-tile, .templates-import-tile, .wizard-type-card { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s, background-color 0.15s, box-shadow 0.15s; }
+  .dashboard-board-card:hover, .templates-card:hover, .dashboard-create-tile:hover, .templates-import-tile:hover { transform: translateY(-2px); }
+
+  .left-sidebar-primary-btn, .import-upload-btn, .import-submit-btn, .wizard-next-btn, .get-started-menu-btn, .templates-card-btn { transition: background-color 0.15s, opacity 0.15s, transform 0.15s; }
+  .left-sidebar-primary-btn:active, .import-upload-btn:active, .import-submit-btn:active, .wizard-next-btn:active, .templates-card-btn:active { transform: scale(0.98); }
+  .app-tabs-tab { transition: color 0.15s; }
+
+  .auth-page, .plan-limit-overlay { animation: app-fade 0.2s ease backwards; }
+  .auth-page-card, .plan-limit-card { animation: app-modal 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .account-badge-menu { transform-origin: top right; animation: app-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+}

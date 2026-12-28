@@ -9,7 +9,7 @@ import StudyCreated from './StudyCreated';
 import StudyResults from './StudyResults';
 import AccountBadge from '../shared/components/AccountBadge';
 import ThemeToggle from '../shared/components/ThemeToggle';
-import GetStartedMenu from '../shared/components/GetStartedMenu';
+import AppTabs from '../shared/components/AppTabs';
 import SortlyLogo from '../shared/components/SortlyLogo';
 import './TreeTestHub.css';
 import { handlePlanError, assertSessionAvailable } from '../shared/plan';
@@ -197,8 +197,8 @@ const TreeTestHub = ({ onNavigate }) => {
           iconClassName="card-sort-hub-logo-icon"
           textClassName="card-sort-hub-logo-text"
         />
+        <AppTabs active="treetest" onNavigate={onNavigate} />
         <div className="card-sort-hub-header-actions">
-          <GetStartedMenu onNavigate={onNavigate} />
           <ThemeToggle />
           <AccountBadge />
         </div>

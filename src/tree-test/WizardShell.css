@@ -44,14 +44,14 @@
 
 .wizard-header-title {
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 500;
   line-height: 1.25;
 }
 
 .wizard-header-subtitle {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
 }
 
@@ -66,8 +66,8 @@
   padding: 8px 16px;
   border-radius: 4px;
   font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
   transition: all 0.15s;
 }
@@ -112,17 +112,17 @@
 }
 
 .wizard-step-eyebrow {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #8a8a8a;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 8px;
 }
 
 .wizard-step-title {
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 500;
   margin-bottom: 8px;
 }
 
@@ -177,11 +177,11 @@
 }
 
 .wizard-review-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #8a8a8a;
-  font-weight: 700;
+  font-weight: 500;
 }
 .wizard-review-label.is-shrink {
   flex-shrink: 0;
@@ -212,8 +212,8 @@
   padding: 10px 16px;
   border-radius: 4px;
   font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
   transition: all 0.15s;
 }
@@ -226,10 +226,10 @@
   background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   transition: all 0.15s;
 }
 .wizard-next-btn:hover {

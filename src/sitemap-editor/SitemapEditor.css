@@ -26,10 +26,10 @@
   background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   transition: opacity 0.15s;
 }
 .sitemap-editor-error-btn:hover {

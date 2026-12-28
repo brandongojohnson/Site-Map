@@ -136,9 +136,9 @@ const FRAGMENT = /* glsl */ `
 `;
 
 export const WAVE_DEFAULTS = {
-  visible: true,
+  visible: false, // off by default: the page is plain white like the reference site; the admin panel can turn a backdrop on
   style: 'ribs', // 'ribs' (the UXFirm Wave) | 'columns' (fluted glass) | 'beams' (light curtain) | 'waves' (3D surface)
-  rev: 3, // bump to move saved settings onto a new default style
+  rev: 4, // bump to move saved settings onto a new default style
   // ribs only: the values published on the UXFirm site
   ribWidth: 39,
   ribHeight: 0.64,

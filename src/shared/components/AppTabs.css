@@ -1,0 +1,72 @@
+/* Top tabs: Sitemap / Card Sort / Tree Test. Plain text tabs; the open one is bold and underlined. */
+.app-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-tabs-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #6b6b6b;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.app-tabs-tab:hover {
+  color: #000;
+}
+.app-tabs-tab:focus-visible {
+  outline: 2px solid var(--app-accent-text, #0a0a0a);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.app-tabs-tab.is-active {
+  color: #000;
+  font-weight: 700;
+  cursor: default;
+}
+.app-tabs-tab.is-active .app-tabs-label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.app-tabs-icon {
+  font-size: 18px;
+}
+
+/* Reserve the bold width so the tabs don't shift when a different one becomes active */
+.app-tabs-label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.app-tabs-label::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  font-weight: 700;
+}
+
+/* Narrow screens: only the open tab keeps its label */
+@media (max-width: 640px) {
+  .app-tabs { gap: 2px; }
+  .app-tabs-tab:not(.is-active) .app-tabs-label { display: none; }
+}
+
+html.app-dark .app-tabs-tab {
+  color: #a3a3a3;
+}
+html.app-dark .app-tabs-tab:hover,
+html.app-dark .app-tabs-tab.is-active {
+  color: #fafafa;
+}

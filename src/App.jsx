@@ -15,6 +15,7 @@ import OverlayScrollbar from "./shared/components/OverlayScrollbar";
 import { restore as restoreColorReplacements, refresh as refreshColorReplacements } from "./shared/colorReplace";
 import "./styles/app-tokens.css";
 import "./styles/app-dark.css";
+import "./styles/app-restyle.css"; // neutral palette + black buttons, loaded last so it wins
 
 // The landing page saves the visitor's light/dark choice here; the Sitemap,
 // Card Sort and Tree Test screens inherit it (see styles/app-dark.css).

@@ -1,5 +1,5 @@
 .sitemap-canvas {
-  margin-left: 256px;
+  margin-left: var(--left-sidebar-width, 280px);
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -40,6 +40,6 @@
 
 .sitemap-canvas-zoom-pct {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   padding: 0 8px;
 }

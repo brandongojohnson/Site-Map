@@ -23,11 +23,11 @@
 }
 
 .tree-step-col-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .tree-step-btn-group {
@@ -56,11 +56,11 @@
 }
 
 .tree-step-preview-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 12px;
 }
 
@@ -136,11 +136,11 @@
 }
 
 .tasks-step-item-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #8a8a8a;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 4px;
 }
 
@@ -179,11 +179,11 @@
 }
 
 .tasks-step-form-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 12px;
 }
 
@@ -205,10 +205,10 @@
   background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   transition: all 0.15s;
 }
 .tasks-step-add-btn:hover {
@@ -256,7 +256,7 @@
 }
 .tree-picker-row.is-checked {
   background: var(--app-accent-tint);
-  border-color: rgba(113, 97, 239, 0.4);
+  border-color: #a3a3a3;
 }
 
 .tree-picker-checkbox {
@@ -284,7 +284,7 @@
   width: 100%;
   max-width: 576px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 8px;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   padding: 24px;
 }
@@ -314,7 +314,7 @@
   background: #f3f3f4;
 }
 .tree-nav-breadcrumb-btn.is-current {
-  font-weight: 700;
+  font-weight: 500;
   color: #000;
 }
 
@@ -365,8 +365,8 @@
 
 .tree-nav-skip-btn {
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   color: #8a8a8a;
   transition: color 0.15s;
 }
@@ -379,10 +379,10 @@
   background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   transition: all 0.15s;
 }
 .tree-nav-choose-btn:hover {

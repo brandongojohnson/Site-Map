@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import './CardSortCharts.css';
 
-// Sequential blue ramp, light→dark (see dataviz skill palette.md).
-const RAMP = ['#d6efff', '#a9dcff', '#74c5fe', '#3bb0fe', '#18acfe', '#0f85eb', '#0163e0', '#0a4aa8'];
+// Sequential emerald ramp, light→dark: reads on both the light and dark app themes.
+const RAMP = ['#d1fae5', '#a7f3d0', '#6ee7b7', '#34d399', '#10b981', '#059669', '#047857', '#065f46'];
 
 const valueToColor = (v) => {
   if (v <= 0) return 'var(--app-matrix-empty, #fcfcfb)';

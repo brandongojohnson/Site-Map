@@ -40,14 +40,14 @@
 
 .sort-board-title {
   font-size: 18px;
-  font-weight: 900;
+  font-weight: 500;
   line-height: 1.25;
 }
 
 .sort-board-subtitle {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
 }
 
@@ -79,7 +79,7 @@
 
 .sort-board-progress-count {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -87,8 +87,8 @@
   padding: 8px 16px;
   border-radius: 4px;
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
   transition: all 0.15s;
 }
@@ -101,10 +101,10 @@
   background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   transition: all 0.15s;
 }
 .sort-board-finish-btn:hover {
@@ -136,10 +136,10 @@
 }
 
 .sort-board-tray-title {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
-  font-weight: 700;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
   color: #474747;
   margin-bottom: 16px;
 }
@@ -237,14 +237,14 @@
   border: 1px solid var(--app-accent-text);
   padding: 4px 8px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
 }
 .sort-board-cat-rename-input:focus {
   outline: none;
 }
 
 .sort-board-cat-title {
-  font-weight: 900;
+  font-weight: 500;
   font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
@@ -270,7 +270,7 @@
 
 .sort-board-cat-count {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 500;
   color: #8a8a8a;
   font-variant-numeric: tabular-nums;
 }
@@ -331,9 +331,9 @@
 
 .sort-board-new-group-label {
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: normal;
-  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
 }
 
 .sort-board-new-group-hint {
@@ -362,7 +362,7 @@
 }
 .sort-board-card.is-selected {
   border-color: var(--app-accent-text);
-  box-shadow: 0 0 0 2px rgba(113, 97, 239, 0.2);
+  box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.25);
 }
 
 .sort-board-card-drag-icon {

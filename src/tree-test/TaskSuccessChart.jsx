@@ -1,8 +1,8 @@
 import React from 'react';
 import './TreeTestCharts.css';
 
-const SUCCESS_HUE = '#a9dcff'; // sequential blue, mirrors card-sort's single-series accent
-const DIRECT_HUE = 'var(--app-accent, #0163e0)'; // brand accent, layered on top of success as a sub-measure
+const SUCCESS_HUE = '#a7f3d0'; // light emerald: how many found the answer
+const DIRECT_HUE = 'var(--app-accent, #171717)'; // ink / white, layered on top of success as a sub-measure
 
 // One row per task: success rate as the primary bar, with the share of
 // successes that were direct (no backtracking) layered underneath it as a

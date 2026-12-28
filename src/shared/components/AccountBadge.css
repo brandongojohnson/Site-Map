@@ -57,7 +57,7 @@
   top: calc(100% + 16px);
   z-index: 50;
   width: 224px;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 8px;
   background: #fff;
   border: 1px solid #e6e6e9;
@@ -93,7 +93,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 10px 12px;
   text-align: left;
   font-size: 13px;

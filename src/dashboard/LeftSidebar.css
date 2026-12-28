@@ -1,13 +1,18 @@
+:root {
+  /* the sitemap pages offset their content by this much */
+  --left-sidebar-width: 280px;
+}
+
 .left-sidebar {
   height: 100vh;
-  width: 256px;
+  width: var(--left-sidebar-width);
   position: fixed;
   left: 0;
   top: 0;
   background: #f3f3f4;
   display: flex;
   flex-direction: column;
-  padding: 24px;
+  padding: 24px 34px;
   gap: 32px;
   z-index: 40;
 }
@@ -30,11 +35,11 @@
   padding: 12px 0;
   background: var(--app-accent-gradient);
   color: #fff;
-  border-radius: 10px;
-  font-weight: 700;
+  border-radius: 8px;
+  font-weight: 500;
   font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   transition: opacity 0.15s, transform 0.15s;
 }
 .left-sidebar-primary-btn:hover {
@@ -64,7 +69,7 @@
 .left-sidebar-nav-item.is-active {
   background: #fff;
   color: #000;
-  font-weight: 700;
+  font-weight: 500;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 

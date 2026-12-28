@@ -1,176 +1,102 @@
 import React, { useEffect, useRef, useState } from 'react';
-import StrataStartMenu from './StrataStartMenu';
+import SiteStartMenu, { ToolItems } from './SiteStartMenu';
 import SortlyLogo from '../shared/components/SortlyLogo';
 
-// Full-width navbar, matching the Brandon-UXFirm site: wordmark, centred links (Features
-// opens a menu panel), theme toggle and an arrow-chip CTA. Once scrolled it becomes a
-// floating frosted pill, and it collapses to a full-screen menu on phones.
-
-const CLOSE_DELAY = 160;
-
-const FEATURES = [
-  { target: 'editor', icon: 'account_tree', title: 'Sitemap', desc: 'Plan site structure on a visual canvas.' },
-  { target: 'cardsort', icon: 'style', title: 'Card Sort', desc: 'See how people group your content.' },
-  { target: 'treetest', icon: 'alt_route', title: 'Tree Test', desc: 'Check that people can find their way.' },
+// Sticky header: wordmark, a Product menu and section links, then Log in, Book a demo and the
+// Start for free menu. Collapses to a menu button on narrow screens.
+const LINKS = [
+  ['How it works', 'how'],
+  ['Use cases', 'use-cases'],
+  ['Pricing', 'pricing'],
+  ['FAQ', 'faq'],
 ];
 
-const Icon = ({ name }) => <span className="material-symbols-outlined" aria-hidden="true">{name}</span>;
+const Icon = ({ name }) => <span className="material-symbols-outlined" aria-hidden="true" data-icon={name}>{name}</span>;
 
-const Chip = () => <span className="sn__chip" aria-hidden="true"><Icon name="arrow_forward" /></span>;
-
-/** `links` is [[label, sectionId]]; the one with id 'features' gets the menu panel. */
-const SiteNav = ({ links, light, onToggleTheme, user, onLogin, onSignOut, onStart }) => {
-  const [atTop, setAtTop] = useState(true);
-  const [panelOpen, setPanelOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const closeTimer = useRef(0);
-  const pointer = useRef('');
+const SiteNav = ({ dark, onToggleTheme, user, onLogin, onSignOut, onStart }) => {
+  const [menu, setMenu] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const timer = useRef(0);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setAtTop(window.scrollY <= 10);
+    const close = () => { setMenu(false); setMobile(false); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const wide = window.matchMedia('(min-width: 961px)');
+    window.addEventListener('keydown', onKey);
+    wide.addEventListener('change', close);
+    return () => { window.removeEventListener('keydown', onKey); wide.removeEventListener('change', close); clearTimeout(timer.current); };
+  }, []);
+
+  // a soft shadow appears under the header once the page has scrolled
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 861px)');
-    const close = () => { setPanelOpen(false); setMobileOpen(false); };
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    window.addEventListener('keydown', onKey);
-    desktop.addEventListener('change', close);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      desktop.removeEventListener('change', close);
-      clearTimeout(closeTimer.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!mobileOpen) return undefined;
+    if (!mobile) return undefined;
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = ''; };
-  }, [mobileOpen]);
+  }, [mobile]);
 
-  const keepOpen = () => clearTimeout(closeTimer.current);
-  const closeSoon = () => {
-    keepOpen();
-    closeTimer.current = setTimeout(() => setPanelOpen(false), CLOSE_DELAY);
-  };
-  const closeAll = () => { setPanelOpen(false); setMobileOpen(false); };
-  const start = (target) => { closeAll(); onStart(target); };
-
-  // a mouse has already opened the panel by hovering; touch and keyboard toggle it
-  const onTriggerClick = () => {
-    setPanelOpen((open) => (pointer.current === 'mouse' ? true : !open));
-    pointer.current = '';
-  };
+  const hold = () => clearTimeout(timer.current);
+  const release = () => { hold(); timer.current = setTimeout(() => setMenu(false), 140); };
+  const pick = (target) => { setMenu(false); setMobile(false); onStart(target); };
+  const closeAll = () => { setMenu(false); setMobile(false); };
 
   const account = user
-    ? <button type="button" className="sn__link" onClick={() => { closeAll(); onSignOut(); }}>Sign out</button>
-    : <a className="sn__link" href="#" onClick={(e) => { closeAll(); onLogin(e); }}>Log in</a>;
-
-  const cta = (className) => (
-    <StrataStartMenu align="right" chevron={false} onSelect={start} className={`sn__cta ${className}`}>
-      <span>{user ? 'Get started' : 'Start for free'}</span>
-      <Chip />
-    </StrataStartMenu>
-  );
-
-  // the pill keeps its shape when the menu panel opens; the full-width bar turns solid instead
-  const pill = !atTop && !mobileOpen;
-  const solid = mobileOpen || (panelOpen && atTop);
+    ? <button type="button" className="ps-signin" onClick={() => { closeAll(); onSignOut(); }}>Sign out</button>
+    : <a className="ps-signin" href="/login" onClick={(e) => { closeAll(); onLogin(e); }}>Log in</a>;
 
   return (
-    <>
-      <div className={`sn__scrim${panelOpen ? ' is-shown' : ''}`} onClick={() => setPanelOpen(false)} />
-      <header
-        className={`sn${solid ? ' sn--solid' : ''}${pill ? ' sn--pill' : ''}`}
-        onMouseEnter={keepOpen}
-        onMouseLeave={closeSoon}
-        onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPanelOpen(false); }}
-      >
-        <div className="sn__bar">
-          <a className="sn__logo" href="#product" onClick={closeAll} aria-label="PageSort"><SortlyLogo /></a>
+    <header className={`ps-header${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="ps-header-in">
+        <a className="ps-logo" href="#top" aria-label="PageSort" onClick={closeAll}><SortlyLogo /></a>
 
-          <nav className="sn__links" aria-label="Main">
-            {links.map(([label, id]) => (id === 'features' ? (
-              <button
-                key={id}
-                type="button"
-                className={`sn__link${panelOpen ? ' is-open' : ''}`}
-                aria-expanded={panelOpen}
-                onPointerDown={(e) => { pointer.current = e.pointerType; }}
-                onPointerEnter={(e) => { if (e.pointerType === 'mouse') setPanelOpen(true); }}
-                onClick={onTriggerClick}
-              >
-                {label}
-                <Icon name="expand_more" />
-              </button>
-            ) : (
-              <a key={id} className="sn__link" href={`#${id}`} onPointerEnter={() => setPanelOpen(false)}>{label}</a>
-            )))}
-          </nav>
-
-          <div className="sn__actions">
-            <button
-              type="button"
-              className="sn__icon-btn"
-              onClick={() => onToggleTheme()}
-              aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-pressed={light}
-            >
-              <Icon name={light ? 'dark_mode' : 'light_mode'} />
+        <nav className="ps-nav" aria-label="Main">
+          <div className="ps-nav-item" onMouseEnter={() => { hold(); setMenu(true); }} onMouseLeave={release}>
+            <button type="button" className={`ps-nav-link${menu ? ' is-open' : ''}`} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((o) => !o)}>
+              Product <Icon name="expand_more" />
             </button>
-            <span className="sn__account">{account}</span>
-            {cta('sn__cta--bar')}
-            <button
-              type="button"
-              className="sn__icon-btn sn__burger"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-expanded={mobileOpen}
-              aria-label="Menu"
-            >
-              <Icon name={mobileOpen ? 'close' : 'menu'} />
-            </button>
+            {menu && <div className="ps-menu" role="menu"><ToolItems onPick={pick} /></div>}
           </div>
+          {LINKS.map(([label, id]) => <a key={id} className="ps-nav-link" href={`#${id}`}>{label}</a>)}
+        </nav>
+
+        <div className="ps-actions">
+          {account}
+          <a className="ps-btn ps-btn--outline ps-hide-sm" href="#contact">Book a demo</a>
+          <span className="ps-hide-sm">
+            <SiteStartMenu label={user ? 'Get started' : 'Start for free'} align="right" onSelect={onStart} />
+          </span>
+          <button type="button" className="ps-icon-btn" onClick={onToggleTheme} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+            <Icon name={dark ? 'light_mode' : 'dark_mode'} />
+          </button>
+          <button type="button" className="ps-icon-btn ps-burger" onClick={() => setMobile((o) => !o)} aria-expanded={mobile} aria-label="Menu">
+            <Icon name={mobile ? 'close' : 'menu'} />
+          </button>
         </div>
+      </div>
 
-        {panelOpen && (
-          <div className="sn__panel">
-            <div className="sn__intro">
-              <p className="sn__eyebrow">Features</p>
-              <p className="sn__blurb">Plan, sort and test your information architecture in one workspace.</p>
-              <a className="sn__all" href="#features" onClick={closeAll}>See all features <Icon name="arrow_forward" /></a>
-            </div>
-            <div className="sn__grid">
-              {FEATURES.map((f) => (
-                <button key={f.target} type="button" className="sn__entry" onClick={() => start(f.target)}>
-                  <span className="sn__entry-icon"><Icon name={f.icon} /></span>
-                  <span>
-                    <span className="sn__entry-title">{f.title}</span>
-                    <span className="sn__entry-desc">{f.desc}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {mobileOpen && (
-          <nav className="sn__mobile" aria-label="Main">
-            {links.map(([label, id]) => (
-              <a key={id} className="sn__mobile-link" href={`#${id}`} onClick={closeAll}>
-                {label}
-                <Icon name="arrow_forward" />
-              </a>
-            ))}
-            <div className="sn__mobile-account">{account}</div>
-            {cta('sn__cta--block')}
-          </nav>
-        )}
-      </header>
-    </>
+      {mobile && (
+        <nav className="ps-mobile" aria-label="Main">
+          {['editor', 'cardsort', 'treetest'].map((t) => (
+            <button key={t} type="button" className="ps-mobile-btn" onClick={() => pick(t)}>
+              {{ editor: 'Sitemap', cardsort: 'Card Sort', treetest: 'Tree Test' }[t]}<Icon name="arrow_forward" />
+            </button>
+          ))}
+          {LINKS.map(([label, id]) => <a key={id} href={`#${id}`} onClick={closeAll}>{label}<Icon name="arrow_forward" /></a>)}
+          {user
+            ? <button type="button" className="ps-mobile-btn" onClick={() => { closeAll(); onSignOut(); }}>Sign out</button>
+            : <a href="/login" onClick={(e) => { closeAll(); onLogin(e); }}>Log in<Icon name="arrow_forward" /></a>}
+          <a className="ps-btn ps-btn--outline" href="#contact" onClick={closeAll}>Book a demo</a>
+          <button type="button" className="ps-btn ps-btn--primary" onClick={() => pick('editor')}>{user ? 'Get started' : 'Start for free'}</button>
+        </nav>
+      )}
+    </header>
   );
 };
 

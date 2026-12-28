@@ -13,7 +13,7 @@ export const useWaveSettings = () => {
       if (saved && Array.isArray(saved.colors) && saved.colors.length === 3) {
         const merged = { ...WAVE_DEFAULTS, ...saved };
         // settings saved before the current default style existed move onto it once
-        if (saved.rev !== WAVE_DEFAULTS.rev) Object.assign(merged, { style: WAVE_DEFAULTS.style, rev: WAVE_DEFAULTS.rev });
+        if (saved.rev !== WAVE_DEFAULTS.rev) Object.assign(merged, { style: WAVE_DEFAULTS.style, visible: WAVE_DEFAULTS.visible, rev: WAVE_DEFAULTS.rev });
         return merged;
       }
     } catch { /* ignore a corrupt or unavailable store */ }
@@ -59,12 +59,21 @@ const STYLES = [['ribs', 'Wave'], ['columns', 'Columns'], ['ascii', 'ASCII'], ['
 // colour presets for the two UXFirm beam styles; the swatch shows the middle two colours
 const PRESETS = {
   ribs: {
+    // the first four are built from the page accent: sky #18acfe, royal #0163e0 and the eyebrow mint #5ee3bf
+    Accent: ['#0a3a78', '#18acfe', '#0163e0', '#8fdcff'],
+    Azure: ['#08306c', '#0163e0', '#18acfe', '#5cc7ff'],
+    Mint: ['#0a3f66', '#18acfe', '#5ee3bf', '#b4f5e4'],
+    Indigo: ['#13266f', '#0163e0', '#6a5cf0', '#9fd4ff'],
     Lagoon: ['#0c3550', '#1fc4dc', '#1c8f7e', '#4fe3f2'],
     Violet: ['#241a5c', '#7b6cf0', '#b354c9', '#b9aaff'],
     Ember: ['#4a1420', '#f0703c', '#c2365c', '#ffc36b'],
     Mono: ['#26282a', '#9a9d9f', '#5d6163', '#e4e6e7'],
   },
   columns: {
+    Accent: ['#0b4a8f', '#18acfe', '#0163e0', '#7dd3ff'],
+    Azure: ['#041f4a', '#0163e0', '#18acfe', '#2b5fd9'],
+    Mint: ['#0b3a66', '#18acfe', '#5ee3bf', '#0163e0'],
+    Indigo: ['#12307a', '#18acfe', '#7a5cf0', '#0163e0'],
     Aurora: ['#1f5e69', '#5ecca8', '#9e99e3', '#a18059'],
     Ocean: ['#123a7a', '#3aa0ff', '#2fd4d4', '#5a62d6'],
     Ember: ['#6b1f2a', '#ff8a4c', '#d9486e', '#e0b04a'],

@@ -34,7 +34,7 @@ const ERRORS = {
 const messageFor = (err) => ERRORS[err?.code] || 'Something went wrong. Please try again.';
 
 const savedThemeIsLight = () => {
-  try { return localStorage.getItem('sortly-landing-theme') === 'light'; } catch { return false; }
+  try { return localStorage.getItem('sortly-landing-theme') !== 'dark'; } catch { return true; } // light unless dark was chosen
 };
 
 // Registration and login, as a modal over the landing page (/signup and /login open it).

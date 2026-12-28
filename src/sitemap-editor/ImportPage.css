@@ -5,7 +5,7 @@
 }
 
 .import-main {
-  margin-left: 256px;
+  margin-left: var(--left-sidebar-width, 280px);
   min-height: 100vh;
   padding: 40px;
   padding-top: 96px;
@@ -17,16 +17,16 @@
 }
 
 .import-eyebrow {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #8a8a8a;
   margin-bottom: 8px;
 }
 
 .import-title {
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 500;
   letter-spacing: -0.025em;
   color: #000;
   margin-bottom: 4px;
@@ -52,11 +52,11 @@
 }
 
 .import-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #8a8a8a;
-  font-weight: 700;
+  font-weight: 500;
   display: block;
   margin-bottom: 8px;
 }
@@ -94,11 +94,11 @@
 }
 
 .import-col-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .import-file-input-hidden {
@@ -108,9 +108,9 @@
 .import-upload-btn {
   padding: 6px 12px;
   border-radius: 4px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   background: var(--app-accent-gradient);
   color: #fff;
   transition: opacity 0.15s;
@@ -134,11 +134,11 @@
 }
 
 .import-preview-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
   color: #474747;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 12px;
 }
 
@@ -188,10 +188,10 @@
   background: var(--app-accent-gradient);
   color: #fff;
   border-radius: 4px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: normal;
+  text-transform: none;
+  letter-spacing: 0;
   transition: opacity 0.15s, transform 0.15s;
 }
 .import-submit-btn:hover {

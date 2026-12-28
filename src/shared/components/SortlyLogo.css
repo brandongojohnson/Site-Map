@@ -10,7 +10,7 @@
 
 /* Same wordmark as the landing page navbar (.sn__logo). */
 .sortly-logo .sortly-logo-text {
-  font-family: 'Onest', 'Geist', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 20px;
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -41,5 +41,6 @@
   display: block;
   font-size: 10px;
   text-transform: uppercase;
+  white-space: nowrap;
   opacity: 0.7;
 }

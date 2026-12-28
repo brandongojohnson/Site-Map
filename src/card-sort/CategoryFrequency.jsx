@@ -1,7 +1,7 @@
 import React from 'react';
 import './CardSortCharts.css';
 
-const BAR_HUE = 'var(--app-accent, #0163e0)'; // sequential blue, single-series accent
+const BAR_HUE = 'var(--app-accent, #171717)'; // single-series accent (ink on light, white on dark)
 
 const CategoryFrequency = ({ frequencies, sessionCount }) => {
   if (frequencies.length === 0) {
