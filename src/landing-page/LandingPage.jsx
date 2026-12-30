@@ -1206,11 +1206,12 @@ function useScrollReveal(rootRef) {
 // Page: owns the theme and login state and composes the sections
 // ----------------------------------------------------------------------
 const LandingPage = ({ onGetStarted }) => {
-  const [wave, setWave] = useWaveSettings();
+  const { user } = useAuth();
+  const isWaveAdmin = user?.email?.toLowerCase() === WAVE_ADMIN_EMAIL;
+  const [wave, setWave, waveSave] = useWaveSettings(isWaveAdmin);
   const [light, setLight] = useState(() => {
     try { return localStorage.getItem(THEME_KEY) === 'light'; } catch { return false; }
   });
-  const { user } = useAuth();
   const rootRef = useRef(null);
   useScrollReveal(rootRef);
 
@@ -1262,7 +1263,7 @@ const LandingPage = ({ onGetStarted }) => {
       <Footer />
 
 
-      {user?.email?.toLowerCase() === WAVE_ADMIN_EMAIL && <WaveControls settings={wave} onChange={setWave} />}
+      {isWaveAdmin && <WaveControls settings={wave} onChange={setWave} saveState={waveSave} />}
     </div>
   );
 };

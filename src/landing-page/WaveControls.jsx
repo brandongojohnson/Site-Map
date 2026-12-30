@@ -1,28 +1,74 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ref, get, set as dbSet } from 'firebase/database';
+import { db } from '../config/firebase';
 import { WAVE_DEFAULTS } from './WaveBackground';
 
 // Settings for the hero backdrop: show/hide, style (beams or waves), each style's own
-// options, speed, and the colour gradient (low / mid / high stops). Choices are
-// remembered in localStorage.
+// options, speed, and the colour gradient (low / mid / high stops).
+//
+// Persistence: the admin's choices are saved site-wide in the Firebase Realtime Database
+// (SITE_PATH), so every visitor and device gets the same backdrop. localStorage is only a
+// cache so the first paint matches the last known settings instead of flashing the defaults.
+// Only the admin account writes (the database rule must enforce that too, see below).
+//
+//   "siteSettings": { "heroBackground": {
+//     ".read": true,
+//     ".write": "auth != null && auth.token.email == '<admin email>'" } }
 const KEY = 'sortly-wave-settings';
+const SITE_PATH = 'siteSettings/heroBackground';
+const SAVE_DELAY_MS = 700; // sliders fire constantly while dragging; write once they settle
 
-export const useWaveSettings = () => {
-  const [settings, setSettings] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (saved && Array.isArray(saved.colors) && saved.colors.length === 3) {
-        const merged = { ...WAVE_DEFAULTS, ...saved };
-        // settings saved before the current default style existed move onto it once
-        if (saved.rev !== WAVE_DEFAULTS.rev) Object.assign(merged, { style: WAVE_DEFAULTS.style, rev: WAVE_DEFAULTS.rev });
-        return merged;
-      }
-    } catch { /* ignore a corrupt or unavailable store */ }
-    return WAVE_DEFAULTS;
-  });
+const valid = (v) => v && typeof v === 'object' && Array.isArray(v.colors) && v.colors.length === 3;
+
+const readCache = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (valid(saved)) {
+      const merged = { ...WAVE_DEFAULTS, ...saved };
+      // settings saved before the current default style existed move onto it once
+      if (saved.rev !== WAVE_DEFAULTS.rev) Object.assign(merged, { style: WAVE_DEFAULTS.style, rev: WAVE_DEFAULTS.rev });
+      return merged;
+    }
+  } catch { /* ignore a corrupt or unavailable store */ }
+  return WAVE_DEFAULTS;
+};
+
+// returns [settings, update, saveState]; saveState: 'idle' | 'saving' | 'saved' | 'error'
+export const useWaveSettings = (isAdmin = false) => {
+  const [settings, setSettings] = useState(readCache);
+  const [saveState, setSaveState] = useState('idle');
+  const edited = useRef(false); // the admin changed something in this session
+
+  // everyone: fetch the site-wide settings once and adopt them
+  useEffect(() => {
+    let alive = true;
+    get(ref(db, SITE_PATH)).then((snap) => {
+      const remote = snap.val();
+      // an edit made while the fetch was in flight wins; otherwise the saved site settings do
+      if (alive && valid(remote) && !edited.current) setSettings({ ...WAVE_DEFAULTS, ...remote });
+    }).catch(() => { /* offline or rules not set up: keep the cached / default look */ });
+    return () => { alive = false; };
+  }, []);
+
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* storage unavailable */ }
   }, [settings]);
-  return [settings, setSettings];
+
+  // admin only: write changes to the database after they settle
+  useEffect(() => {
+    if (!isAdmin || !edited.current) return undefined;
+    setSaveState('saving');
+    const timer = setTimeout(() => {
+      // JSON round trip drops any undefined values, which the database refuses
+      dbSet(ref(db, SITE_PATH), JSON.parse(JSON.stringify(settings)))
+        .then(() => setSaveState('saved'))
+        .catch((err) => { console.warn('Could not save the hero background site-wide:', err); setSaveState('error'); });
+    }, SAVE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [settings, isAdmin]);
+
+  const update = useCallback((next) => { edited.current = true; setSettings(next); }, []);
+  return [settings, update, saveState];
 };
 
 // `for`: which style a slider belongs to (none = both); `when`: extra condition, e.g. only for the pair layout
@@ -74,7 +120,9 @@ const PRESETS = {
 const LAYOUTS = [['pair', 'Pair'], ['center', 'Center'], ['wall', 'Wall']];
 const STOPS = ['Low', 'Mid', 'High'];
 
-const WaveControls = ({ settings, onChange }) => {
+const SAVE_LABEL = { saving: 'Saving…', saved: 'Saved for all visitors', error: 'Not saved: check the database rules' };
+
+const WaveControls = ({ settings, onChange, saveState = 'idle' }) => {
   const [open, setOpen] = useState(false);
   const set = (patch) => onChange({ ...settings, ...patch });
   const setColor = (i, value) => set({ colors: settings.colors.map((c, k) => (k === i ? value : c)) });
@@ -218,6 +266,9 @@ const WaveControls = ({ settings, onChange }) => {
           <button type="button" className="wave-controls-reset" onClick={() => onChange(WAVE_DEFAULTS)}>
             Reset
           </button>
+          {SAVE_LABEL[saveState] && (
+            <p className={`wave-controls-status${saveState === 'error' ? ' is-error' : ''}`} role="status">{SAVE_LABEL[saveState]}</p>
+          )}
         </div>
       )}
 
