@@ -172,24 +172,25 @@
 
 /* ---- hero ---- */
 .ps-hero { position: relative; overflow: hidden; }
-.ps-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 16px 64px; align-items: center; padding: 83px 40px 80px; min-height: 719px; }
-.ps-hero-copy { max-width: calc(100% - 10px); } /* 10px narrower than its grid column */
+/* centred hero: the text sits on top, the illustration below it */
+.ps-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; justify-items: center; text-align: center; padding: 83px 40px 80px; }
+.ps-hero-copy { max-width: 100%; display: flex; flex-direction: column; align-items: center; }
 .ps-hero-copy .ps-pill { margin-bottom: 28px; }
 /* 416px puts the line break after "test", so the second line fills ~75% of the box (312 of 416px) */
 .ps-hero-copy .ps-lead { max-width: 416px; margin-top: 20px; }
-.ps-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.ps-hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 .ps-hero-note { margin-top: 16px; font-size: 13px; color: var(--ps-faint); }
 .ps .ps-bgwrap { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: transparent; }
 .ps .ps-bgwrap .sh-bg { position: absolute; inset: 0; left: 0; right: 0; top: 0; bottom: 0; width: auto; height: auto; transform: none; z-index: 0; }
 .ps .ps-bgwrap .wave-bg { top: 0; left: 0; right: 0; width: auto; height: 100%; transform: none; z-index: 0; -webkit-mask-image: none; mask-image: none; }
 .ps-hero--bg { background: #0a0a0a; --ps-card: #0f0f0f; --ps-ink: #fafafa; --ps-strong: #ffffff; --ps-muted: #b4b4b8; --ps-faint: #8f8f94; --ps-line: rgba(255, 255, 255, 0.16); --ps-btn: #fafafa; --ps-btn-ink: #0a0a0a; --ps-btn-hover: #e5e5e5; --ps-bg: rgba(10, 10, 10, 0.55); --ps-soft: rgba(255, 255, 255, 0.08); }
 @media (max-width: 1000px) {
-  .ps-hero-grid { grid-template-columns: minmax(0, 1fr); padding: 51px 20px 56px; min-height: 0; gap: 40px; }
+  .ps-hero-grid { padding: 51px 20px 56px; gap: 40px; }
 }
 
 /* ---- line-art illustration (hero and steps) ---- */
 .ps-ill { position: relative; width: 100%; }
-.ps-ill-hero { height: 600px; max-width: 640px; margin-inline: auto; }
+.ps-ill-hero { height: 600px; max-width: 760px; margin-inline: auto; }
 .ps-ill-dots { background-image: radial-gradient(var(--ps-line) 1px, transparent 1px); background-size: 16px 16px; }
 .ps-ill-win {
   position: absolute; left: 0; top: 108px; width: 72%; height: 272px; border: 2px solid var(--ps-strong); border-radius: 16px;
